@@ -26,6 +26,19 @@ const minSupportFor = (files: string[]) => {
   return overrides.length ? Math.max(...overrides) : Number(pricing.default);
 };
 type Dl = { label: string; url: string; source?: string };
+// Extra hardware links. Amazon links carry their store's region: the page
+// shows the visitor's store (guessed from the time zone, see the script below)
+// and keeps the others behind "other stores".
+type HwLink = { url: string; source: string };
+const AMAZON_REGION: Record<string, string> = { 'amazon.co.uk': 'uk', 'amazon.de': 'eu', 'amazon.com': 'us' };
+const hwLinks = (hw: { url?: string; source?: string; links?: HwLink[] }): HwLink[] =>
+  hw.links ?? (hw.url && hw.source ? [{ url: hw.url, source: hw.source }] : []);
+// "(aliexpress.com 1)", "(aliexpress.com 2)": numbered only when a shop repeats
+const hwLinkText = (links: HwLink[], i: number) => {
+  const same = links.filter((l) => l.source === links[i].source);
+  const n = same.length > 1 ? ` ${links.slice(0, i + 1).filter((l) => l.source === links[i].source).length}` : '';
+  return `(${links[i].source}${n})`;
+};
 const PAID = '/downloads/cases/';
 // A card's downloads in display order: one entry per paid model, external
 // links unchanged. Fails the build if a card links a file that isn't bundled,
@@ -64,6 +77,7 @@ const cases = [
       printing: "Body: Screen face down. Add supports on the base plate. Head: Pig's face up. Add supports on the base plate.  Buttons: Print from PETG for extra strength. Add Rafts to secure the two buttons to the base plate during printing.",
       extraHardware: [
         { label: 'M2 x8mm screws (Qty 4)', links: [
+          { url: 'https://www.amazon.co.uk/dp/B00XP4UCBA', source: 'amazon.co.uk' },
           { url: 'https://www.amazon.de/-/en/dp/B0FKTFTB44', source: 'amazon.de' },
           { url: 'https://www.amazon.com/dp/B00XP4UCBA', source: 'amazon.com' },
         ]},
@@ -98,6 +112,7 @@ const cases = [
       printing: 'Prints support-free in the plated orientation. Add rafts to secure the two buttons to the printer bed. Badges print face down; the multi-colour detail lives in the first few layers only.',
       extraHardware: [
         { label: 'M2 x8mm screws (Qty 4)', links: [
+          { url: 'https://www.amazon.co.uk/dp/B00XP4UCBA', source: 'amazon.co.uk' },
           { url: 'https://www.amazon.de/-/en/dp/B0FKTFTB44', source: 'amazon.de' },
           { url: 'https://www.amazon.com/dp/B00XP4UCBA', source: 'amazon.com' },
         ]},
@@ -133,6 +148,7 @@ const cases = [
       screws: 'M2x8mm qty4',
       extraHardware: [
         { label: 'M2 x8mm screws (Qty 4)', links: [
+          { url: 'https://www.amazon.co.uk/dp/B00XP4UCBA', source: 'amazon.co.uk' },
           { url: 'https://www.amazon.de/-/en/dp/B0FKTFTB44', source: 'amazon.de' },
           { url: 'https://www.amazon.com/dp/B00XP4UCBA', source: 'amazon.com' },
         ]},
@@ -498,16 +514,21 @@ let imgCounter = 0;
                     <div class="col-span-2">
                       <span class="font-medium text-gray-900">Extra Hardware:</span>
                       <ul class="mt-1 space-y-1">
-                        {c.specs.extraHardware.map((hw) => (
-                          <li class="text-gray-600">
-                            {hw.label}
-                            {hw.links ? hw.links.map((link, i) => (
-                              <a href={link.url} target="_blank" rel="noopener noreferrer" class="text-pink hover:underline ml-1">({link.source}{hw.links.filter((l) => l.source === link.source).length > 1 ? ` ${hw.links.slice(0, i + 1).filter((l) => l.source === link.source).length}` : ''})</a>
-                            )) : hw.url && (
-                              <a href={hw.url} target="_blank" rel="noopener noreferrer" class="text-pink hover:underline ml-1">({hw.source})</a>
-                            )}
-                          </li>
-                        ))}
+                        {c.specs.extraHardware.map((hw) => {
+                          const links = hwLinks(hw);
+                          const regional = links.filter((l) => AMAZON_REGION[l.source]).length > 1;
+                          return (
+                            <li class="text-gray-600" data-hw-regional={regional ? '' : undefined}>
+                              {hw.label}
+                              {links.map((link, i) => (
+                                <a href={link.url} target="_blank" rel="noopener noreferrer" data-region={AMAZON_REGION[link.source]} class="text-pink hover:underline ml-1">{hwLinkText(links, i)}</a>
+                              ))}
+                              {regional && (
+                                <button type="button" class="hw-other-stores hidden ml-1 text-gray-400 hover:text-pink underline">other stores</button>
+                              )}
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
                   )}
@@ -820,6 +841,36 @@ let imgCounter = 0;
     render();
   });
   render();
+</script>
+
+<script>
+  // Extra hardware: show the Amazon store for the visitor's region and keep
+  // the others one click away. The region is guessed from the device's time
+  // zone, in the browser only (nothing is sent anywhere). With no match, or
+  // without JavaScript, every link shows.
+  let tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {}
+  // amazon.co.uk also serves Ireland and the Crown Dependencies
+  const UK_ZONES = ['Europe/London', 'Europe/Belfast', 'Europe/Dublin', 'Europe/Guernsey', 'Europe/Jersey', 'Europe/Isle_of_Man'];
+  const region = UK_ZONES.includes(tz) ? 'uk'
+    : tz.startsWith('Europe/') ? 'eu'
+    : tz.startsWith('America/') || tz === 'Pacific/Honolulu' ? 'us'
+    : '';
+  if (region) {
+    document.querySelectorAll<HTMLElement>('[data-hw-regional]').forEach((li) => {
+      const stores = [...li.querySelectorAll<HTMLElement>('a[data-region]')];
+      if (!stores.some((a) => a.dataset.region === region)) return;
+      const others = stores.filter((a) => a.dataset.region !== region);
+      others.forEach((a) => a.classList.add('hidden'));
+      const more = li.querySelector<HTMLButtonElement>('.hw-other-stores');
+      if (!more) return;
+      more.classList.remove('hidden');
+      more.addEventListener('click', () => {
+        others.forEach((a) => a.classList.remove('hidden'));
+        more.remove();
+      });
+    });
+  }
 </script>
 
 </BaseLayout>

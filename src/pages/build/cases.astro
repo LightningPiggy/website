@@ -63,7 +63,10 @@ const cases = [
       material: 'Body & Head: PLA or PETG | Buttons: PETG',
       printing: "Body: Screen face down. Add supports on the base plate. Head: Pig's face up. Add supports on the base plate.  Buttons: Print from PETG for extra strength. Add Rafts to secure the two buttons to the base plate during printing.",
       extraHardware: [
-        { label: 'M2 x8mm screws (Qty 4)', url: 'https://www.amazon.de/-/en/dp/B0FKTFTB44', source: 'amazon.de' },
+        { label: 'M2 x8mm screws (Qty 4)', links: [
+          { url: 'https://www.amazon.de/-/en/dp/B0FKTFTB44', source: 'amazon.de' },
+          { url: 'https://www.amazon.com/dp/B00XP4UCBA', source: 'amazon.com' },
+        ]},
         { label: 'Compact USB-C 90° adapter (Qty 1)', links: [
           { url: 'https://www.aliexpress.com/item/1005007464640232.html', source: 'aliexpress.com' },
           { url: 'https://www.aliexpress.com/item/1005008012962967.html', source: 'aliexpress.com' },
@@ -94,7 +97,10 @@ const cases = [
       material: 'Stand: PLA or PETG | Badges: PLA (multi-colour)',
       printing: 'Prints support-free in the plated orientation. Add rafts to secure the two buttons to the printer bed. Badges print face down; the multi-colour detail lives in the first few layers only.',
       extraHardware: [
-        { label: 'M2 x8mm screws (Qty 4)', url: 'https://www.amazon.de/-/en/dp/B0FKTFTB44', source: 'amazon.de' },
+        { label: 'M2 x8mm screws (Qty 4)', links: [
+          { url: 'https://www.amazon.de/-/en/dp/B0FKTFTB44', source: 'amazon.de' },
+          { url: 'https://www.amazon.com/dp/B00XP4UCBA', source: 'amazon.com' },
+        ]},
       ],
     },
     creator: { name: 'Jake', url: 'https://njump.me/npub1a8us7vr738n7cvdxh0gdtnt5qzrk4qe3qklhmsrs45llq2k48agqjkrvn3' },
@@ -126,7 +132,10 @@ const cases = [
       printing: 'Camera face down. Add rafts to secure the two buttons to the printer bed.',
       screws: 'M2x8mm qty4',
       extraHardware: [
-        { label: 'M2 x8mm screws (Qty 4)', url: 'https://www.amazon.de/-/en/dp/B0FKTFTB44', source: 'amazon.de' },
+        { label: 'M2 x8mm screws (Qty 4)', links: [
+          { url: 'https://www.amazon.de/-/en/dp/B0FKTFTB44', source: 'amazon.de' },
+          { url: 'https://www.amazon.com/dp/B00XP4UCBA', source: 'amazon.com' },
+        ]},
       ],
     },
     creator: { name: 'Richard', url: 'https://njump.me/npub1dwekunm9w9agazkwcq88ymxmj0j3qgxcu4mwfqnjqvyusa9cuxrs0wsqel' },
@@ -173,12 +182,28 @@ const cases = [
       material: 'PLA or PETG',
       printing: 'Layer height 0.2mm, 4 perimeters (so the brass inserts grip well), 10% infill, PLA. Supports on the build plate only: remove them all afterwards, including from the screw holes. The project file has a colour change at 50.2mm. To assemble, melt the brass inserts in with a soldering iron, keeping them upright, then join the left and right halves with the M4 screws.',
       extraHardware: [
-        { label: 'M4 x 50mm countersunk hex socket screws (Qty 2)', url: 'https://www.amazon.co.uk/dp/B071JGL964', source: 'amazon.co.uk' },
-        { label: 'M4 x 6mm brass heat-set inserts, 6mm OD (Qty 2)', url: 'https://www.amazon.co.uk/dp/B09MCVW4GQ', source: 'amazon.co.uk' },
-        { label: '2.5mm hex key (Qty 1)', url: 'https://www.amazon.co.uk/dp/B0C3BZVHNC', source: 'amazon.co.uk' },
+        { label: 'M4 x 50mm countersunk hex socket screws (Qty 2)', links: [
+          { url: 'https://www.amazon.co.uk/dp/B071JGL964', source: 'amazon.co.uk' },
+          { url: 'https://www.amazon.de/-/en/dp/B071JGL964', source: 'amazon.de' },
+          { url: 'https://www.amazon.com/dp/B071JGL964', source: 'amazon.com' },
+        ]},
+        { label: 'M4 x 6mm brass heat-set inserts, 6mm OD (Qty 2)', links: [
+          { url: 'https://www.amazon.co.uk/dp/B09MCVW4GQ', source: 'amazon.co.uk' },
+          { url: 'https://www.amazon.de/-/en/dp/B0CX8VQYWM', source: 'amazon.de' },
+          { url: 'https://www.amazon.com/dp/B0CB8MY18Z', source: 'amazon.com' },
+        ]},
+        { label: '2.5mm hex key (Qty 1)', links: [
+          { url: 'https://www.amazon.co.uk/dp/B0C3BZVHNC', source: 'amazon.co.uk' },
+          { url: 'https://www.amazon.de/-/en/dp/B01ASVSO5S', source: 'amazon.de' },
+          { url: 'https://www.amazon.com/dp/B0CCW37TS8', source: 'amazon.com' },
+        ]},
         { label: 'Optional: 3.7V 1300mAh LiPo battery, size LP603759 (6 x 37 x 59mm), with a JST-PH 2.0 plug (Qty 1)' },
         { label: 'Optional, with the battery: 2-pin adapter cable, micro JST 1.25 female to JST-PH 2.0 male, to connect the battery to the board (Qty 1)' },
-        { label: 'Optional: SW-520D tilt switch, soldered between pin 32 and 3V3 (Qty 1)', url: 'https://www.amazon.co.uk/dp/B07S7JBR4P', source: 'amazon.co.uk' },
+        { label: 'Optional: SW-520D tilt switch, soldered between pin 32 and 3V3 (Qty 1)', links: [
+          { url: 'https://www.amazon.co.uk/dp/B07S7JBR4P', source: 'amazon.co.uk' },
+          { url: 'https://www.amazon.de/-/en/dp/B07SK1CVMD', source: 'amazon.de' },
+          { url: 'https://www.amazon.com/dp/B07S8HH6GC', source: 'amazon.com' },
+        ]},
       ],
     },
     creator: { name: 'Isaac Weeks, Ben Weeks and family', url: 'https://njump.me/npub17dfg3tynlv39m0e9z8a0t558e7plet96xg9g4uu6q84caykq8jtqwdy09f' },
@@ -477,7 +502,7 @@ let imgCounter = 0;
                           <li class="text-gray-600">
                             {hw.label}
                             {hw.links ? hw.links.map((link, i) => (
-                              <a href={link.url} target="_blank" rel="noopener noreferrer" class="text-pink hover:underline ml-1">({link.source}{hw.links.length > 1 ? ` ${i + 1}` : ''})</a>
+                              <a href={link.url} target="_blank" rel="noopener noreferrer" class="text-pink hover:underline ml-1">({link.source}{hw.links.filter((l) => l.source === link.source).length > 1 ? ` ${hw.links.slice(0, i + 1).filter((l) => l.source === link.source).length}` : ''})</a>
                             )) : hw.url && (
                               <a href={hw.url} target="_blank" rel="noopener noreferrer" class="text-pink hover:underline ml-1">({hw.source})</a>
                             )}

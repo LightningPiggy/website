@@ -141,8 +141,22 @@ const communitySupportersMain = communitySupporters.map((s) => ({
                     </a>
                   ) : (
                     <>
-                      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-pink/10 flex items-center justify-center text-pink text-lg font-bold">
-                        {profile.displayName.charAt(0).toUpperCase()}
+                      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gray-100 overflow-hidden relative">
+                        {profile.avatar ? (
+                          <img
+                            src={profile.avatar}
+                            alt={profile.displayName}
+                            class="w-full h-full object-cover"
+                            width="56"
+                            height="56"
+                            loading="lazy"
+                            decoding="async"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                          />
+                        ) : null}
+                        <div class="w-full h-full bg-pink/10 flex items-center justify-center text-pink text-lg font-bold" style={profile.avatar ? "display: none;" : ""}>
+                          {profile.displayName.charAt(0).toUpperCase()}
+                        </div>
                       </div>
                       <h3 class="font-semibold text-gray-900 text-sm">
                         {person.isBitcoinKid && <span class="mr-1">⭐️</span>}
@@ -242,8 +256,22 @@ const communitySupportersMain = communitySupporters.map((s) => ({
                     </a>
                   ) : (
                     <>
-                      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-pink/10 flex items-center justify-center text-pink text-lg font-bold">
-                        {profile.displayName.charAt(0).toUpperCase()}
+                      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gray-100 overflow-hidden relative">
+                        {profile.avatar ? (
+                          <img
+                            src={profile.avatar}
+                            alt={profile.displayName}
+                            class="w-full h-full object-cover"
+                            width="56"
+                            height="56"
+                            loading="lazy"
+                            decoding="async"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                          />
+                        ) : null}
+                        <div class="w-full h-full bg-pink/10 flex items-center justify-center text-pink text-lg font-bold" style={profile.avatar ? "display: none;" : ""}>
+                          {profile.displayName.charAt(0).toUpperCase()}
+                        </div>
                       </div>
                       <h3 class="font-semibold text-gray-900 text-sm">
                         {person.isBitcoinKid && <span class="mr-1">⭐️</span>}
@@ -343,8 +371,22 @@ const communitySupportersMain = communitySupporters.map((s) => ({
                     </a>
                   ) : (
                     <>
-                      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-pink/10 flex items-center justify-center text-pink text-lg font-bold">
-                        {profile.displayName.charAt(0).toUpperCase()}
+                      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gray-100 overflow-hidden relative">
+                        {profile.avatar ? (
+                          <img
+                            src={profile.avatar}
+                            alt={profile.displayName}
+                            class="w-full h-full object-cover"
+                            width="56"
+                            height="56"
+                            loading="lazy"
+                            decoding="async"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                          />
+                        ) : null}
+                        <div class="w-full h-full bg-pink/10 flex items-center justify-center text-pink text-lg font-bold" style={profile.avatar ? "display: none;" : ""}>
+                          {profile.displayName.charAt(0).toUpperCase()}
+                        </div>
                       </div>
                       <h3 class="font-semibold text-gray-900 text-sm">
                         {person.isBitcoinKid && <span class="mr-1">⭐️</span>}

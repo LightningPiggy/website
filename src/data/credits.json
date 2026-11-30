@@ -197,7 +197,7 @@
     },
     {
       "name": "Satoshi Summer Camp & BSTEM",
-      "url": "https://bstem.co",
+      "url": "",
       "avatar": "",
       "isBitcoinKid": false,
       "nostrUrl": "",
@@ -353,11 +353,11 @@
     },
     {
       "name": "Samatha de Waal",
-      "url": "https://twitter.com/SamTheBTCKid",
+      "url": "",
       "avatar": "/images/profiles/samatha-de-waal-26062f5f.jpg",
       "isBitcoinKid": true,
       "nostrUrl": "",
-      "xUrl": "https://twitter.com/SamTheBTCKid",
+      "xUrl": "",
       "githubUrl": "",
       "contribution": "Inspirational speech at BTC Prague 2023."
     },

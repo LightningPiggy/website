@@ -23,8 +23,9 @@ const sections = [
     subtitle: 'Young people turning passion into purpose - real stories of smart savers building businesses.',
     items: [
       {
+        // Its website (beehappyfarm.co.uk) stopped working in November 2026,
+        // so the name is shown without a link.
         name: 'Bee Happy Farm',
-        url: 'https://beehappyfarm.co.uk',
         description: 'Run by 9-year-old Nineveh, Bee Happy Farm offers child-friendly experience days where visitors meet goats, chickens, ducks, and ~50,000 bees. An aspiring vet, Nineveh shares tours and fascinating facts about all the animals.',
       },
     ],
@@ -90,7 +91,11 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
               <div class="p-6 bg-white rounded-2xl border border-gray-200 hover:shadow-lg hover:border-pink/30 transition-all group">
                 <div class="flex items-center justify-between mb-2">
                   <h3 class="text-lg font-bold text-gray-900">
-                    <a href={item.url} target="_blank" rel="noopener noreferrer" class="hover:text-pink transition-colors">{item.name} →</a>
+                    {item.url ? (
+                      <a href={item.url} target="_blank" rel="noopener noreferrer" class="hover:text-pink transition-colors">{item.name} →</a>
+                    ) : (
+                      item.name
+                    )}
                   </h3>
                 </div>
                 {item.descriptionHtml ? (

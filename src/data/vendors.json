@@ -75,6 +75,18 @@
       "nostrUrl": "https://njump.me/npub135q6dvnjah9023xszmjs2wvd4gqhn2trku52wt2lv8cl4hc8ltjsk0w4sq",
       "xUrl": "https://twitter.com/ZijlstraMario",
       "featured": true
+    },
+    {
+      "name": "CryptoMachine",
+      "country": "United States",
+      "shippingRegions": [],
+      "shopType": "online",
+      "description": "Sells the Lightning Piggy p1 assembled and pre-flashed, or as a DIY kit, plus Bitcoin mining and self-custody gear. Ships within the US only.",
+      "url": "https://cryptomachine.shop/product/lightning-piggy-bitcoin-savings-bank/",
+      "logo": "https://cryptomachine.shop/wp-content/uploads/2025/12/CMLogo-150x150.png",
+      "nostrUrl": "",
+      "xUrl": "https://x.com/ttokkyo2",
+      "featured": true
     }
   ]
 }

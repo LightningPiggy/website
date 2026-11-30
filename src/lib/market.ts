@@ -76,6 +76,10 @@ export interface Seed {
   fallbackName: string;
   fallbackLogo: string;
   fallbackAbout: string;
+  // Show the listing's own name, description and logo (vendors.json) instead
+  // of the ones on the vendor's Nostr profile, e.g. when the profile is the
+  // owner's personal one rather than the store's.
+  useListing?: boolean;
   storeUrl: string;
   shopType: string;
   location: string;
@@ -299,10 +303,19 @@ export function buildVendorViews(
       });
     }
 
+    const profileName = p.display_name || p.name || '';
+    const profilePicture = sanitizeUrl(p.picture || '');
+    const profileAbout = p.about || '';
     views.push({
-      name: p.display_name || p.name || seed.fallbackName,
-      picture: sanitizeUrl(p.picture || '') || seed.fallbackLogo,
-      about: p.about || seed.fallbackAbout || '',
+      name: seed.useListing
+        ? seed.fallbackName || profileName
+        : profileName || seed.fallbackName,
+      picture: seed.useListing
+        ? seed.fallbackLogo || profilePicture
+        : profilePicture || seed.fallbackLogo,
+      about: seed.useListing
+        ? seed.fallbackAbout || profileAbout
+        : profileAbout || seed.fallbackAbout || '',
       nip05: p.nip05 || '',
       lud16: p.lud16 || p.lud06 || '',
       website: sanitizeUrl(p.website || '') || seed.storeUrl,

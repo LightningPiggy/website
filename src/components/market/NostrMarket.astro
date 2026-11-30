@@ -35,6 +35,9 @@ interface Vendor {
   shippingRegions?: string[];
   nostrUrl?: string;
   featured?: boolean;
+  // Set by hand in vendors.json (the admin's export keeps it): show this
+  // entry's name, description and logo instead of the Nostr profile's.
+  useListingDetails?: boolean;
   products?: { mode?: string; include?: string[]; keywords?: string[] };
 }
 interface Props {
@@ -52,6 +55,7 @@ const seeds: Seed[] = vendors.map((v) => ({
   fallbackName: v.name,
   fallbackLogo: v.logo || '',
   fallbackAbout: v.description || '',
+  useListing: !!v.useListingDetails,
   storeUrl: v.url || '',
   shopType: v.shopType || 'online',
   location: [v.country, (v.shippingRegions || []).length ? 'Ships to ' + (v.shippingRegions || []).join(', ') : '']

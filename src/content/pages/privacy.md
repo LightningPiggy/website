@@ -3,10 +3,10 @@ title: "Privacy Policy"
 slug: "privacy"
 description: "What personal data Lightning Piggy collects, publishes and shares, why, and the choices and rights you have."
 pubDate: 2026-06-26
-updatedDate: 2026-11-16
+updatedDate: 2026-11-30
 ---
 
-**Last updated: 16 November 2026**
+**Last updated: 30 November 2026**
 
 **What changed on 15 November 2026:** the admin pages of our LNbits server are now behind a sign-in page that only our team uses. Nothing changes for visitors or for anyone who pays us. We describe what the sign-in page records, how long that is kept, the cookies and browser storage it uses and the emails it sends our team (see 1, 2a, 2e, 6, 7, 9 and 11).
 
@@ -214,7 +214,7 @@ Please note the limits of what we can remove. We can take your details off the W
 
 ## 11. Children's privacy
 
-The Services are intended to be set up and supervised by a parent or legal guardian (see our [Terms & Conditions](/terms/)). Because the Services have no accounts other than our own team's (see 2e), we do not knowingly collect personal data directly from children. If you believe a child has provided us with personal data (for example, by emailing us or submitting a form), contact us and we will delete what we can (see section 10). Some pages name or show young people, sometimes with their age: the Bitcoin Kids page and credits, case-design credits, some news posts, community and workshop photos, and Character Design Challenge entries. We publish a young person's name, photo or age only with the agreement of their parent or legal guardian. If you are a parent or legal guardian, or the young person concerned, and would like any of these removed, contact us and we will remove them from the Website (see section 10 for copies we cannot remove).
+The Services are intended to be set up and supervised by a parent or legal guardian (see our [Terms & Conditions](/terms/)). Because the Services have no accounts other than our own team's (see 2e), we do not knowingly collect personal data directly from children. If you believe a child has provided us with personal data (for example, by emailing us or submitting a form), contact us and we will delete what we can (see section 10). Some pages name or show young people, sometimes with their age: the Smart Savers page, the Bitcoin Kids credits, case-design credits, some news posts, community and workshop photos, and Character Design Challenge entries. We publish a young person's name, photo or age only with the agreement of their parent or legal guardian. If you are a parent or legal guardian, or the young person concerned, and would like any of these removed, contact us and we will remove them from the Website (see section 10 for copies we cannot remove).
 
 ## 12. Security
 

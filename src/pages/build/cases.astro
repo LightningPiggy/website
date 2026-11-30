@@ -171,7 +171,15 @@ const cases = [
       displaySize: '2.13 inch',
       os: 'Embedded',
       material: 'PLA or PETG',
-      printing: 'TBC',
+      printing: 'Layer height 0.2mm, 4 perimeters (so the brass inserts grip well), 10% infill, PLA. Supports on the build plate only: remove them all afterwards, including from the screw holes. The project file has a colour change at 50.2mm. To assemble, melt the brass inserts in with a soldering iron, keeping them upright, then join the left and right halves with the M4 screws.',
+      extraHardware: [
+        { label: 'M4 x 50mm countersunk hex socket screws (Qty 2)', url: 'https://www.amazon.co.uk/dp/B071JGL964', source: 'amazon.co.uk' },
+        { label: 'M4 x 6mm brass heat-set inserts, 6mm OD (Qty 2)', url: 'https://www.amazon.co.uk/dp/B09MCVW4GQ', source: 'amazon.co.uk' },
+        { label: '2.5mm hex key (Qty 1)', url: 'https://www.amazon.co.uk/dp/B0C3BZVHNC', source: 'amazon.co.uk' },
+        { label: '3.7V 1300mAh LiPo battery, size LP603759 (6 x 37 x 59mm), with a JST-PH 2.0 plug (Qty 1)' },
+        { label: '2-pin adapter cable, micro JST 1.25 female to JST-PH 2.0 male, to connect the battery to the board (Qty 1)' },
+        { label: 'SW-520D tilt switch, soldered between pin 32 and 3V3 (Qty 1)', url: 'https://www.amazon.co.uk/dp/B07S7JBR4P', source: 'amazon.co.uk' },
+      ],
     },
     creator: { name: 'Isaac Weeks, Ben Weeks and family', url: 'https://njump.me/npub17dfg3tynlv39m0e9z8a0t558e7plet96xg9g4uu6q84caykq8jtqwdy09f' },
     downloads: [

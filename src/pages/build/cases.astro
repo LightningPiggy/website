@@ -175,6 +175,7 @@ const cases = [
     },
     creator: { name: 'Isaac Weeks, Ben Weeks and family', url: 'https://njump.me/npub17dfg3tynlv39m0e9z8a0t558e7plet96xg9g4uu6q84caykq8jtqwdy09f' },
     downloads: [
+      { label: 'Download Model File', url: '/downloads/cases/lightningpiggy-v1-robotechy.3mf' },
       { label: 'Ready Printed', url: 'https://www.robotechy.com/' },
     ],
   },
@@ -504,6 +505,7 @@ let imgCounter = 0;
                       data-dl-min={minSupportFor(g.formats)}
                       data-dl-name={titleOf(c)}
                       data-dl-creator={c.creator.name}
+                      data-dl-licence={c.licence?.name || ''}
                       class="dl-support inline-flex items-center gap-1.5 px-3 py-1.5 bg-pink text-white hover:bg-gray-900 text-sm font-medium rounded-lg transition-colors"
                     >
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -552,8 +554,9 @@ let imgCounter = 0;
     <h3 id="dl-title" class="text-xl font-bold text-gray-900 mb-1">Support the project</h3>
     <p id="dl-sub" class="text-sm text-gray-500 mb-4"></p>
     <p class="text-gray-600 text-sm mb-4">
-      The model files are <strong>CC BY-SA 4.0</strong> - free to share and remix. Paying isn't a licence, it's a
-      thank-you that supports Lightning Piggy and unlocks the download here.
+      <span id="dl-licence">The model files are <strong id="dl-licence-name"></strong> - free to share and remix. Paying
+      isn't a licence, it's a thank-you</span><span id="dl-no-licence" class="hidden">Paying is a thank-you</span>
+      that supports Lightning Piggy and unlocks the download here.
     </p>
     <div class="flex flex-wrap gap-2 mb-3" id="dl-amounts">
       <button type="button" data-amount="3" class="dl-amt px-4 py-2 rounded-full text-sm font-medium bg-gray-100 text-gray-700 hover:bg-gray-200">$3</button>
@@ -625,6 +628,12 @@ let imgCounter = 0;
       const el = btn as HTMLElement;
       file = el.dataset.dlFile || '';
       sub.textContent = `${el.dataset.dlName} - designed by ${el.dataset.dlCreator} - ${file}`;
+      // Each card's own licence; a card without one gets no licence claim
+      const licence = el.dataset.dlLicence || '';
+      const licenceName = document.getElementById('dl-licence-name');
+      if (licenceName) licenceName.textContent = licence;
+      document.getElementById('dl-licence')?.classList.toggle('hidden', !licence);
+      document.getElementById('dl-no-licence')?.classList.toggle('hidden', !!licence);
       const formats = (el.dataset.dlFormats || '').split(',').filter(Boolean).map((f) => f.toUpperCase());
       const fNote = document.getElementById('dl-formats-note');
       if (fNote) {

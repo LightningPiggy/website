@@ -29,7 +29,7 @@ If you already have the board, follow these steps:
 
 1. Choose a wallet that supports Nostr Wallet Connect (NWC).
    - **For beginners:** We recommend a classic [Coinos](https://coinos.io) account - it's simple and custodial (with the option to auto-withdraw to cold storage), so you can get started quickly.
-   - **For a non-custodial setup:** We recommend [LNbits](https://lnbits.com/) or [Alby Hub](https://albyhub.com/) - both support multiple friends and family accounts and are easy to use.
+   - **For a non-custodial setup:** We recommend [LNbits](https://lnbits.com/) or [Alby Hub](https://getalby.com/alby-hub) - both support multiple friends and family accounts and are easy to use.
 
    Once your wallet is set up, copy your **Lightning address** and **NWC link** - you'll need both later. Your piggy only needs to see payments, so don't give the link permission to send.
 
@@ -84,7 +84,7 @@ Choose an NWC-enabled wallet and follow the provider's setup instructions. Here 
 
 | Wallet | Description |
 |--------|-------------|
-| [Alby Hub](https://albyhub.com/) | Self-custodial, open-source lightning wallet that connects to apps |
+| [Alby Hub](https://getalby.com/alby-hub) | Self-custodial, open-source lightning wallet that connects to apps |
 | [Cashu](https://wallet.cashu.me) | Free, open-source Bitcoin wallet that uses ecash |
 | [Coinos](https://coinos.io/) | Free web wallet and payment page: classic accounts are custodial, the new v3 is self-custodial |
 | [Primal](https://primal.net/) | Popular nostr client with a built-in self-custodial wallet (Spark) that works while your phone is online |

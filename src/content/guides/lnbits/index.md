@@ -38,7 +38,7 @@ This setup strikes a balance between control and convenience and is ideal for th
 - Requires some technical knowledge to configure.
 - Involves some additional fees (only a few sats) for a Virtual Private Server (VPS) and a Lightning Service Provider (LSP) for channel and liquidity management.
 
-How: Check out this excellent guide from [Ereignishorizont](https://ereignishorizont.xyz/blitzbank/en/).
+How: Check out this excellent guide from [Ereignishorizont](https://ereignishorizont.xyz/en/blitzbank_en/).
 
 **c) Using an LNbits Service Provider in the Cloud.**
 

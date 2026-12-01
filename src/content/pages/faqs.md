@@ -10,7 +10,7 @@ Unlike a traditional piggy bank, they're not "inside the piggy." They live in th
 
 ## Does Lightning Piggy custody funds?
 
-Absolutely not, and we don't want to. Lightning Piggy is an open-source project run by volunteers. The device simply connects to a wallet of your choice. As bitcoiners, we live by "not your keys, not your coins," so we recommend connecting it with your own self-custodial wallet wherever possible. We can recommend [LNbits](https://lnbits.com/) or [Alby Hub](https://albyhub.com/) since both support multiple family accounts and are easy to use.
+Absolutely not, and we don't want to. Lightning Piggy is an open-source project run by volunteers. The device simply connects to a wallet of your choice. As bitcoiners, we live by "not your keys, not your coins," so we recommend connecting it with your own self-custodial wallet wherever possible. We can recommend [LNbits](https://lnbits.com/) or [Alby Hub](https://getalby.com/alby-hub) since both support multiple family accounts and are easy to use.
 
 That said, we understand the tradeoffs with pocket-money sized amounts, especially when it comes to ease and speed. Connecting to a custodial wallet can be a reasonable choice if the balance is small, or if you set up an auto-sweep to cold storage. Some custodial wallets have this feature baked in, such as in the case of [CoinOS](https://coinos.io).
 

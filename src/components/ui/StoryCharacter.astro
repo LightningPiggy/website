@@ -1,0 +1,26 @@
+---
+// A round character portrait with the character's name underneath, for
+// illustrated stories such as /about/origin-story/.
+interface Props {
+  src: string;
+  name: string;
+  alt: string;
+  size?: 'md' | 'sm';
+}
+
+const { src, name, alt, size = 'md' } = Astro.props;
+const dims = size === 'sm' ? 'w-24 h-24 md:w-28 md:h-28' : 'w-28 h-28 md:w-36 md:h-36';
+---
+
+<figure class="shrink-0 flex flex-col items-center">
+  <img
+    src={src}
+    alt={alt}
+    width="384"
+    height="384"
+    loading="lazy"
+    decoding="async"
+    class={`${dims} rounded-full border-4 border-gray-900 shadow-md`}
+  />
+  <figcaption class="mt-2 font-sans text-sm font-bold text-gray-900">{name}</figcaption>
+</figure>

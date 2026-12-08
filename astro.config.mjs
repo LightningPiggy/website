@@ -69,7 +69,9 @@ export default defineConfig({
     cacheDir: `/tmp/vite-cache-lp4-${ROOT_KEY}`,
     // Worktrees under .claude/ are separate checkouts; their changes (an
     // astro.config.mjs edit, say) must not restart this one's dev server.
-    server: { watch: { ignored: ['**/.claude/**'] } },
+    // Only this checkout's own .claude/: a worktree's files are themselves
+    // under a .claude/ folder, so '**/.claude/**' left its dev server blind.
+    server: { watch: { ignored: [fileURLToPath(new URL('./.claude/', import.meta.url)) + '**'] } },
   },
   // Help moved onto the build page, the NIP-05 page was folded into /market,
   // and the v1/v2 build guides were renamed classic/p1. netlify.toml answers

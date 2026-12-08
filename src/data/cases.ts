@@ -1,0 +1,362 @@
+// The cases and enclosures: the Cases page (/build/cases/) shows them in full, and the Market's
+// cases shelf (/market/#cases) as cards. Paid downloads are checked against the bundled files
+// when the site is built (src/lib/caseDownloads.ts).
+
+// edition: on a card with editions, the one edition the file belongs to (others hide it)
+export type Dl = { label: string; url: string; source?: string; edition?: string };
+
+// An extra-hardware shop link: the page shows each visitor their own Amazon store first.
+export type HwLink = { url: string; source: string };
+
+export const cases = [
+  {
+    name: 'Genesis Piggy',
+    anchor: 'p1-genesis-piggy',
+    tag: 'ESP32-S3 2 inch',
+    description: "Genesis Piggy is back with a fresh redesign, purpose-built for the Waveshare 2-inch touch LCD board. Same classic proportions, but with some key upgrades: a fully rotating head that can be positioned at any angle, a cleaner look with the cable routed behind the scenes, and easy button access from the piggy's rear.",
+    images: [
+      '/images/cases/genesispiggy-lcd-photo-04.jpeg',
+      '/images/cases/genesispiggy-lcd-photo-01.jpeg',
+      '/images/cases/genesispiggy-lcd-photo-03.jpeg',
+      '/images/cases/genesispiggy-lcd-photo-02.jpeg',
+    ],
+    specs: {
+      board: 'Waveshare ESP32-S3 2inch Touch Display',
+      displaySize: '2 inch',
+      os: 'MicroPythonOS',
+      material: 'Body & Head: PLA or PETG | Buttons: PETG',
+      printing: "Body: Screen face down. Add supports on the base plate. Head: Pig's face up. Add supports on the base plate.  Buttons: Print from PETG for extra strength. Add Rafts to secure the two buttons to the base plate during printing.",
+      extraHardware: [
+        { label: 'M2 x8mm screws (Qty 4)', links: [
+          { url: 'https://www.amazon.co.uk/dp/B00XP4UCBA', source: 'amazon.co.uk' },
+          { url: 'https://www.amazon.de/-/en/dp/B0FKTFTB44', source: 'amazon.de' },
+          { url: 'https://www.amazon.com/dp/B00XP4UCBA', source: 'amazon.com' },
+        ]},
+        { label: 'Compact USB-C 90° adapter (Qty 1)', links: [
+          { url: 'https://www.aliexpress.com/item/1005007464640232.html', source: 'aliexpress.com' },
+          { url: 'https://www.aliexpress.com/item/1005008012962967.html', source: 'aliexpress.com' },
+        ]},
+      ],
+    },
+    creator: { name: 'Richard', url: 'https://njump.me/npub1dwekunm9w9agazkwcq88ymxmj0j3qgxcu4mwfqnjqvyusa9cuxrs0wsqel' },
+    licence: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+    downloads: [
+      { label: 'Download Model File', url: '/downloads/cases/lightningpiggy-v2-genesis.3mf' },
+    ],
+  },
+  {
+    name: 'ZapStand',
+    anchor: 'p1-zapstand',
+    tag: 'ESP32-S3 2 inch',
+    description: "The 'ZapStand' desk edition sits at a comfortable viewing angle on your desk or counter, keeping the screen easy to see and easy to tap. Its party trick is the swappable badge: printed inserts drop into a pocket on the front and can be changed in seconds - print your name, your favourite project's logo, or whatever you fancy, and show it off alongside your Piggy.",
+    images: [
+      '/images/cases/zapstand-lcd-01.png',
+      '/images/cases/zapstand-lcd-02.png',
+      '/images/cases/zapstand-lcd-03.png',
+      '/images/cases/zapstand-lcd-04.png',
+    ],
+    specs: {
+      board: 'Waveshare ESP32-S3 2inch Touch Display',
+      displaySize: '2 inch',
+      os: 'MicroPythonOS',
+      material: 'Stand: PLA or PETG | Badges: PLA (multi-colour)',
+      printing: 'Prints support-free, every piece turned the way it prints. Add rafts to secure the two buttons to the printer bed. The badges print flat, each colour its own part, with 0.2 mm layers; the README in the download covers colours, settings and assembly.',
+      extraHardware: [
+        { label: 'M2 x8mm screws (Qty 4)', links: [
+          { url: 'https://www.amazon.co.uk/dp/B00XP4UCBA', source: 'amazon.co.uk' },
+          { url: 'https://www.amazon.de/-/en/dp/B0FKTFTB44', source: 'amazon.de' },
+          { url: 'https://www.amazon.com/dp/B00XP4UCBA', source: 'amazon.com' },
+        ]},
+      ],
+    },
+    creator: { name: 'Jake', url: 'https://njump.me/npub1a8us7vr738n7cvdxh0gdtnt5qzrk4qe3qklhmsrs45llq2k48agqjkrvn3' },
+    licence: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+    // One download per stand: a zip with the stand (a plain 3MF for any slicer), its README and the
+    // SATOSHI and Lightning Piggy badges, made by the badge maker project (make-stand-files.py).
+    downloads: [
+      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Classic.zip', edition: 'classic' },
+      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Piggy.zip', edition: 'piggy' },
+      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Kitty.zip', edition: 'kitty' },
+      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Bunny.zip', edition: 'bunny' },
+      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Lion.zip', edition: 'lion' },
+      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Dino.zip', edition: 'dino' },
+      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Penguin.zip', edition: 'penguin' },
+      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Chicken.zip', edition: 'chicken' },
+    ],
+    // The same stand, board and badge slot in eight designs, as chips under the description: each
+    // switches the pictures (an animal's are images/cases/zapstand-<id>-01..04.jpg, rendered by the
+    // badge maker), the stand's download and the badge maker's stand. ?zapstand=<id> opens the
+    // card on an edition.
+    editions: [
+      { id: 'classic', name: 'Classic', files: true },
+      { id: 'piggy', name: 'Piggy', files: true },
+      { id: 'kitty', name: 'Kitty', files: true },
+      { id: 'bunny', name: 'Bunny', files: true },
+      { id: 'lion', name: 'Lion', files: true },
+      { id: 'dino', name: 'Dino', files: true },
+      { id: 'penguin', name: 'Penguin', files: true },
+      { id: 'chicken', name: 'Chicken', files: true },
+    ],
+  },
+  {
+    name: 'ZapBox!',
+    anchor: 'p1-zapbox',
+    tag: 'ESP32-S3 2 inch',
+    description: "The 'ZapBox!' pocket-size edition is engineered to be ultra-compact. Made from a single part and held together with four screws, it's perfect for travel. In fact, the team carries these very piggies on the road - an entire sounder of them fits neatly into a single backpack for workshops.",
+    images: [
+      '/images/cases/zapbox-lcd-photo-01.jpeg',
+      '/images/cases/zapbox-lcd-02.png',
+      '/images/cases/zapbox-lcd-03.png',
+      '/images/cases/zapbox-lcd-04.png',
+      '/images/cases/zapbox-lcd-05.png',
+      '/images/cases/zapbox-lcd-06.png',
+      '/images/cases/zapbox-lcd-07.png',
+    ],
+    specs: {
+      board: 'Waveshare ESP32-S3 2inch Touch Display',
+      displaySize: '2 inch',
+      os: 'MicroPythonOS',
+      material: 'PLA or PETG',
+      printing: 'Camera face down. Add rafts to secure the two buttons to the printer bed.',
+      screws: 'M2x8mm qty4',
+      extraHardware: [
+        { label: 'M2 x8mm screws (Qty 4)', links: [
+          { url: 'https://www.amazon.co.uk/dp/B00XP4UCBA', source: 'amazon.co.uk' },
+          { url: 'https://www.amazon.de/-/en/dp/B0FKTFTB44', source: 'amazon.de' },
+          { url: 'https://www.amazon.com/dp/B00XP4UCBA', source: 'amazon.com' },
+        ]},
+      ],
+    },
+    creator: { name: 'Richard', url: 'https://njump.me/npub1dwekunm9w9agazkwcq88ymxmj0j3qgxcu4mwfqnjqvyusa9cuxrs0wsqel' },
+    licence: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+    downloads: [
+      { label: 'Download Model File', url: '/downloads/cases/lightningpiggy-v2-zapbox.3mf' },
+    ],
+  },
+  {
+    name: 'ZapBox!',
+    anchor: 'zapbox-35',
+    tag: 'ESP32-S3 3.5 inch',
+    description: "The 'ZapBox!' for the Waveshare 3.5-inch touch display: the same single-part, four-screw pocket box scaled up for the larger screen, giving MicroPythonOS more room for the wallet display and QR codes while staying compact enough to travel.",
+    images: [],
+    specs: {
+      board: 'Waveshare ESP32-S3 3.5inch Touch Display',
+      displaySize: '3.5 inch',
+      os: 'MicroPythonOS',
+      material: 'PLA or PETG',
+      printing: 'Sliced for a 0.4 mm nozzle at 0.16 mm layers. Three build plates: the box, the BOOT and RST buttons, and the Zap bolt inlays. Supports are enabled in the project file.',
+    },
+    creator: { name: 'Richard', url: 'https://njump.me/npub1dwekunm9w9agazkwcq88ymxmj0j3qgxcu4mwfqnjqvyusa9cuxrs0wsqel' },
+    licence: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+    downloads: [
+      { label: 'Download Model File', url: '/downloads/cases/lightningpiggy-v2-zapbox-35.3mf' },
+    ],
+  },
+  {
+    name: 'ROBOTECHY',
+    tag: 'ESP32-T5 2.13 inch',
+    description: "Free range, grass fed, and wholesome, this little piggy is the most beautiful we've ever seen. Designed, printed, assembled and sold by enterprising young bitcoiners with a little help from the family.",
+    images: [
+      '/images/cases/robotechy-01.jpeg',
+      '/images/cases/robotechy-02.jpeg',
+      '/images/cases/robotechy-03.jpeg',
+      '/images/cases/robotechy-04.jpeg',
+      '/images/cases/robotechy-05.jpeg',
+      '/images/cases/robotechy-06.jpeg',
+    ],
+    specs: {
+      board: 'LILYGO ESP32-T5 V2.3.1 2.13inch E-Paper Display',
+      displaySize: '2.13 inch',
+      os: 'Embedded',
+      material: 'PLA or PETG',
+      printing: 'Layer height 0.2mm, 4 perimeters (so the brass inserts grip well), 10% infill, PLA. Supports on the build plate only: remove them all afterwards, including from the screw holes. The project file has a colour change at 50.2mm. To assemble, melt the brass inserts in with a soldering iron, keeping them upright, then join the left and right halves with the M4 screws.',
+      extraHardware: [
+        { label: 'M4 x 50mm countersunk hex socket screws (Qty 2)', links: [
+          { url: 'https://www.amazon.co.uk/dp/B071JGL964', source: 'amazon.co.uk' },
+          { url: 'https://www.amazon.de/-/en/dp/B071JGL964', source: 'amazon.de' },
+          { url: 'https://www.amazon.com/dp/B071JGL964', source: 'amazon.com' },
+        ]},
+        { label: 'M4 x 6mm brass heat-set inserts, 6mm OD (Qty 2)', links: [
+          { url: 'https://www.amazon.co.uk/dp/B09MCVW4GQ', source: 'amazon.co.uk' },
+          { url: 'https://www.amazon.de/-/en/dp/B0CX8VQYWM', source: 'amazon.de' },
+          { url: 'https://www.amazon.com/dp/B0CB8MY18Z', source: 'amazon.com' },
+        ]},
+        { label: '2.5mm hex key (Qty 1)', links: [
+          { url: 'https://www.amazon.co.uk/dp/B0C3BZVHNC', source: 'amazon.co.uk' },
+          { url: 'https://www.amazon.de/-/en/dp/B01ASVSO5S', source: 'amazon.de' },
+          { url: 'https://www.amazon.com/dp/B0CCW37TS8', source: 'amazon.com' },
+        ]},
+        { label: 'Optional: 3.7V 1300mAh LiPo battery, size LP603759 (6 x 37 x 59mm), with a JST-PH 2.0 plug (Qty 1)' },
+        { label: 'Optional, with the battery: 2-pin adapter cable, micro JST 1.25 female to JST-PH 2.0 male, to connect the battery to the board (Qty 1)' },
+        { label: 'Optional: SW-520D tilt switch, soldered between pin 32 and 3V3 (Qty 1)', links: [
+          { url: 'https://www.amazon.co.uk/dp/B07S7JBR4P', source: 'amazon.co.uk' },
+          { url: 'https://www.amazon.de/-/en/dp/B07SK1CVMD', source: 'amazon.de' },
+          { url: 'https://www.amazon.com/dp/B07S8HH6GC', source: 'amazon.com' },
+        ]},
+      ],
+    },
+    creator: { name: 'Isaac Weeks, Ben Weeks and family', url: 'https://njump.me/npub17dfg3tynlv39m0e9z8a0t558e7plet96xg9g4uu6q84caykq8jtqwdy09f' },
+    licence: { name: 'WTFPL', url: 'https://www.wtfpl.net/' },
+    downloads: [
+      { label: 'Download Model File', url: '/downloads/cases/lightningpiggy-v1-robotechy.3mf' },
+      { label: 'Ready Printed', url: 'https://www.robotechy.com/' },
+    ],
+  },
+  {
+    name: 'Genesis Piggy',
+    anchor: 'classic-genesis-piggy',
+    tag: 'ESP32-T5 2.13 inch',
+    description: "BlackCoffee's original cardboard pig has been reimagined in filament and can now be printed as easily, and cheaply, as fiat money. This is a draft design so expect some tweaks and please do share any ideas you may have to improve it.",
+    images: [
+      '/images/cases/genesispiggy-classic-01.jpeg',
+      '/images/cases/genesispiggy-classic-02.jpeg',
+      '/images/cases/genesispiggy-classic-03.jpeg',
+      '/images/cases/genesispiggy-classic-04.jpeg',
+      '/images/cases/genesispiggy-classic-05.jpeg',
+    ],
+    specs: {
+      board: 'LILYGO ESP32-T5 V2.3.1 2.13inch E-Paper Display',
+      displaySize: '2.13 inch',
+      os: 'Embedded',
+      material: 'PLA or PETG',
+      printing: 'Print back down (trotters up). Add supports for everything except the tail. Remove all support materials from around where the board sits.',
+    },
+    creator: { name: 'Richard', url: 'https://njump.me/npub1dwekunm9w9agazkwcq88ymxmj0j3qgxcu4mwfqnjqvyusa9cuxrs0wsqel' },
+    licence: { name: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+    downloads: [
+      { label: 'Download Model File', url: 'https://github.com/LightningPiggy/cases/tree/main/GenesisPiggy' },
+    ],
+  },
+  {
+    name: 'ZapBox!',
+    anchor: 'classic-zapbox',
+    tag: 'ESP32-T5 2.13 inch',
+    description: "The \"ZapBox!\" edition has been created to be as compact as possible, while maintaining easy access to the charging port and buttons. It's constructed from two parts, the main case and lid. No screws are necessary, everything fits together nice and snug, like a pig in a blanket.",
+    images: [
+      '/images/cases/zapbox-epaper-01.jpeg',
+      '/images/cases/zapbox-epaper-02.jpeg',
+      '/images/cases/zapbox-epaper-03.jpeg',
+    ],
+    specs: {
+      board: 'LILYGO ESP32-T5 V2.3.1 2.13inch E-Paper Display',
+      displaySize: '2.13 inch',
+      os: 'Embedded',
+      material: 'PLA or PETG',
+      printing: 'Add supports to the charging port and buttons slot. Ensure no supports interfere with the four lid/case fixing points.',
+    },
+    creator: { name: 'Richard', url: 'https://njump.me/npub1dwekunm9w9agazkwcq88ymxmj0j3qgxcu4mwfqnjqvyusa9cuxrs0wsqel' },
+    licence: { name: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+    downloads: [
+      { label: 'Download Model File', url: '/downloads/cases/lightningpiggy-v1-zapbox.3mf' },
+    ],
+  },
+  {
+    name: 'MineLightningPiggy',
+    tag: 'ESP32-T5 2.13 inch',
+    description: 'This amazing piggy has been designed by super talented 11-year old "Mixter the Boyster" who loves Minecraft and 3D printing.',
+    images: [
+      '/images/cases/minepiggy-01.jpg',
+      '/images/cases/minepiggy-02.jpg',
+      '/images/cases/minepiggy-03.jpg',
+    ],
+    specs: {
+      board: 'LILYGO ESP32-T5 V2.3.1 2.13inch E-Paper Display',
+      displaySize: '2.13 inch',
+      os: 'Embedded',
+      material: 'PLA or PETG',
+      printing: '10% infill. Tree supports. Adhesion enabled.',
+      paint: 'Gold Rub\'n\'buff paint.',
+    },
+    creator: { name: 'Mikkel the Boyster' },
+    licence: { name: 'CC BY', url: 'https://creativecommons.org/licenses/by/4.0/' },
+    downloads: [
+      { label: 'Pig (Thingiverse)', url: 'https://www.thingiverse.com/thing:4377817/files' },
+      { label: 'Bitcoin Logo (Cults3D)', url: 'https://cults3d.com/en/3d-model/art/bitcoin-gomarebasa' },
+      { label: 'Case (Thingiverse)', url: 'https://www.thingiverse.com/thing:4543101/files' },
+    ],
+  },
+  {
+    name: 'LightningPiggy Block Lamp',
+    tag: 'ESP32-T5 2.13 inch',
+    description: "Shining a light on sound money: This Minecraft-inspired savings lamp, a first of its kind, was ingeniously crafted by Silexperience and his son. The project was sparked by a curious question: \"Can bitcoin be in a piggy bank?\" This led to integrating a Lightning Piggy device inside a block shaped lamp.",
+    images: [
+      '/images/cases/blocklamp-01.jpg',
+      '/images/cases/blocklamp-02.jpg',
+    ],
+    specs: {
+      board: 'LILYGO ESP32-T5 V2.3.1 2.13inch E-Paper Display',
+      displaySize: '2.13 inch',
+      os: 'Embedded',
+      material: 'PLA or PETG',
+      printing: 'No support needed except for the main cube. 20% filling, supports 5% (cube only).',
+      notes: 'Power is provided using a 1,800 mAh lithium battery connected directly to the T5\'s USB port. The LED strip and the Lilygo are independent.',
+    },
+    creator: { name: 'Silexperience', url: 'https://njump.me/npub1zn99rseq50npesxs0zh0m396h9anz9h8u7ju5vc44c3n5m7ptuws8k7lrh' },
+    licence: { name: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+    downloads: [
+      { label: 'BASE2.stl', url: '/files/cases/block-lamp/BASE2.stl' },
+      { label: 'DOme.stl', url: '/files/cases/block-lamp/DOme.stl' },
+      { label: 'Embase.stl', url: '/files/cases/block-lamp/Embase.stl' },
+      { label: 'interieur.stl', url: '/files/cases/block-lamp/interieur.stl' },
+      { label: 'Superieur.stl', url: '/files/cases/block-lamp/Superieur.stl' },
+      { label: 'Supportbertical.stl', url: '/files/cases/block-lamp/Supportbertical.stl' },
+    ],
+  },
+  {
+    name: 'LegoBlock',
+    tag: 'ESP32-T5 2.13 inch',
+    description: 'A compact Lego-inspired block case for the Lightning Piggy.',
+    images: [
+      '/images/cases/legoblock-01.jpeg',
+      '/images/cases/legoblock-02.jpeg',
+    ],
+    specs: {
+      board: 'LILYGO ESP32-T5 V2.3.1 2.13inch or 2.66inch E-Paper Display',
+      displaySize: '2.13 and 2.66 inch',
+      os: 'Embedded',
+      material: 'PLA or PETG',
+      printing: 'Add supports to the charging port and buttons slot.',
+    },
+    creator: { name: 'Richard', url: 'https://njump.me/npub1dwekunm9w9agazkwcq88ymxmj0j3qgxcu4mwfqnjqvyusa9cuxrs0wsqel' },
+    licence: { name: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+    downloads: [
+      { label: 'LegoBlock.3mf', url: '/files/cases/legoblock/LegoBlock.3mf' },
+      { label: 'LegoBlock.stl', url: '/files/cases/legoblock/LegoBlock.stl' },
+    ],
+  },
+  {
+    name: 'LaserEngraved Piggy',
+    tag: 'ESP32-T5 2.13 inch',
+    description: 'A laser-cut plywood piggy designed and built with the help of two 11-year-old makers.',
+    images: [
+      '/images/cases/laserengraved-photo-01.jpeg',
+      '/images/cases/laserengraved-photo-02.jpeg',
+      '/images/cases/laserengraved-01.png',
+      '/images/cases/laserengraved-02.jpeg',
+    ],
+    specs: {
+      board: 'LILYGO ESP32-T5 V2.3.1 2.13inch E-Paper Display',
+      displaySize: '2.13 inch',
+      os: 'Embedded',
+      material: 'Plywood',
+      software: 'Lightburn',
+    },
+    creator: { name: 'lonerookie & two 11-year-old helpers' },
+    licence: { name: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+    downloads: [
+      { label: 'Download Model File', url: 'https://github.com/LightningPiggy/cases/tree/main/Lasercut%20Piggy%20for%202.13%20inch%20ePaper' },
+    ],
+  },
+];
+
+// Generation is derived from the board: Classic = T5 e-paper, P1 = S3 2 inch,
+// P2 = S3 3.5 inch. It prefixes each title and is the top filter row.
+export const GENERATION = { 'ESP32-T5 2.13 inch': 'Classic', 'ESP32-S3 2 inch': 'P1', 'ESP32-S3 3.5 inch': 'P2' };
+export const generationOf = (c) => GENERATION[c.tag] || 'Other';
+export const titleOf = (c) => `${generationOf(c)} ${c.name}`;
+// Headings used to get their anchor from the title text at runtime. Adding the
+// generation prefix would change those slugs, so cards without a pinned anchor
+// keep the slug of their plain name (e.g. #robotechy keeps working).
+export const slugOf = (t) => t.toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-{2,}/g, '-').replace(/^-+|-+$/g, '');
+// The heading's id on the Cases page, and so the card's link from the Market.
+export const anchorOf = (c) => c.anchor || slugOf(c.name);

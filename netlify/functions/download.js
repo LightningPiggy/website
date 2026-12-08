@@ -2,7 +2,7 @@
 // it asks BTCPay whether the invoice is settled and was paid for this model,
 // then streams the file from the private bundle. One payment covers every
 // format of the model, so an invoice for zapbox.3mf also unlocks zapbox.stl.
-//   GET ?invoice=<id>&file=<name>.<3mf|stl|step> -> the file (attachment)
+//   GET ?invoice=<id>&file=<name>.<3mf|stl|step|zip> -> the file (attachment)
 //   GET ?invoice=<id>&file=<name>.<ext>&check=1  -> JSON status, no file
 const fs = require('fs');
 const path = require('path');

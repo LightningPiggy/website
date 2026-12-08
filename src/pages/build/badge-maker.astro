@@ -1,17 +1,20 @@
 ---
 // The ZapStand Badge Maker: a name or logo badge for the ZapStand's swappable badge slot, seen on
-// the stand in 3D and downloaded ready to print. The tool is a self-contained app made in its own
+// the stand in 3D and downloaded with the stand, ready to print. The tool is a self-contained app made in its own
 // project (public/build/badge-maker/app/COPY.md says how); this page shows it in a frame under
 // the site's header, so it keeps its own layout and nothing it styles can clash with the site's.
 // ?stand=kitty is passed on to the app, which opens that stand (the Cases page links here so).
 // Back from paying for a stand (?dl=<file>&invoice=<id>, from create-download-invoice), both are
 // passed on too: the app waits for the payment, then saves the stand's zip with the buyer's badge.
+// While Lightning payments are paused (lib/lightning.ts), a notice above the app says so, as the
+// Cases page's dialog does.
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import LightningPaused from '../../components/ui/LightningPaused.astro';
 ---
 
 <BaseLayout
   title="ZapStand Badge Maker"
-  description="Design a name or logo badge for the Lightning Piggy ZapStand, see it on all eight stands in 3D, and download it ready to print."
+  description="Design a name or logo badge for the Lightning Piggy ZapStand, see it on all eight stands in 3D, and get it with the stand, ready to print."
 >
   <section class="border-b border-gray-100 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
@@ -27,6 +30,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
         Everything runs in your browser - your logo is never uploaded.
       </div>
+      <LightningPaused class="w-full">
+        <p>Our Lightning server is off for now. You can still pay with on-chain bitcoin at checkout.</p>
+        <p>On-chain payments can take a while to confirm, so add your email when you pay and we'll send your download link once yours does. Keep this page open until your zip is saved: your own badge is only in that download, while the emailed link has the stand with the SATOSHI and Lightning Piggy badges.</p>
+      </LightningPaused>
     </div>
   </section>
 

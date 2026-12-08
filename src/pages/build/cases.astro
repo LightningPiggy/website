@@ -645,7 +645,7 @@ const galleriesOf = (c) => c.editions
                   )}
                   {c.editions && (
                     <a
-                      href="/build/badge-maker?stand=classic"
+                      href="/build/badge-maker/?stand=classic"
                       data-edition-badge
                       class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium rounded-lg transition-colors"
                     >
@@ -920,8 +920,8 @@ const galleriesOf = (c) => c.editions
   // --- Editions (the ZapStand's animals) ---
   // A chip shows that edition's pictures, its own download (a download marked with an edition shows
   // only on that edition; one without files says they are coming) and points "Design your badge"
-  // at the badge maker with that stand. ?zapstand=<id> opens the card on an edition (the badge
-  // maker links here so).
+  // at the badge maker with that stand. ?zapstand=<id> opens the card on an edition (a link to
+  // share).
   for (const card of document.querySelectorAll<HTMLElement>('[data-editions]')) {
     const chips = [...card.querySelectorAll<HTMLButtonElement>('.edition-chip')];
     const show = (id: string) => {
@@ -943,7 +943,7 @@ const galleriesOf = (c) => c.editions
       const title = card.querySelector('[data-edition-title]');
       if (title) title.textContent = first ? '' : ` · ${chip.dataset.editionName}`;
       const badge = card.querySelector<HTMLAnchorElement>('[data-edition-badge]');
-      if (badge) badge.href = `/build/badge-maker?stand=${encodeURIComponent(id)}`;
+      if (badge) badge.href = `/build/badge-maker/?stand=${encodeURIComponent(id)}`;
     };
     for (const b of chips) b.addEventListener('click', () => show(b.dataset.edition || ''));
     const asked = new URLSearchParams(location.search).get('zapstand');

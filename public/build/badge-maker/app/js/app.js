@@ -118,6 +118,19 @@ async function readFile(file) {
 
 let designs = [];
 
+// A ready-made badge whose owner hasn't said yes to it yet (no "approved" in designs.json) is a
+// preview: it shows, and can be tried on the stands, but isn't handed out; the download then has the
+// SATOSHI and Lightning Piggy badges. Changing its name or colours doesn't change that; a logo of
+// one's own (uploaded) does. -> the badge waiting for its OK, or null
+function waiting() {
+  if (!state.preset || !state.logo) return null;
+  const d = designs.find((x) => x.id === state.preset);
+  if (d) return d.approved ? null : d;
+  // the list didn't load (or no longer has it): a ready-made logo still counts as waiting
+  return / \(ready-made\)$/.test(state.logo.fileName || "") ? { title: state.logo.fileName.replace(/ \(ready-made\)$/, "") } : null;
+}
+const waitingWords = (w) => `the ${w.title} badge is a preview, waiting for an OK from ${w.title}`;
+
 function readymadeUI() {
   $("#readymade").hidden = !designs.length;
   $("#readymade-list").replaceChildren(...designs.map((d) => {
@@ -130,9 +143,28 @@ function readymadeUI() {
     b.querySelector("img").src = d.svg;
     b.querySelector(".t").textContent = d.title;
     b.setAttribute("aria-label", `${d.title} badge`);
+    if (!d.approved) {
+      const tag = document.createElement("span");
+      tag.className = "tag"; tag.textContent = "Preview";
+      b.querySelector(".t").append(tag);
+      b.title = `A preview, waiting for an OK from ${d.title}`;
+      b.setAttribute("aria-label", `${d.title} Preview badge`);           // the title says what Preview means
+    }
     b.addEventListener("click", () => loadDesign(d));
     return b;
   }));
+  readymadeNote();
+}
+
+// Under the badges: what a preview means, and what happens with the one picked
+function readymadeNote() {
+  const note = $("#readymade-note");
+  if (!note) return;
+  const w = waiting();
+  note.textContent = w
+    ? `The ${w.title} badge is a preview, waiting for an OK from ${w.title}. Try it on the stands as you like; until then the download comes with the SATOSHI and Lightning Piggy badges.`
+    : "Badges marked Preview are waiting for an OK from their project. Try them on the stands as you like; they'll be in the download once the project says yes.";
+  note.hidden = !w && !designs.some((d) => !d.approved);
 }
 
 // The page's own example (the bolt and SATOSHI): its logo and name back as they start, the name a
@@ -176,6 +208,7 @@ let seq = 0, timer = 0;
 function changed() {
   save();
   downloadUI();
+  readymadeNote();
   clearTimeout(timer);
   timer = setTimeout(render, 60);
 }
@@ -756,7 +789,8 @@ async function badgeFiles() {
 }
 
 // Is the badge the page's own SATOSHI, as it opens? Then the stand comes with the SATOSHI and
-// Lightning Piggy badges; any other badge (picked, changed or made) takes their place.
+// Lightning Piggy badges; any other badge (picked, changed or made) takes their place, unless it's a
+// ready-made badge still waiting for its owner's OK (waiting()).
 let defaultSig = null;
 const designSig = (s) => JSON.stringify(DESIGN_KEYS.map((k) => (k === "logo" ? (s.logo ? [s.logo.svg, s.logo.use, +s.logo.height] : null) : s[k])));
 function isDefaultDesign() {
@@ -769,11 +803,13 @@ function isDefaultDesign() {
 }
 
 // The stand's zip with the badge: the visitor's own in place of the SATOSHI and Lightning Piggy
-// badges it comes with, unless they kept the page's own SATOSHI. -> {bytes, note}
+// badges it comes with, unless they kept the page's own SATOSHI or picked a badge that's still a
+// preview. -> {bytes, note}
 async function bundleZip(standBytes) {
   const entries = fflate.unzipSync(new Uint8Array(standBytes));
-  let note = "and the SATOSHI and Lightning Piggy badges";
-  if (!isDefaultDesign()) {
+  const w = waiting();
+  let note = "and the SATOSHI and Lightning Piggy badges" + (w ? ` (${waitingWords(w)})` : "");
+  if (!isDefaultDesign() && !w) {
     if (!current || !current.comp) throw new Error("Add a name or a logo to the badge first, or pick a ready-made badge.");
     for (const n of Object.keys(entries)) if (/^P1 ZapStand_Badge_/.test(n)) delete entries[n];
     const { files, order } = await badgeFiles();
@@ -820,8 +856,13 @@ function downloadUI() {
   const site = !!(s && s.support);
   btn.textContent = site ? "Support & download" : "Download the stand and badge";
   if (!s) { hint.textContent = ""; return; }
+  const w = waiting();
   const badge = isDefaultDesign()
-    ? "the SATOSHI and Lightning Piggy badges (pick or make your own and it takes their place)"
+    ? `the SATOSHI and Lightning Piggy badges (${designs.some((x) => !x.approved)
+      ? "make your own, or pick a ready-made badge without the Preview tag, and it takes their place"
+      : "pick or make your own and it takes their place"})`
+    : w
+    ? `the SATOSHI and Lightning Piggy badges (${waitingWords(w)})`
     : state.printer === OTHER
       ? "your badge as a plain .3mf, each colour its own part named with its filament number (pick each part’s filament in your slicer and print with 0.2 mm layers), and as STL files, one per colour"
       : "your badge as a .3mf project for the printer you chose, each colour on its own filament: open it, check its settings and filaments, then slice and print";
@@ -840,7 +881,9 @@ function setSupportAmount(a) {
 
 function openSupport(s) {
   supportMin = s.support.min || 3;
-  $("#support-what").textContent = `The ZapStand ${s.title} and ${isDefaultDesign() ? "the SATOSHI and Lightning Piggy badges" : "your badge"}, in one zip.`;
+  const w = waiting();
+  $("#support-what").textContent = `The ZapStand ${s.title} and ${isDefaultDesign() || w ? "the SATOSHI and Lightning Piggy badges" : "your badge"}, in one zip`
+    + (w ? `: ${waitingWords(w)}.` : ".");
   const custom = $("#support-custom");
   custom.min = String(supportMin); custom.placeholder = `${supportMin} or more`; custom.value = "";
   for (const b of document.querySelectorAll("#support-amounts [data-amount]")) b.hidden = +b.dataset.amount < supportMin;

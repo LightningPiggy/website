@@ -13,7 +13,8 @@
    "#FFD21F": "PLA Basic/Sunflower Yellow"
   },
   "source": "lightningpiggy-badge-3.6mm-lifted.3mf",
-  "relief": 1.2
+  "relief": 1.2,
+  "approved": true
  },
  {
   "id": "satoshi",
@@ -24,7 +25,8 @@
   "style": "raised",
   "thickness": 3.6,
   "example": true,
-  "source": "the page's own example (js/app.js DEFAULTS)"
+  "source": "the page's own example (js/app.js DEFAULTS)",
+  "approved": true
  },
  {
   "id": "lnbits",
@@ -40,7 +42,8 @@
    "#FF1FE1": "custom/#FF1FE1"
   },
   "source": "lnbits_lifted.3mf",
-  "relief": 1.22
+  "relief": 1.22,
+  "approved": true
  },
  {
   "id": "alby",
@@ -56,7 +59,8 @@
    "#FFFFFF": "PLA Basic/Jade White"
   },
   "source": "alby_badge_lifted.3mf",
-  "relief": 1.2
+  "relief": 1.2,
+  "approved": false
  },
  {
   "id": "micropythonos",
@@ -70,7 +74,8 @@
   "colours": {
    "#FFFFFF": "PLA Basic/Jade White"
   },
-  "source": "micropythonos-os-badge-tight-facedown.3mf"
+  "source": "micropythonos-os-badge-tight-facedown.3mf",
+  "approved": true
  },
  {
   "id": "bitaxe",
@@ -85,7 +90,8 @@
    "#FFFFFF": "PLA Basic/Jade White"
   },
   "source": "Bitaxe_badge_lifted.3mf",
-  "relief": 1.2
+  "relief": 1.2,
+  "approved": true
  },
  {
   "id": "seedsigner",
@@ -100,7 +106,8 @@
    "#FFFFFF": "PLA Basic/Jade White",
    "#FF9016": "PLA Basic/Pumpkin Orange"
   },
-  "source": "seedsigner-badges-tight-facedown.3mf"
+  "source": "seedsigner-badges-tight-facedown.3mf",
+  "approved": false
  },
  {
   "id": "mempool",
@@ -116,7 +123,8 @@
    "#2E3349": "custom/#2E3349",
    "#60A8EB": "custom/#60A8EB"
   },
-  "source": "mempool-badge-tight-facedown_1.3mf"
+  "source": "mempool-badge-tight-facedown_1.3mf",
+  "approved": false
  },
  {
   "id": "enogtyve",
@@ -132,7 +140,8 @@
    "#FFFFFF": "PLA Basic/Jade White"
   },
   "source": "enogtyve-badge-3.6mm-lifted-border_wh_on_bl.3mf",
-  "relief": 1.2
+  "relief": 1.2,
+  "approved": true
  },
  {
   "id": "noderunners",
@@ -146,7 +155,8 @@
   "colours": {
    "#000000": "PLA Matte/Charcoal"
   },
-  "source": "noderunners-badge_orangebg-tight-facedown.3mf"
+  "source": "noderunners-badge_orangebg-tight-facedown.3mf",
+  "approved": true
  },
  {
   "id": "bitfest",
@@ -161,7 +171,8 @@
    "#FF9016": "PLA Basic/Pumpkin Orange"
   },
   "source": "sources/bitfest.svg",
-  "fit": true
+  "fit": true,
+  "approved": true
  },
  {
   "id": "btchel",
@@ -177,7 +188,8 @@
    "#FF9016": "PLA Basic/Pumpkin Orange"
   },
   "source": "btchel_badge_lifted.3mf",
-  "relief": 1.2
+  "relief": 1.2,
+  "approved": true
  },
  {
   "id": "bull-bitcoin",
@@ -193,7 +205,8 @@
    "#FFFFFF": "PLA Basic/Jade White"
   },
   "source": "bull_bitcoin_badge.3mf",
-  "relief": 1.2
+  "relief": 1.2,
+  "approved": true
  },
  {
   "id": "blink",
@@ -208,7 +221,8 @@
    "#FF9016": "PLA Basic/Pumpkin Orange",
    "#000000": "PLA Basic/Black"
   },
-  "source": "blink-badge-tight-facedown_1.3mf"
+  "source": "blink-badge-tight-facedown_1.3mf",
+  "approved": false
  },
  {
   "id": "21energy",
@@ -223,7 +237,8 @@
    "#00AE42": "PLA Basic/Bambu Green"
   },
   "source": "21energy_lifted.3mf",
-  "relief": 1.2
+  "relief": 1.2,
+  "approved": false
  },
  {
   "id": "plebeian-market",
@@ -238,7 +253,8 @@
    "#FFFFFF": "PLA Basic/Jade White",
    "#F5547C": "PLA Basic/Hot Pink"
   },
-  "source": "plebeian-market-badge-tight-facedown_2.3mf"
+  "source": "plebeian-market-badge-tight-facedown_2.3mf",
+  "approved": false
  },
  {
   "id": "satsback",
@@ -254,7 +270,8 @@
    "#00AE42": "PLA Basic/Bambu Green"
   },
   "source": "satsback_badge.3mf",
-  "relief": 1.2
+  "relief": 1.2,
+  "approved": false
  },
  {
   "id": "shop21",
@@ -269,6 +286,7 @@
    "#FFFFFF": "PLA Basic/Jade White",
    "#FF9016": "PLA Basic/Pumpkin Orange"
   },
-  "source": "shop21dk-badge-tight-facedown.3mf"
+  "source": "shop21dk-badge-tight-facedown.3mf",
+  "approved": true
  }
 ]

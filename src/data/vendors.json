@@ -8,7 +8,7 @@
       ],
       "shopType": "online",
       "description": "Get your Lightning Piggy directly from the project team. Bitcoin over Lightning accepted! ⚡",
-      "url": "/market/danish-bacon",
+      "url": "/market/danish-bacon/",
       "logo": "/images/logos/danish-bacon.png",
       "nostrUrl": "https://njump.me/npub15v9wrmt8dmfzzt9d5vk4fyww63nzsv0m50vcuw3wzct9728r0vnqdjts9p",
       "xUrl": "",
@@ -70,10 +70,23 @@
       ],
       "shopType": "both",
       "description": "Bitcoin merchandise, miners, and gadgets\nfor the true Bitcoiner",
-      "url": "https://www.bitcoinstuffstore.com/product/lightning-piggy/",
+      "url": "https://www.bitcoinstuffstore.com/product-category/lightning-piggy/",
       "logo": "/images/logos/bitcoinstuffstore.png",
       "nostrUrl": "https://njump.me/npub135q6dvnjah9023xszmjs2wvd4gqhn2trku52wt2lv8cl4hc8ltjsk0w4sq",
       "xUrl": "https://twitter.com/ZijlstraMario",
+      "featured": true,
+      "useListingDetails": true
+    },
+    {
+      "name": "CryptoMachine",
+      "country": "United States",
+      "shippingRegions": [],
+      "shopType": "online",
+      "description": "Sells the Lightning Piggy p1 assembled and pre-flashed, or as a DIY kit, plus Bitcoin mining and self-custody gear. Ships within the US only.",
+      "url": "https://cryptomachine.shop/product/lightning-piggy-bitcoin-savings-bank/",
+      "logo": "https://cryptomachine.shop/wp-content/uploads/2025/12/CMLogo-150x150.png",
+      "nostrUrl": "",
+      "xUrl": "https://x.com/ttokkyo2",
       "featured": true
     }
   ]

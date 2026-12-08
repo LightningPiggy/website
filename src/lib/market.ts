@@ -9,10 +9,10 @@
 // (browser).
 
 export const RELAYS = [
-  'wss://relay.damus.io',
+  'wss://nostr.oxtr.dev',
   'wss://nos.lol',
   'wss://relay.primal.net',
-  'wss://relay.nostr.band',
+  'wss://relay.nostr.net',
 ];
 
 export interface NostrEvent {
@@ -76,6 +76,10 @@ export interface Seed {
   fallbackName: string;
   fallbackLogo: string;
   fallbackAbout: string;
+  // Show the listing's own name, description and logo (vendors.json) instead
+  // of the ones on the vendor's Nostr profile, e.g. when the profile is the
+  // owner's personal one rather than the store's.
+  useListing?: boolean;
   storeUrl: string;
   shopType: string;
   location: string;
@@ -299,10 +303,19 @@ export function buildVendorViews(
       });
     }
 
+    const profileName = p.display_name || p.name || '';
+    const profilePicture = sanitizeUrl(p.picture || '');
+    const profileAbout = p.about || '';
     views.push({
-      name: p.display_name || p.name || seed.fallbackName,
-      picture: sanitizeUrl(p.picture || '') || seed.fallbackLogo,
-      about: p.about || seed.fallbackAbout || '',
+      name: seed.useListing
+        ? seed.fallbackName || profileName
+        : profileName || seed.fallbackName,
+      picture: seed.useListing
+        ? seed.fallbackLogo || profilePicture
+        : profilePicture || seed.fallbackLogo,
+      about: seed.useListing
+        ? seed.fallbackAbout || profileAbout
+        : profileAbout || seed.fallbackAbout || '',
       nip05: p.nip05 || '',
       lud16: p.lud16 || p.lud06 || '',
       website: sanitizeUrl(p.website || '') || seed.storeUrl,
@@ -386,14 +399,12 @@ export function vendorHtml(v: VendorView, showProducts: boolean): string {
         v.nip05.replace(/^_@/, ''),
       )}</span>`
     : '';
-  const website = v.website
-    ? `<a href="${escapeHtml(v.website)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm font-semibold text-gray-700 hover:text-pink"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z M3.6 9h16.8 M3.6 15h16.8 M12 3a15 15 0 010 18 M12 3a15 15 0 000 18"/></svg>Visit store</a>`
-    : '';
-  const zap = v.lud16
-    ? `<button type="button" class="zap-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-yellow text-gray-900 text-sm font-semibold hover:brightness-95 transition" data-lud16="${escapeHtml(
-        v.lud16,
-      )}" data-name="${escapeHtml(v.name)}">
-           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M11 21h-1l1-7H6.74a.6.6 0 01-.5-.92L13 3h1l-1 7h4.26a.6.6 0 01.5.92L11 21z"/></svg>Zap</button>`
+  // A vendor with a page on this site (vendors.json storeUrl '/market/...')
+  // links there, not to its Nostr profile's website
+  const storeHref = v.storeUrl && v.storeUrl.startsWith('/') ? v.storeUrl : v.website;
+  const storeExternal = !!storeHref && !storeHref.startsWith('/');
+  const website = storeHref
+    ? `<a href="${escapeHtml(storeHref)}"${storeExternal ? ' target="_blank" rel="noopener noreferrer"' : ''} class="inline-flex items-center gap-1 text-sm font-semibold text-gray-700 hover:text-pink"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z M3.6 9h16.8 M3.6 15h16.8 M12 3a15 15 0 010 18 M12 3a15 15 0 000 18"/></svg>Visit store</a>`
     : '';
   const products =
     showProducts && v.products.length > 0
@@ -422,42 +433,9 @@ export function vendorHtml(v: VendorView, showProducts: boolean): string {
             ${meta ? `<p class="text-xs text-gray-500 mt-0.5">${escapeHtml(meta)}</p>` : ''}
             ${v.nip05 ? `<div class="mt-1">${nip05}</div>` : ''}
             ${v.about ? `<p class="text-sm text-gray-600 mt-2 line-clamp-2">${escapeHtml(v.about)}</p>` : ''}
-            <div class="flex flex-wrap items-center gap-3 mt-3">${website}${zap}</div>
+            <div class="flex flex-wrap items-center gap-3 mt-3">${website}</div>
           </div>
         </div>
         ${products}
       </div>`;
-}
-
-// JSON-LD ItemList of Products for SEO (build-time only).
-export function productsJsonLd(products: Product[], pageUrl: string): string {
-  const items = products.map((p, i) => {
-    const item: any = {
-      '@type': 'Product',
-      name: p.title,
-      ...(p.image ? { image: p.image } : {}),
-      ...(p.summary ? { description: p.summary.slice(0, 300) } : {}),
-      ...(p.vendor ? { brand: { '@type': 'Brand', name: p.vendor } } : {}),
-    };
-    if (p.priceAmount) {
-      item.offers = {
-        '@type': 'Offer',
-        price: p.priceAmount,
-        ...(p.priceCurrency && p.priceCurrency !== 'SAT' && p.priceCurrency !== 'SATS'
-          ? { priceCurrency: p.priceCurrency }
-          : {}),
-        ...(p.storeUrl ? { url: p.storeUrl } : {}),
-        availability: 'https://schema.org/InStock',
-      };
-    }
-    return { '@type': 'ListItem', position: i + 1, item };
-  });
-  return JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: 'Lightning Piggy Market',
-    url: pageUrl,
-    numberOfItems: products.length,
-    itemListElement: items,
-  });
 }

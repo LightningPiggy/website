@@ -27,21 +27,21 @@ const sections = [
         solutionAfterCode: 'You do not need to copy the Pay Link onto the Piggy: it fetches the link from LNbits by itself, so the Piggy only needs an LNbits address it can reach and the read (invoice) key of that wallet. If the Piggy then reports connection errors, see "Connection errors when fetching balance" under Connectivity.',
       },
       {
-        title: 'Primal NWC wallet not working',
+        title: 'Using a Primal wallet',
         tags: ['classic', 'mpos', 'nwc'],
-        problem: '<a href="https://primal.net" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">Primal</a> NWC wallet currently doesn\'t work with Lightning Piggy.',
-        solution: 'Primal uses a Spark backend, which Lightning Piggy doesn\'t currently support. Use a different NWC-compatible wallet (e.g. <a href="https://albyhub.com/" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">Alby Hub</a> or <a href="https://coinos.io" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">Coinos</a>) until Spark support is added.',
+        problem: 'My Piggy is connected to a <a href="https://primal.net" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">Primal</a> wallet, but it doesn\'t always update.',
+        solution: 'Primal\'s wallet now works with the Lightning Piggy app on MicroPythonOS. Its wallet connection (NWC) runs in the Primal app on your phone, so your Piggy only gets answers while that phone is switched on and online, and the first update after a quiet spell can take a little longer. If you want your Piggy to update whether or not your phone is on, use a wallet that runs online all the time, such as <a href="https://getalby.com/alby-hub" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">Alby Hub</a> or a classic <a href="https://coinos.io" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">Coinos</a> account.',
       },
       {
         title: 'Update MicroPythonOS before installing the Lightning Piggy app',
         tags: mpos,
         problem: null,
-        solution: 'Always update MicroPythonOS to the latest version <strong>before</strong> installing or updating the Lightning Piggy app. Newer versions of the app may rely on APIs or features only available in recent MicroPythonOS releases - installing the app on outdated firmware can cause crashes or features to silently fail. Use the <a href="https://install.micropythonos.com/" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">MicroPythonOS web installer</a> to update first, then install the Lightning Piggy app from the built-in app store.',
+        solution: 'Always update MicroPythonOS to the latest version <strong>before</strong> installing or updating the Lightning Piggy app. Newer versions of the app may rely on features only available in recent MicroPythonOS releases, and on outdated firmware the app can crash or features can silently fail. To update, open the <strong>OSUpdate</strong> app on your piggy: it updates over Wi-Fi and keeps your apps and settings. Then install or update the Lightning Piggy app from the built-in app store. Don\'t use the <a href="https://install.micropythonos.com/" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">MicroPythonOS web installer</a> to update: it does a clean install, which can erase your apps, Wi-Fi networks and wallet settings. It\'s for a first install, or for when OSUpdate can\'t run.',
       },
       {
         title: 'Connecting your device',
         problem: 'Nothing happens when I plug the device into the computer.',
-        solution: 'Ensure you are using a USB cable that can transmit data. Many micro USB cables only supply power and lack data transmission capabilities. Often, these cables have no distinguishing markings, so the simplest method to determine if your cable supports data transfer is to connect a memory device (like a data drive) to the computer using the cable and check if the computer recognizes the data drive.',
+        solution: 'Ensure you are using a USB cable that can transmit data. Many micro USB cables only supply power and lack data transmission capabilities. Often, these cables have no distinguishing markings, so the simplest method to determine if your cable supports data transfer is to connect a memory device (like a data drive) to the computer using the cable and check if the computer recognises the data drive.',
       },
       {
         title: 'Sourcing Parts',
@@ -154,10 +154,10 @@ const sections = [
         solution: 'You may need to type it in manually. If you leave this field blank, the device falls back to the LNURL QR, which is compatible with most Lightning wallets.',
       },
       {
-        title: 'Primal NWC wallet not working',
+        title: 'Using a Primal wallet',
         tags: ['classic', 'mpos', 'nwc'],
-        problem: '<a href="https://primal.net" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">Primal</a> NWC wallet currently doesn\'t work with Lightning Piggy.',
-        solution: 'Primal uses a Spark backend, which Lightning Piggy doesn\'t currently support. Use a different NWC-compatible wallet (e.g. <a href="https://albyhub.com/" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">Alby Hub</a> or <a href="https://coinos.io" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">Coinos</a>) until Spark support is added.',
+        problem: 'My Piggy is connected to a <a href="https://primal.net" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">Primal</a> wallet, but it doesn\'t always update.',
+        solution: 'Primal\'s wallet now works with the Lightning Piggy app on MicroPythonOS. Its wallet connection (NWC) runs in the Primal app on your phone, so your Piggy only gets answers while that phone is switched on and online, and the first update after a quiet spell can take a little longer. If you want your Piggy to update whether or not your phone is on, use a wallet that runs online all the time, such as <a href="https://getalby.com/alby-hub" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">Alby Hub</a> or a classic <a href="https://coinos.io" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">Coinos</a> account.',
       },
     ],
   },
@@ -185,7 +185,7 @@ const sections = [
         title: 'QR Code Scanner shows white screen (app)',
         tags: classic,
         problem: 'The QR scanner in the companion app displays a blank white screen instead of the camera view.',
-        solution: 'This issue may be related to camera permissions or app initialization. Ensure the app has camera permissions enabled in your device settings. Try force-closing and reopening the app. If the problem persists, try reinstalling the app. See <a href="https://github.com/LightningPiggy/LightningPiggyApp/issues/2" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">GitHub #2</a>',
+        solution: 'This issue may be related to camera permissions or app initialisation. Ensure the app has camera permissions enabled in your device settings. Try force-closing and reopening the app. If the problem persists, try reinstalling the app. See <a href="https://github.com/LightningPiggy/LightningPiggyApp/issues/2" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">GitHub #2</a>',
       },
       {
         title: 'Battery',
@@ -204,17 +204,17 @@ const sections = [
         title: 'Update MicroPythonOS before installing the Lightning Piggy app',
         tags: mpos,
         problem: null,
-        solution: 'Always update MicroPythonOS to the latest version <strong>before</strong> installing or updating the Lightning Piggy app. Newer versions of the app may rely on APIs or features only available in recent MicroPythonOS releases - installing the app on outdated firmware can cause crashes or features to silently fail. Use the <a href="https://install.micropythonos.com/" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">MicroPythonOS web installer</a> to update first, then install the Lightning Piggy app from the built-in app store.',
+        solution: 'Always update MicroPythonOS to the latest version <strong>before</strong> installing or updating the Lightning Piggy app. Newer versions of the app may rely on features only available in recent MicroPythonOS releases, and on outdated firmware the app can crash or features can silently fail. To update, open the <strong>OSUpdate</strong> app on your piggy: it updates over Wi-Fi and keeps your apps and settings. Then install or update the Lightning Piggy app from the built-in app store. Don\'t use the <a href="https://install.micropythonos.com/" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">MicroPythonOS web installer</a> to update: it does a clean install, which can erase your apps, Wi-Fi networks and wallet settings. It\'s for a first install, or for when OSUpdate can\'t run.',
       },
       {
         title: 'MicroPythonOS app store fails to install Lightning Piggy',
         tags: mpos,
         problem: 'The Lightning Piggy app cannot be installed from the MicroPythonOS app store.',
-        solution: 'This issue was resolved in app version 0.0.11. Ensure you are running the latest version of the MicroPythonOS app store. If the problem persists, try manual installation via the <a href="https://lightningpiggy.github.io/" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">web installer</a>. See <a href="https://github.com/LightningPiggy/lightning-piggy/issues/38" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">GitHub #38</a>',
+        solution: 'This issue was resolved in app version 0.0.11. Ensure you are running the latest version of the MicroPythonOS app store. See <a href="https://github.com/LightningPiggy/lightning-piggy/issues/38" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">GitHub #38</a>',
       },
       {
         title: 'Balance Bias setting not showing on restart',
-        tags: mpos,
+        tags: classic,
         problem: 'The Balance Bias configuration option disappears or resets after restarting the device.',
         solution: 'This bug has been fixed. Update to the latest firmware version via the <a href="https://lightningpiggy.github.io/" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">web installer</a> to resolve this issue. See <a href="https://github.com/LightningPiggy/lightning-piggy/issues/19" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">GitHub #19</a>',
       },
@@ -228,7 +228,7 @@ const sections = [
         title: 'Serial Monitor',
         tags: mpos,
         problem: 'Need to monitor device logs in real time for debugging connectivity or display issues.',
-        solution: 'Use the built-in <a href="/help/serial-monitor" class="text-pink hover:underline">Serial Monitor</a> to connect to your device via USB and view live serial output. You can also send commands, download logs for sharing, and toggle timestamps. Requires Google Chrome or Microsoft Edge.',
+        solution: 'Use the built-in <a href="/help/serial-monitor/" class="text-pink hover:underline">Serial Monitor</a> to connect to your device via USB and view live serial output. You can also send commands, download logs for sharing, and toggle timestamps. Works in Google Chrome, Microsoft Edge or Brave.',
       },
       {
         title: 'Building From Source',
@@ -248,7 +248,8 @@ const sections = [
 
 <ContentLayout
   title="Troubleshooting"
-  description="Common issues and solutions for Lightning Piggy"
+  metaTitle="Troubleshooting: WiFi, Wallets and Firmware"
+  description="Fix common Lightning Piggy problems: flashing firmware, WiFi and wallet connections, LNbits and NWC setup, QR codes and batteries, for Classic and p1."
 >
   <div class="not-prose text-sm text-gray-500 mb-6 space-y-1 [&>p]:m-0">
     <p><span class="inline-block bg-gray-200 text-gray-700 text-xs px-2 py-0.5 rounded-full font-medium align-middle">Classic</span> refers to the original e-paper Lightning Piggy running C++ firmware.</p>
@@ -278,7 +279,7 @@ const sections = [
         <h2 data-ts-section={section.slug}>{section.title}</h2>
         {section.title === 'Community Q&A' ? (
           <>
-            <p data-ts-section={section.slug}><em>Have a question not answered here? Join our <a href="https://t.me/+Y2zSiQELdXxhZDlk" target="_blank" rel="noopener noreferrer">Telegram group</a> for live support from other Lightning Piggy builders.</em></p>
+            <p data-ts-section={section.slug}><em>Have a question not answered here? Join our <a href="https://t.me/LightningPiggy" target="_blank" rel="noopener noreferrer">Telegram group</a> for live support from other Lightning Piggy builders.</em></p>
             <p data-ts-section={section.slug}><em>If you've discovered a solution to a common problem, please share it with the community or email <a href="mailto:oink@lightningpiggy.com">oink@lightningpiggy.com</a> so we can add it here.</em></p>
           </>
         ) : (

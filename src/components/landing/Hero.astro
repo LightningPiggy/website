@@ -11,23 +11,34 @@ const showcaseImages = fs.readdirSync(showcaseDir)
 
 <section class="relative overflow-hidden bg-gradient-to-b from-gray-50 to-white">
   <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
-    <div class="grid md:grid-cols-2 gap-12 items-center">
-      <!-- Content -->
-      <div class="text-center md:text-left">
+    <!-- On phones and tablets: heading, then the photos, then the buttons, so
+         the photos show without scrolling. On desktop: text and buttons on
+         the left, photos on the right. -->
+    <div class="grid md:grid-cols-2 gap-x-12 gap-y-8 items-center">
+      <!-- Heading -->
+      <div class="order-1 text-center md:text-left md:col-start-1 md:row-start-1 md:self-end">
         <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
           Bitcoin savings for the
           <span class="text-pink">next generation</span>
         </h1>
-        <p class="text-lg md:text-xl text-gray-600 mb-8 max-w-lg">
+        <p class="text-lg md:text-xl text-gray-600 max-w-lg mx-auto md:mx-0">
           An open source electronic piggy bank that accepts Bitcoin over Lightning.
           Teach smart savers sound money with sats.
         </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-          <Button href="/build" variant="primary" size="lg">
+      </div>
+
+      <!-- Buttons -->
+      <div class="order-3 text-center md:text-left md:col-start-1 md:row-start-2 md:self-start">
+        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-4 justify-center md:justify-start">
+          <Button href="/build/" variant="primary" size="lg">
             Build Your Own
           </Button>
-          <Button href="/market" variant="outline" size="lg">
+          <Button href="/market/" variant="outline" size="lg">
             Buy Ready-Made
+          </Button>
+          <Button href="/videos/lightning-piggy-trailer.mp4" variant="secondary" size="lg" id="trailer-open" aria-haspopup="dialog">
+            <svg class="w-5 h-5 mr-2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+            Watch the Trailer
           </Button>
         </div>
         <p class="mt-6 text-sm text-gray-500">
@@ -36,7 +47,7 @@ const showcaseImages = fs.readdirSync(showcaseDir)
       </div>
 
       <!-- Image -->
-      <div class="relative flex justify-center">
+      <div class="order-2 relative flex justify-center md:col-start-2 md:row-start-1 md:row-span-2">
         <div class="relative">
           <!-- Decorative elements -->
           <div class="absolute -top-4 -right-4 w-72 h-72 bg-yellow/20 rounded-full blur-3xl"></div>
@@ -47,12 +58,15 @@ const showcaseImages = fs.readdirSync(showcaseDir)
             <img
               id="hero-img-a"
               src={`/images/showcase/${showcaseImages[0]}`}
-              alt="LightningPiggy showcase"
+              alt="A Lightning Piggy, the open source Bitcoin piggy bank"
+              width="1280"
+              height="895"
+              fetchpriority="high"
               class="absolute inset-0 w-full h-full object-cover rounded-2xl drop-shadow-2xl transition-opacity duration-1000 ease-in-out opacity-100"
             />
             <img
               id="hero-img-b"
-              alt="LightningPiggy showcase"
+              alt="A Lightning Piggy, the open source Bitcoin piggy bank"
               class="absolute inset-0 w-full h-full object-cover rounded-2xl drop-shadow-2xl transition-opacity duration-1000 ease-in-out opacity-0"
             />
           </div>
@@ -60,6 +74,25 @@ const showcaseImages = fs.readdirSync(showcaseDir)
       </div>
     </div>
   </div>
+
+  <!-- Trailer, in a pop-up. Nothing is downloaded until play is pressed (preload="none"). -->
+  <dialog id="trailer-dialog" aria-label="Lightning Piggy trailer" class="trailer-dialog p-0 bg-transparent max-w-4xl w-[calc(100%-2rem)]">
+    <div class="relative">
+      <button type="button" id="trailer-close" aria-label="Close the trailer" class="absolute -top-11 right-0 text-white hover:text-pink text-3xl leading-none px-2">&times;</button>
+      <video
+        id="trailer-video"
+        controls
+        preload="none"
+        playsinline
+        width="1280"
+        height="720"
+        poster="/videos/lightning-piggy-trailer-poster.jpg"
+        class="w-full h-auto rounded-xl bg-black"
+      >
+        <source src="/videos/lightning-piggy-trailer.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </dialog>
 
   <!-- Wave decoration -->
   <div class="absolute bottom-0 left-0 right-0 pointer-events-none z-0">
@@ -69,22 +102,46 @@ const showcaseImages = fs.readdirSync(showcaseDir)
   </div>
 </section>
 
+<style>
+  .trailer-dialog::backdrop { background: rgb(0 0 0 / 0.8); }
+  .trailer-dialog { overflow: visible; }
+</style>
+
+<script is:inline>
+  (function () {
+    var open = document.getElementById('trailer-open');
+    var dialog = document.getElementById('trailer-dialog');
+    var video = document.getElementById('trailer-video');
+    var close = document.getElementById('trailer-close');
+    if (!open || !dialog || !video || typeof dialog.showModal !== 'function') return;
+    open.addEventListener('click', function (e) {
+      e.preventDefault();
+      dialog.showModal();
+      var played = video.play();
+      if (played && played.catch) played.catch(function () {});
+    });
+    close.addEventListener('click', function () { dialog.close(); });
+    // A click on the dark area around the video closes it too
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', function () { video.pause(); });
+  })();
+</script>
+
 <script define:vars={{ showcaseImages }}>
   document.addEventListener('DOMContentLoaded', function () {
-    // Fisher-Yates shuffle
-    var pool = showcaseImages.slice();
+    // Fisher-Yates shuffle of the rest; the first image stays the one in the
+    // HTML (the LCP element), so it is not downloaded and painted twice.
+    var pool = showcaseImages.slice(1);
     for (var i = pool.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
       var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
     }
+    pool.unshift(showcaseImages[0]);
 
     var imgA = document.getElementById('hero-img-a');
     var imgB = document.getElementById('hero-img-b');
     var current = 0;
     var showingA = true;
-
-    // First image already set server-side, update to shuffled first
-    imgA.src = '/images/showcase/' + pool[0];
 
     function preload(idx) {
       var img = new Image();

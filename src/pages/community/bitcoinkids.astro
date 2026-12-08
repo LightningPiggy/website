@@ -20,18 +20,19 @@ const sections = [
   },
   {
     title: 'Entrepreneurial Inspiration',
-    subtitle: 'Young people turning passion into purpose - real stories of kids building businesses.',
+    subtitle: 'Young people turning passion into purpose - real stories of smart savers building businesses.',
     items: [
       {
+        // Its website (beehappyfarm.co.uk) stopped working in November 2026,
+        // so the name is shown without a link.
         name: 'Bee Happy Farm',
-        url: 'https://beehappyfarm.co.uk',
         description: 'Run by 9-year-old Nineveh, Bee Happy Farm offers child-friendly experience days where visitors meet goats, chickens, ducks, and ~50,000 bees. An aspiring vet, Nineveh shares tours and fascinating facts about all the animals.',
       },
     ],
   },
   {
     title: 'Games',
-    subtitle: 'Learn by playing - Bitcoin-themed games built by kids and the community.',
+    subtitle: 'Learn by playing - Bitcoin-themed games built by smart savers and the community.',
     items: [
       {
         name: 'Gamertron',
@@ -41,13 +42,13 @@ const sections = [
       {
         name: 'ZapNotify',
         url: 'https://github.com/LightningPiggy/ZapNotify',
-        descriptionHtml: '<a href="/oink" class="text-pink hover:underline font-semibold">Give us an Oink!</a> A web app by <a href="https://github.com/ThomasFarstrike" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">Thomas Farstrike</a> that triggers sound alerts and pop-ups each time a contribution is zapped via the lightning network. Give it a try and hear the difference your support makes, in real-time.',
+        descriptionHtml: '<a href="/oink/" class="text-pink hover:underline font-semibold">Give us an Oink!</a> A web app by <a href="https://github.com/ThomasFarstrike" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">Thomas Farstrike</a> that triggers sound alerts and pop-ups each time a contribution is zapped via the lightning network. Give it a try and hear the difference your support makes, in real-time.',
       },
     ],
   },
   {
     title: 'Colouring',
-    subtitle: 'For young and creative kids who want to express their artistic talents - print, colour, and have fun.',
+    subtitle: 'For creative smart savers who want to express their artistic talents - print, colour, and have fun.',
     items: [
       {
         name: 'BitPopArt Colouring Pages',
@@ -63,16 +64,16 @@ const sections = [
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ---
 
-<BaseLayout title="Bitcoin Kids" description="Educational projects for children of all ages focused on Bitcoin, economics, and freedom technology.">
+<BaseLayout title="Smart Savers" metaTitle="Smart Savers: Bitcoin Learning Projects" description="Smart Savers: a hand-picked list of education hubs, games and colouring pages that help young bitcoiners learn about money, Bitcoin and freedom tech.">
   <div class="w-full max-h-80 overflow-hidden flex justify-center bg-gray-100">
-    <img src="/images/community/bitcoinkids-hero.jpeg" alt="Bitcoin Kids" class="h-80 object-contain" />
+    <img src="/images/community/bitcoinkids-hero.jpeg" alt="Lightning Piggy pointing to the word Bitcoin on an easel in front of an audience" class="h-80 object-contain" />
   </div>
   <section class="py-10 md:py-16">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
       <header class="mb-14">
-        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Bitcoin Kids</h1>
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Smart Savers</h1>
         <p class="text-lg text-gray-600 leading-relaxed">
-          A collection of fantastic educational projects for children of all ages designed to supercharge their skills in science, technology, engineering, maths, and money.
+          A collection of fantastic educational projects for smart savers of all ages, designed to supercharge their skills in science, technology, engineering, maths, and money.
         </p>
         <p class="text-gray-500 mt-4">
           If you are an educator focused on Bitcoin and freedom technology and would like to be included on this list, please get in <a href="mailto:oink@lightningpiggy.com" class="text-pink hover:underline font-semibold">touch</a>.
@@ -90,7 +91,11 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
               <div class="p-6 bg-white rounded-2xl border border-gray-200 hover:shadow-lg hover:border-pink/30 transition-all group">
                 <div class="flex items-center justify-between mb-2">
                   <h3 class="text-lg font-bold text-gray-900">
-                    <a href={item.url} target="_blank" rel="noopener noreferrer" class="hover:text-pink transition-colors">{item.name} →</a>
+                    {item.url ? (
+                      <a href={item.url} target="_blank" rel="noopener noreferrer" class="hover:text-pink transition-colors">{item.name} →</a>
+                    ) : (
+                      item.name
+                    )}
                   </h3>
                 </div>
                 {item.descriptionHtml ? (

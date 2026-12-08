@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import LightningPaused from '../../components/ui/LightningPaused.astro';
 import pricing from '../../../netlify/functions/lib/download-pricing.json';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,6 +27,19 @@ const minSupportFor = (files: string[]) => {
 };
 // edition: on a card with editions, the one edition the file belongs to (others hide it)
 type Dl = { label: string; url: string; source?: string; edition?: string };
+// Extra hardware links. Amazon links carry their store's region: the page
+// shows the visitor's store (guessed from the time zone, see the script below)
+// and keeps the others behind "other stores".
+type HwLink = { url: string; source: string };
+const AMAZON_REGION: Record<string, string> = { 'amazon.co.uk': 'uk', 'amazon.de': 'eu', 'amazon.com': 'us' };
+const hwLinks = (hw: { url?: string; source?: string; links?: HwLink[] }): HwLink[] =>
+  hw.links ?? (hw.url && hw.source ? [{ url: hw.url, source: hw.source }] : []);
+// "(aliexpress.com 1)", "(aliexpress.com 2)": numbered only when a shop repeats
+const hwLinkText = (links: HwLink[], i: number) => {
+  const same = links.filter((l) => l.source === links[i].source);
+  const n = same.length > 1 ? ` ${links.slice(0, i + 1).filter((l) => l.source === links[i].source).length}` : '';
+  return `(${links[i].source}${n})`;
+};
 const PAID = '/downloads/cases/';
 // A card's downloads in display order: one entry per paid model, external
 // links unchanged. Fails the build if a card links a file that isn't bundled,
@@ -63,7 +77,11 @@ const cases = [
       material: 'Body & Head: PLA or PETG | Buttons: PETG',
       printing: "Body: Screen face down. Add supports on the base plate. Head: Pig's face up. Add supports on the base plate.  Buttons: Print from PETG for extra strength. Add Rafts to secure the two buttons to the base plate during printing.",
       extraHardware: [
-        { label: 'M2 x8mm screws (Qty 4)', url: 'https://www.amazon.de/-/en/dp/B0FKTFTB44', source: 'amazon.de' },
+        { label: 'M2 x8mm screws (Qty 4)', links: [
+          { url: 'https://www.amazon.co.uk/dp/B00XP4UCBA', source: 'amazon.co.uk' },
+          { url: 'https://www.amazon.de/-/en/dp/B0FKTFTB44', source: 'amazon.de' },
+          { url: 'https://www.amazon.com/dp/B00XP4UCBA', source: 'amazon.com' },
+        ]},
         { label: 'Compact USB-C 90° adapter (Qty 1)', links: [
           { url: 'https://www.aliexpress.com/item/1005007464640232.html', source: 'aliexpress.com' },
           { url: 'https://www.aliexpress.com/item/1005008012962967.html', source: 'aliexpress.com' },
@@ -80,7 +98,7 @@ const cases = [
     name: 'ZapStand',
     anchor: 'p1-zapstand',
     tag: 'ESP32-S3 2 inch',
-    description: "The 'ZapStand' desk edition sits at a comfortable viewing angle on your desk or counter, keeping the screen easy to see and easy to tap. Its party trick is the swappable badge: printed inserts drop into a pocket on the front and can be changed in seconds - print your name, your favorite project's logo, or whatever you fancy, and show it off alongside your Piggy.",
+    description: "The 'ZapStand' desk edition sits at a comfortable viewing angle on your desk or counter, keeping the screen easy to see and easy to tap. Its party trick is the swappable badge: printed inserts drop into a pocket on the front and can be changed in seconds - print your name, your favourite project's logo, or whatever you fancy, and show it off alongside your Piggy.",
     images: [
       '/images/cases/zapstand-lcd-01.png',
       '/images/cases/zapstand-lcd-02.png',
@@ -91,10 +109,14 @@ const cases = [
       board: 'Waveshare ESP32-S3 2inch Touch Display',
       displaySize: '2 inch',
       os: 'MicroPythonOS',
-      material: 'Stand: PLA or PETG | Badges: PLA (multi-color)',
+      material: 'Stand: PLA or PETG | Badges: PLA (multi-colour)',
       printing: 'Prints support-free, every piece turned the way it prints. Add rafts to secure the two buttons to the printer bed. The badges print flat, each colour its own part, with 0.2 mm layers; the README in the download covers colours, settings and assembly.',
       extraHardware: [
-        { label: 'M2 x8mm screws (Qty 4)', url: 'https://www.amazon.de/-/en/dp/B0FKTFTB44', source: 'amazon.de' },
+        { label: 'M2 x8mm screws (Qty 4)', links: [
+          { url: 'https://www.amazon.co.uk/dp/B00XP4UCBA', source: 'amazon.co.uk' },
+          { url: 'https://www.amazon.de/-/en/dp/B0FKTFTB44', source: 'amazon.de' },
+          { url: 'https://www.amazon.com/dp/B00XP4UCBA', source: 'amazon.com' },
+        ]},
       ],
     },
     creator: { name: 'Jake', url: 'https://njump.me/npub1a8us7vr738n7cvdxh0gdtnt5qzrk4qe3qklhmsrs45llq2k48agqjkrvn3' },
@@ -148,7 +170,11 @@ const cases = [
       printing: 'Camera face down. Add rafts to secure the two buttons to the printer bed.',
       screws: 'M2x8mm qty4',
       extraHardware: [
-        { label: 'M2 x8mm screws (Qty 4)', url: 'https://www.amazon.de/-/en/dp/B0FKTFTB44', source: 'amazon.de' },
+        { label: 'M2 x8mm screws (Qty 4)', links: [
+          { url: 'https://www.amazon.co.uk/dp/B00XP4UCBA', source: 'amazon.co.uk' },
+          { url: 'https://www.amazon.de/-/en/dp/B0FKTFTB44', source: 'amazon.de' },
+          { url: 'https://www.amazon.com/dp/B00XP4UCBA', source: 'amazon.com' },
+        ]},
       ],
     },
     creator: { name: 'Richard', url: 'https://njump.me/npub1dwekunm9w9agazkwcq88ymxmj0j3qgxcu4mwfqnjqvyusa9cuxrs0wsqel' },
@@ -193,12 +219,37 @@ const cases = [
       displaySize: '2.13 inch',
       os: 'Embedded',
       material: 'PLA or PETG',
-      printing: 'TBC',
+      printing: 'Layer height 0.2mm, 4 perimeters (so the brass inserts grip well), 10% infill, PLA. Supports on the build plate only: remove them all afterwards, including from the screw holes. The project file has a colour change at 50.2mm. To assemble, melt the brass inserts in with a soldering iron, keeping them upright, then join the left and right halves with the M4 screws.',
+      extraHardware: [
+        { label: 'M4 x 50mm countersunk hex socket screws (Qty 2)', links: [
+          { url: 'https://www.amazon.co.uk/dp/B071JGL964', source: 'amazon.co.uk' },
+          { url: 'https://www.amazon.de/-/en/dp/B071JGL964', source: 'amazon.de' },
+          { url: 'https://www.amazon.com/dp/B071JGL964', source: 'amazon.com' },
+        ]},
+        { label: 'M4 x 6mm brass heat-set inserts, 6mm OD (Qty 2)', links: [
+          { url: 'https://www.amazon.co.uk/dp/B09MCVW4GQ', source: 'amazon.co.uk' },
+          { url: 'https://www.amazon.de/-/en/dp/B0CX8VQYWM', source: 'amazon.de' },
+          { url: 'https://www.amazon.com/dp/B0CB8MY18Z', source: 'amazon.com' },
+        ]},
+        { label: '2.5mm hex key (Qty 1)', links: [
+          { url: 'https://www.amazon.co.uk/dp/B0C3BZVHNC', source: 'amazon.co.uk' },
+          { url: 'https://www.amazon.de/-/en/dp/B01ASVSO5S', source: 'amazon.de' },
+          { url: 'https://www.amazon.com/dp/B0CCW37TS8', source: 'amazon.com' },
+        ]},
+        { label: 'Optional: 3.7V 1300mAh LiPo battery, size LP603759 (6 x 37 x 59mm), with a JST-PH 2.0 plug (Qty 1)' },
+        { label: 'Optional, with the battery: 2-pin adapter cable, micro JST 1.25 female to JST-PH 2.0 male, to connect the battery to the board (Qty 1)' },
+        { label: 'Optional: SW-520D tilt switch, soldered between pin 32 and 3V3 (Qty 1)', links: [
+          { url: 'https://www.amazon.co.uk/dp/B07S7JBR4P', source: 'amazon.co.uk' },
+          { url: 'https://www.amazon.de/-/en/dp/B07SK1CVMD', source: 'amazon.de' },
+          { url: 'https://www.amazon.com/dp/B07S8HH6GC', source: 'amazon.com' },
+        ]},
+      ],
     },
     creator: { name: 'Isaac Weeks, Ben Weeks and family', url: 'https://njump.me/npub17dfg3tynlv39m0e9z8a0t558e7plet96xg9g4uu6q84caykq8jtqwdy09f' },
+    licence: { name: 'WTFPL', url: 'https://www.wtfpl.net/' },
     downloads: [
+      { label: 'Download Model File', url: '/downloads/cases/lightningpiggy-v1-robotechy.3mf' },
       { label: 'Ready Printed', url: 'https://www.robotechy.com/' },
-      { label: 'Download Model Files (10K sats)', url: 'https://demo.lnpiggy.com/paywall/UudjL343C7rR3H3nU8DBws' },
     ],
   },
   {
@@ -293,12 +344,12 @@ const cases = [
     creator: { name: 'Silexperience', url: 'https://njump.me/npub1zn99rseq50npesxs0zh0m396h9anz9h8u7ju5vc44c3n5m7ptuws8k7lrh' },
     licence: { name: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' },
     downloads: [
-      { label: 'BASE2.stl', url: '/blog/content/files/2024/01/BASE2.stl' },
-      { label: 'DOme.stl', url: '/blog/content/files/2024/01/DOme.stl' },
-      { label: 'Embase.stl', url: '/blog/content/files/2024/01/Embase.stl' },
-      { label: 'interieur.stl', url: '/blog/content/files/2024/01/interieur.stl' },
-      { label: 'Superieur.stl', url: '/blog/content/files/2024/01/Superieur.stl' },
-      { label: 'Supportbertical.stl', url: '/blog/content/files/2024/01/Supportbertical.stl' },
+      { label: 'BASE2.stl', url: '/files/cases/block-lamp/BASE2.stl' },
+      { label: 'DOme.stl', url: '/files/cases/block-lamp/DOme.stl' },
+      { label: 'Embase.stl', url: '/files/cases/block-lamp/Embase.stl' },
+      { label: 'interieur.stl', url: '/files/cases/block-lamp/interieur.stl' },
+      { label: 'Superieur.stl', url: '/files/cases/block-lamp/Superieur.stl' },
+      { label: 'Supportbertical.stl', url: '/files/cases/block-lamp/Supportbertical.stl' },
     ],
   },
   {
@@ -319,8 +370,8 @@ const cases = [
     creator: { name: 'Richard', url: 'https://njump.me/npub1dwekunm9w9agazkwcq88ymxmj0j3qgxcu4mwfqnjqvyusa9cuxrs0wsqel' },
     licence: { name: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' },
     downloads: [
-      { label: 'LegoBlock.3mf', url: '/blog/content/files/2024/03/LegoBlock.3mf' },
-      { label: 'LegoBlock.stl', url: '/blog/content/files/2024/03/LegoBlock.stl' },
+      { label: 'LegoBlock.3mf', url: '/files/cases/legoblock/LegoBlock.3mf' },
+      { label: 'LegoBlock.stl', url: '/files/cases/legoblock/LegoBlock.stl' },
     ],
   },
   {
@@ -371,6 +422,12 @@ const facets = [
   { key: 'model', label: 'Model', options: [...new Set(cases.map(modelGroup))].sort((a, b) => (a === 'Other') - (b === 'Other')), accent: [] },
 ];
 
+// Counts shown on the filter buttons, rendered into the HTML so the client
+// script's first render() changes no text: when it filled them in, the
+// buttons widened, the rows rewrapped and the case list jumped down.
+const facetValue = { generation: generationOf, board: (c) => c.tag, model: modelGroup };
+const countOf = (key, v) => cases.filter((c) => facetValue[key](c) === v).length;
+
 // Global image counter for unique lightbox IDs
 let imgCounter = 0;
 // A card's picture sets: on a card with editions one per edition, the first being the card's own
@@ -382,6 +439,7 @@ const galleriesOf = (c) => c.editions
 
 <BaseLayout
   title="Cases & Enclosures"
+  metaTitle="3D-Printed and Laser-Cut Piggy Cases"
   description="Community-designed cases and enclosures for your Lightning Piggy. 3D-printable, laser-cut, and cardboard designs from the community."
   image="/images/cases/genesispiggy-01.png"
   imageAlt="Genesis Piggy 3D-printed case for Lightning Piggy"
@@ -402,12 +460,12 @@ const galleriesOf = (c) => c.editions
             <span class="w-20 shrink-0 text-xs font-semibold uppercase tracking-wide text-gray-400">{f.label}</span>
             <button type="button" data-value="all" aria-pressed="true"
               class="case-filter px-3 py-1.5 text-sm font-medium rounded-full bg-gray-900 text-white transition-colors">
-              All <span class="count text-xs opacity-70"></span>
+              All <span class="count text-xs opacity-70">({cases.length})</span>
             </button>
             {f.options.map((opt) => (
               <button type="button" data-value={opt} aria-pressed="false" data-active={f.accent.includes(opt) ? 'bg-yellow text-gray-900' : undefined}
                 class="case-filter px-3 py-1.5 text-sm font-medium rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors">
-                {opt} <span class="count text-xs opacity-70"></span>
+                {opt} <span class="count text-xs opacity-70">({countOf(f.key, opt)})</span>
               </button>
             ))}
           </div>
@@ -427,7 +485,7 @@ const galleriesOf = (c) => c.editions
               {galleries.map((g, gi) => g.images.length > 0 && <div data-edition-gallery={g.id} class={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1 bg-gray-100 p-1${gi > 0 ? ' hidden' : ''}`}>
                 {g.images.map((src, i) => {
                   const id = g.start + i;
-                  const alt = `${titleOf(c)}${gi > 0 ? ` ${g.name}` : ''} - image ${i + 1}`;
+                  const alt = `${titleOf(c)}${gi > 0 ? ` ${g.name}` : ''} case for Lightning Piggy, photo ${i + 1}`;
                   // another edition's pictures wait in data-src until its chip is picked
                   const pic = gi > 0 ? { 'data-src': src } : { src };
                   return (
@@ -446,6 +504,7 @@ const galleriesOf = (c) => c.editions
                           {...pic}
                           alt={alt}
                           class="max-w-[90vw] max-h-[90vh] object-contain rounded-lg shadow-2xl"
+                          loading="lazy"
                         />
                       </label>
                     </div>
@@ -510,16 +569,21 @@ const galleriesOf = (c) => c.editions
                     <div class="col-span-2">
                       <span class="font-medium text-gray-900">Extra Hardware:</span>
                       <ul class="mt-1 space-y-1">
-                        {c.specs.extraHardware.map((hw) => (
-                          <li class="text-gray-600">
-                            {hw.label}
-                            {hw.links ? hw.links.map((link, i) => (
-                              <a href={link.url} target="_blank" rel="noopener noreferrer" class="text-pink hover:underline ml-1">({link.source}{hw.links.length > 1 ? ` ${i + 1}` : ''})</a>
-                            )) : hw.url && (
-                              <a href={hw.url} target="_blank" rel="noopener noreferrer" class="text-pink hover:underline ml-1">({hw.source})</a>
-                            )}
-                          </li>
-                        ))}
+                        {c.specs.extraHardware.map((hw) => {
+                          const links = hwLinks(hw);
+                          const regional = links.filter((l) => AMAZON_REGION[l.source]).length > 1;
+                          return (
+                            <li class="text-gray-600" data-hw-regional={regional ? '' : undefined}>
+                              {hw.label}
+                              {links.map((link, i) => (
+                                <a href={link.url} target="_blank" rel="noopener noreferrer" data-region={AMAZON_REGION[link.source]} class="text-pink hover:underline ml-1">{hwLinkText(links, i)}</a>
+                              ))}
+                              {regional && (
+                                <button type="button" class="hw-other-stores hidden ml-1 text-gray-400 hover:text-pink underline">other stores</button>
+                              )}
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
                   )}
@@ -551,6 +615,7 @@ const galleriesOf = (c) => c.editions
                       data-dl-min={minSupportFor(g.formats)}
                       data-dl-name={titleOf(c)}
                       data-dl-creator={c.creator.name}
+                      data-dl-licence={c.licence?.name || ''}
                       class={`dl-support inline-flex items-center gap-1.5 px-3 py-1.5 bg-pink text-white hover:bg-gray-900 text-sm font-medium rounded-lg transition-colors${g.edition && c.editions && g.edition !== c.editions[0].id ? ' hidden' : ''}`}
                     >
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -562,6 +627,7 @@ const galleriesOf = (c) => c.editions
                   ) : (
                     <a
                       href={g.d.url}
+                      download={g.d.url.startsWith('/') ? true : undefined}
                       target="_blank"
                       rel="noopener noreferrer"
                       class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium rounded-lg transition-colors"
@@ -611,12 +677,13 @@ const galleriesOf = (c) => c.editions
   </section>
 <!-- Buy-to-support download modal -->
 <div id="dl-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4">
-  <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6" role="dialog" aria-modal="true" aria-labelledby="dl-title">
+  <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 max-h-[90vh] overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="dl-title">
     <h3 id="dl-title" class="text-xl font-bold text-gray-900 mb-1">Support the project</h3>
     <p id="dl-sub" class="text-sm text-gray-500 mb-4"></p>
     <p class="text-gray-600 text-sm mb-4">
-      The model files are <strong>CC BY-SA 4.0</strong> - free to share and remix. Paying isn't a licence, it's a
-      thank-you that supports Lightning Piggy and unlocks the download here.
+      <span id="dl-licence">The model files are <strong id="dl-licence-name"></strong> - free to share and remix. Paying
+      isn't a licence, it's a thank-you</span><span id="dl-no-licence" class="hidden">Paying is a thank-you</span>
+      that supports Lightning Piggy and unlocks the download here.
     </p>
     <div class="flex flex-wrap gap-2 mb-3" id="dl-amounts">
       <button type="button" data-amount="3" class="dl-amt px-4 py-2 rounded-full text-sm font-medium bg-gray-100 text-gray-700 hover:bg-gray-200">$3</button>
@@ -629,6 +696,10 @@ const galleriesOf = (c) => c.editions
       <span class="text-sm text-gray-600">Email for a receipt with your download link <span class="text-gray-400">(optional)</span></span>
       <input id="dl-email" type="email" autocomplete="email" placeholder="you@example.com" class="mt-1 w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" />
     </label>
+    <LightningPaused class="mb-3">
+      <p>Our Lightning server is off for now. You can still pay with on-chain bitcoin at checkout.</p>
+      <p>On-chain payments can take a while to confirm, so add your email above and we'll send your download link once yours does.</p>
+    </LightningPaused>
     <p id="dl-formats-note" class="text-xs text-gray-500 mb-1 hidden"></p>
     <p id="dl-min-note" class="text-xs text-gray-500 mb-3"></p>
     <p id="dl-error" class="text-sm text-red-600 mb-3 hidden"></p>
@@ -684,6 +755,12 @@ const galleriesOf = (c) => c.editions
       const el = btn as HTMLElement;
       file = el.dataset.dlFile || '';
       sub.textContent = `${el.dataset.dlName} - designed by ${el.dataset.dlCreator} - ${file}`;
+      // Each card's own licence; a card without one gets no licence claim
+      const licence = el.dataset.dlLicence || '';
+      const licenceName = document.getElementById('dl-licence-name');
+      if (licenceName) licenceName.textContent = licence;
+      document.getElementById('dl-licence')?.classList.toggle('hidden', !licence);
+      document.getElementById('dl-no-licence')?.classList.toggle('hidden', !!licence);
       const formats = (el.dataset.dlFormats || '').split(',').filter(Boolean).map((f) => f.toUpperCase());
       const fNote = document.getElementById('dl-formats-note');
       if (fNote) {
@@ -871,6 +948,36 @@ const galleriesOf = (c) => c.editions
     for (const b of chips) b.addEventListener('click', () => show(b.dataset.edition || ''));
     const asked = new URLSearchParams(location.search).get('zapstand');
     if (asked) show(asked);
+  }
+</script>
+
+<script>
+  // Extra hardware: show the Amazon store for the visitor's region and keep
+  // the others one click away. The region is guessed from the device's time
+  // zone, in the browser only (nothing is sent anywhere). With no match, or
+  // without JavaScript, every link shows.
+  let tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {}
+  // amazon.co.uk also serves Ireland and the Crown Dependencies
+  const UK_ZONES = ['Europe/London', 'Europe/Belfast', 'Europe/Dublin', 'Europe/Guernsey', 'Europe/Jersey', 'Europe/Isle_of_Man'];
+  const region = UK_ZONES.includes(tz) ? 'uk'
+    : tz.startsWith('Europe/') ? 'eu'
+    : tz.startsWith('America/') || tz === 'Pacific/Honolulu' ? 'us'
+    : '';
+  if (region) {
+    document.querySelectorAll<HTMLElement>('[data-hw-regional]').forEach((li) => {
+      const stores = [...li.querySelectorAll<HTMLElement>('a[data-region]')];
+      if (!stores.some((a) => a.dataset.region === region)) return;
+      const others = stores.filter((a) => a.dataset.region !== region);
+      others.forEach((a) => a.classList.add('hidden'));
+      const more = li.querySelector<HTMLButtonElement>('.hw-other-stores');
+      if (!more) return;
+      more.classList.remove('hidden');
+      more.addEventListener('click', () => {
+        others.forEach((a) => a.classList.remove('hidden'));
+        more.remove();
+      });
+    });
   }
 </script>
 

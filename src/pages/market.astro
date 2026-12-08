@@ -17,7 +17,7 @@ const nip05Points = [
   },
   {
     title: 'Easy to share',
-    body: 'Instead of a long npub, just tell people your handle (you@lightningpiggy.com) — like an email address for Nostr.',
+    body: 'Instead of a long npub, just tell people your handle (you@lightningpiggy.com), like an email address for Nostr.',
   },
   {
     title: 'Client support',
@@ -28,11 +28,13 @@ const nip05Points = [
     body: 'Your contribution helps fund Lightning Piggy development, education resources, and community events.',
   },
 ];
+import { LIGHTNING_PAUSED } from '../lib/lightning';
 ---
 
 <BaseLayout
   title="Market"
-  description="This little piggy went to market… Shop Lightning Piggy gear pulled live from Nostr, buy direct from awesome vendors, and claim your yourname@lightningpiggy.com Nostr handle."
+  metaTitle="Buy a Bitcoin Piggy Bank: Shop and Vendors"
+  description="This little piggy went to market! Buy a Lightning Piggy and gear from vendors around the world, or claim your own @lightningpiggy.com Nostr handle."
 >
   <!-- 1. Banner -->
   <section class="relative overflow-hidden bg-gradient-to-b from-gray-900 to-gray-800 text-white">
@@ -42,12 +44,12 @@ const nip05Points = [
           <p class="text-pink text-sm font-semibold uppercase tracking-widest mb-3">The Market</p>
           <h1 class="text-4xl md:text-5xl font-bold mb-4">This little piggy went to market…</h1>
           <p class="text-lg text-gray-300 leading-relaxed max-w-xl mx-auto md:mx-0">
-            Shop Lightning Piggy gear — every product pulled <strong class="text-white">live from Nostr</strong>.
-            Buy direct from awesome vendors, zap them a thank-you, and grab your own Nostr handle.
+            Find a ready-made Bitcoin piggy bank and gear, every product pulled <strong class="text-white">live from Nostr</strong>.
+            Buy direct from awesome vendors and grab your own Nostr handle.
           </p>
         </div>
         <div class="hidden md:flex flex-shrink-0 w-40 h-40 items-center justify-center">
-          <img src="/images/pages/lightningpiggy-thumbs-up.png" alt="Lightning Piggy thumbs up" class="w-full h-full object-contain" />
+          <img src="/images/pages/lightningpiggy-thumbs-up-320.webp" alt="Lightning Piggy thumbs up" width="160" height="160" class="w-full h-full object-contain" />
         </div>
       </div>
     </div>
@@ -67,64 +69,22 @@ const nip05Points = [
     </div>
   </section>
 
-  <!-- 3. Your Nostr identity — dark band with NIP-05 points + pop-up form -->
-  <section id="nostr-handles" class="bg-gradient-to-b from-gray-900 to-gray-800 text-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
-      <div class="text-center max-w-2xl mx-auto">
-        <p class="text-pink text-sm font-semibold uppercase tracking-widest mb-3">Your Nostr identity</p>
-        <h2 class="text-3xl md:text-4xl font-bold mb-4">
-          <span class="text-pink">yourname</span>@lightningpiggy.com
-        </h2>
-        <p class="text-gray-300 text-lg leading-relaxed mb-2">
-          A verified, memorable NIP-05 handle for Nostr — powered by the Lightning Piggy community.
-        </p>
-        <p class="text-gray-400 text-sm mb-6">
-          Pay what you want (min&nbsp;$5) over Lightning. Live within minutes.
-        </p>
-        <button
-          type="button"
-          id="open-nip05"
-          class="inline-flex items-center gap-2 px-6 py-3 bg-pink text-white font-semibold rounded-full hover:bg-white hover:text-gray-900 transition-colors"
-        >
-          Get your handle
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-        </button>
-      </div>
-
-      <!-- What is NIP-05? -->
-      <div class="mt-14 pt-10 border-t border-white/10">
-        <h3 class="text-xl font-bold text-center mb-8">What is NIP-05?</h3>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6">
-          {nip05Points.map((pt) => (
-            <div class="flex items-start gap-4">
-              <span class="text-pink font-bold text-xl mt-0.5">→</span>
-              <div>
-                <h4 class="font-bold text-white mb-1">{pt.title}</h4>
-                <p class="text-gray-300 text-sm leading-relaxed">{pt.body}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Vendors — a card per vendor -->
+  <!-- 3. Vendors — a card per vendor -->
   <section id="vendors" class="py-12 md:py-16 bg-gray-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="mb-8">
         <h2 class="text-3xl font-bold text-gray-900 mb-2">Where to buy</h2>
         <p class="text-gray-600 max-w-2xl">
-          Vendors stocking Lightning Piggy — each card is pulled <strong>live from the vendor's Nostr profile</strong>.
+          Vendors stocking Lightning Piggy: each card is pulled <strong>live from the vendor's Nostr profile</strong>.
           Vendors marked <span class="font-semibold">★ Pride of the Market</span> have pledged at least
-          <strong>10% of their sales</strong> back to the project. ⚡ Zap them a thank-you!
+          <strong>10% of their sales</strong> back to the project.
         </p>
       </div>
       <NostrMarket vendors={vendors} showProducts={false} />
     </div>
   </section>
 
-  <!-- Become a vendor + build your own -->
+  <!-- 4. Become a vendor + build your own -->
   <section class="py-12 md:py-16 bg-white">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
       <!-- Become a vendor -->
@@ -158,9 +118,53 @@ const nip05Points = [
           Lightning Piggy is fully open source. Source the parts yourself and follow our
           step-by-step build guide.
         </p>
-        <Button href="/build" variant="outline">
+        <Button href="/build/" variant="outline">
           View Build Guide →
         </Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Your Nostr identity — dark band with NIP-05 points + pop-up form -->
+  <section id="nostr-handles" class="bg-gradient-to-b from-gray-900 to-gray-800 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="text-pink text-sm font-semibold uppercase tracking-widest mb-3">Your Nostr identity</p>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">
+          <span class="text-pink">yourname</span>@lightningpiggy.com
+        </h2>
+        <p class="text-gray-300 text-lg leading-relaxed mb-2">
+          A verified, memorable NIP-05 handle for Nostr, powered by the Lightning Piggy community.
+        </p>
+        <p class="text-gray-400 text-sm mb-6">
+          {LIGHTNING_PAUSED
+            ? <Fragment>Pay what you want (min&nbsp;$5) in bitcoin. Live once your payment confirms.</Fragment>
+            : <Fragment>Pay what you want (min&nbsp;$5) over Lightning. Live within minutes.</Fragment>}
+        </p>
+        <button
+          type="button"
+          id="open-nip05"
+          class="inline-flex items-center gap-2 px-6 py-3 bg-pink text-white font-semibold rounded-full hover:bg-white hover:text-gray-900 transition-colors"
+        >
+          Get your handle
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- What is NIP-05? -->
+      <div class="mt-14 pt-10 border-t border-white/10">
+        <h3 class="text-xl font-bold text-center mb-8">What is NIP-05?</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6">
+          {nip05Points.map((pt) => (
+            <div class="flex items-start gap-4">
+              <span class="text-pink font-bold text-xl mt-0.5">→</span>
+              <div>
+                <h4 class="font-bold text-white mb-1">{pt.title}</h4>
+                <p class="text-gray-300 text-sm leading-relaxed">{pt.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -186,7 +190,7 @@ const nip05Points = [
       <div class="text-center mb-6">
         <h2 id="nip05-modal-title" class="text-2xl font-bold text-gray-900 mb-2">Choose Your Handle</h2>
         <p class="text-gray-600">
-          Pick a username, paste your npub, and pay what you want. Your NIP-05 handle will be live within minutes.
+          Pick a username, paste your npub, and pay what you want. {LIGHTNING_PAUSED ? 'Your NIP-05 handle goes live once your payment confirms.' : 'Your NIP-05 handle will be live within minutes.'}
         </p>
       </div>
       <Nip05Form />

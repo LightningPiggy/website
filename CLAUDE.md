@@ -29,10 +29,10 @@ astro.config.mjs     # Astro configuration
 
 ```bash
 npm install      # Install dependencies
-npm run dev      # Start dev server (localhost:4321)
+npm run dev      # Start dev server (localhost:4321; already running if its launch agent is)
 npm run build    # Build for production
 npm run preview  # Preview production build
-npm run admin    # Start the admin server (tools/admin, port 3000)
+npm run admin    # Start the admin by hand (only if its launch agent isn't installed)
 npm run lint:md  # Lint & auto-fix Markdown in content/ and archive/
 ```
 
@@ -61,9 +61,20 @@ All collections require `title` and `slug`. See `src/content.config.ts` for opti
 
 ## Startup
 
-On session start, always start both preview servers:
-1. `preview_start` with name `web-lightningpiggy` (Astro dev server on port 4321)
-2. `preview_start` with name `admin` (Admin server on port 3000)
+The Astro dev server (port 4321) and the admin (port 3000) run as macOS launch agents on the
+maintainer's Mac: they start at login and launchd restarts them if they stop. Both serve the
+**main checkout** (`/Users/RT/Developer/dev-lightning-piggy/web-lightning-piggy`) only.
+
+- **In the main checkout:** don't `preview_start` either one (the port is taken); `navigate` to
+  <http://localhost:4321> and <http://localhost:3000>. Manage them from a normal terminal with
+  `/Users/RT/Developer/dev-lightning-piggy/web-lightning-piggy/tools/admin/ops/admin-agent.sh
+  status|restart|log [admin|dev]`: restart the admin after pulling admin changes, the dev server
+  after changing dependencies or `astro.config.mjs`. If `status` says they aren't installed,
+  start them with `preview_start` as before.
+- **In a worktree** (`.claude/worktrees/…` or any other checkout): port 4321 shows the main
+  checkout, not your files, and `tools/admin` doesn't exist there. Run your own dev server on
+  another port (`npm run dev -- --port 4322`, or a launch.json entry with that port) and
+  `navigate` to it. Never stop or restart the agents to free port 4321.
 
 ## Development Notes
 

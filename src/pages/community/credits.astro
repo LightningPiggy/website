@@ -18,9 +18,18 @@ function isWebsiteUrl(url?: string): boolean {
   return !socialPatterns.some(pattern => pattern.test(url));
 }
 
+// Pictures on this page come only from the site's own /images/ folder, as
+// the admin's export already ensures: a link to another site would send every
+// visitor's IP address there (the Privacy Policy lists no such host for this
+// page). Anything else shows the initial instead.
+function localImage(src?: string): string {
+  return typeof src === 'string' && src.startsWith('/images/') ? src : '';
+}
+
 // Helper to extract username and avatar from various URL formats
-function parseProfile(name: string, url?: string, avatar?: string, nostrUrl?: string, xUrl?: string, githubUrl?: string): { displayName: string; username: string; avatar: string; url?: string; websiteUrl?: string; nostrUrl?: string; xUrl?: string; githubUrl?: string } {
+function parseProfile(name: string, url?: string, rawAvatar?: string, nostrUrl?: string, xUrl?: string, githubUrl?: string): { displayName: string; username: string; avatar: string; url?: string; websiteUrl?: string; nostrUrl?: string; xUrl?: string; githubUrl?: string } {
   const cleanName = name.replace(/^⭐️\s*/, '').trim();
+  const avatar = localImage(rawAvatar);
 
   const websiteUrl = isWebsiteUrl(url) ? url : undefined;
 
@@ -33,13 +42,13 @@ function parseProfile(name: string, url?: string, avatar?: string, nostrUrl?: st
     return { displayName: cleanName, username: cleanName, avatar: '', websiteUrl, nostrUrl, xUrl, githubUrl };
   }
 
-  // Twitter URLs - try to get avatar
+  // Twitter URLs - show the handle (no picture: see localImage)
   const twitterMatch = url.match(/twitter\.com\/([^\/\?]+)/i) || url.match(/x\.com\/([^\/\?]+)/i);
   if (twitterMatch) {
     return {
       displayName: cleanName,
       username: `@${twitterMatch[1]}`,
-      avatar: `https://unavatar.io/twitter/${twitterMatch[1]}`,
+      avatar: '',
       url,
       websiteUrl,
       nostrUrl,
@@ -75,7 +84,7 @@ const contributorsMain = allContributors;
 const communitySupportersMain = communitySupporters.map((s) => ({
   name: s.name,
   url: s.url,
-  avatar: s.logo,
+  avatar: localImage(s.logo),
   contribution: s.description,
   nostrUrl: s.nostrUrl,
   xUrl: s.xUrl,
@@ -83,7 +92,7 @@ const communitySupportersMain = communitySupporters.map((s) => ({
 }));
 ---
 
-<BaseLayout title="Credits" description="The team and contributors behind Lightning Piggy">
+<BaseLayout title="Credits" metaTitle="Credits: The Team and Contributors" description="Meet the core team, the Bitcoin Kids and the contributors behind Lightning Piggy, plus the community supporters who keep this open source piggy oinking.">
   <section class="py-8 md:py-12">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <header class="mb-12 text-center">
@@ -132,8 +141,22 @@ const communitySupportersMain = communitySupporters.map((s) => ({
                     </a>
                   ) : (
                     <>
-                      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-pink/10 flex items-center justify-center text-pink text-lg font-bold">
-                        {profile.displayName.charAt(0).toUpperCase()}
+                      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gray-100 overflow-hidden relative">
+                        {profile.avatar ? (
+                          <img
+                            src={profile.avatar}
+                            alt={profile.displayName}
+                            class="w-full h-full object-cover"
+                            width="56"
+                            height="56"
+                            loading="lazy"
+                            decoding="async"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                          />
+                        ) : null}
+                        <div class="w-full h-full bg-pink/10 flex items-center justify-center text-pink text-lg font-bold" style={profile.avatar ? "display: none;" : ""}>
+                          {profile.displayName.charAt(0).toUpperCase()}
+                        </div>
                       </div>
                       <h3 class="font-semibold text-gray-900 text-sm">
                         {person.isBitcoinKid && <span class="mr-1">⭐️</span>}
@@ -233,8 +256,22 @@ const communitySupportersMain = communitySupporters.map((s) => ({
                     </a>
                   ) : (
                     <>
-                      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-pink/10 flex items-center justify-center text-pink text-lg font-bold">
-                        {profile.displayName.charAt(0).toUpperCase()}
+                      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gray-100 overflow-hidden relative">
+                        {profile.avatar ? (
+                          <img
+                            src={profile.avatar}
+                            alt={profile.displayName}
+                            class="w-full h-full object-cover"
+                            width="56"
+                            height="56"
+                            loading="lazy"
+                            decoding="async"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                          />
+                        ) : null}
+                        <div class="w-full h-full bg-pink/10 flex items-center justify-center text-pink text-lg font-bold" style={profile.avatar ? "display: none;" : ""}>
+                          {profile.displayName.charAt(0).toUpperCase()}
+                        </div>
                       </div>
                       <h3 class="font-semibold text-gray-900 text-sm">
                         {person.isBitcoinKid && <span class="mr-1">⭐️</span>}
@@ -334,8 +371,22 @@ const communitySupportersMain = communitySupporters.map((s) => ({
                     </a>
                   ) : (
                     <>
-                      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-pink/10 flex items-center justify-center text-pink text-lg font-bold">
-                        {profile.displayName.charAt(0).toUpperCase()}
+                      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-gray-100 overflow-hidden relative">
+                        {profile.avatar ? (
+                          <img
+                            src={profile.avatar}
+                            alt={profile.displayName}
+                            class="w-full h-full object-cover"
+                            width="56"
+                            height="56"
+                            loading="lazy"
+                            decoding="async"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                          />
+                        ) : null}
+                        <div class="w-full h-full bg-pink/10 flex items-center justify-center text-pink text-lg font-bold" style={profile.avatar ? "display: none;" : ""}>
+                          {profile.displayName.charAt(0).toUpperCase()}
+                        </div>
                       </div>
                       <h3 class="font-semibold text-gray-900 text-sm">
                         {person.isBitcoinKid && <span class="mr-1">⭐️</span>}
@@ -428,7 +479,7 @@ const communitySupportersMain = communitySupporters.map((s) => ({
 
       <!-- The Spark -->
       <section class="mb-16">
-        <h2 class="text-2xl font-bold text-gray-900 mb-4">⚡️The 'bolt of lightning' that sparked Lighting Piggy into existence ⚡️</h2>
+        <h2 class="text-2xl font-bold text-gray-900 mb-4">⚡️The 'bolt of lightning' that sparked Lightning Piggy into existence ⚡️</h2>
         <div class="bg-gradient-to-r from-pink/5 to-yellow/5 rounded-2xl p-6 border border-gray-200">
           <p class="text-gray-700 leading-relaxed mb-6">
             Lightning Piggy was born in an Amsterdam bar during Bitcoin 2022. <a href="https://njump.me/npub1dwekunm9w9agazkwcq88ymxmj0j3qgxcu4mwfqnjqvyusa9cuxrs0wsqel" target="_blank" rel="noopener" class="text-pink hover:underline">Richard</a> was looking for an LNbits developer to build the first lightning enabled piggy bank for a <a href="https://bolt.fun/" target="_blank" rel="noopener" class="text-pink hover:underline">Bolt.fun</a> competition that was running at the time. <a href="https://njump.me/npub1dqepr0g4t3ahvnjtnxazvws4rkqjpxl854n29wcew8wph0fmw90qlsmmgt" target="_blank" rel="noopener" class="text-pink hover:underline">BlackCoffee</a> had been meaning to build something similar for his family and that's how Lightning Piggy entered the world.

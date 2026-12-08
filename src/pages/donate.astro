@@ -1,93 +1,32 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/ui/Button.astro';
-import supporters from '../data/supporters.json';
-import creditsData from '../data/credits.json';
-
-// Community Supporters = curated credits tagged "Community Supporters" in the
-// admin tool, plus $50+ donors (avatar-only, added by the BTCPay webhook).
-// They render in one grid, so donors become avatar cards that link to a profile.
-const communitySupporters = (creditsData as Record<string, any[]>).communitySupporters || [];
-
-// Dedupe: a curated supporter who also donates should appear once. Match donors
-// to curated supporters by npub / X handle (from the profile link) or by the
-// underlying avatar image, and drop any donor that's already a curated supporter.
-function profileKey(url?: string): string {
-  if (!url) return '';
-  const npub = url.match(/(npub1[0-9a-z]+)/i);
-  if (npub) return 'nostr:' + npub[1].toLowerCase();
-  const x = url.match(/(?:x\.com|twitter\.com)\/([^\/?#]+)/i);
-  if (x) return 'x:' + x[1].toLowerCase();
-  return url;
-}
-function donorImageSource(avatarUrl?: string): string {
-  if (!avatarUrl) return '';
-  try { return new URL(avatarUrl).searchParams.get('u') || avatarUrl; } catch { return avatarUrl; }
-}
-const curatedKeys = new Set<string>();
-const curatedLogos = new Set<string>();
-for (const c of communitySupporters) {
-  if (c.nostrUrl) curatedKeys.add(profileKey(c.nostrUrl));
-  if (c.xUrl) curatedKeys.add(profileKey(c.xUrl));
-  if (c.logo) curatedLogos.add(c.logo);
-}
-const donorCards = (supporters as any[])
-  .filter((s) => !(s.profileUrl && curatedKeys.has(profileKey(s.profileUrl))) && !curatedLogos.has(donorImageSource(s.avatarUrl)))
-  .map((s) => ({ name: '', logo: s.avatarUrl, url: s.profileUrl }));
-
-const allSupporters = [...communitySupporters, ...donorCards];
+import LightningPaused from '../components/ui/LightningPaused.astro';
+import { LIGHTNING_PAUSED } from '../lib/lightning';
 ---
 
-<BaseLayout title="Donate" description="Support Lightning Piggy - an open source Bitcoin piggy bank for families. Donate with Bitcoin on-chain or over Lightning.">
+<BaseLayout title="Donate" metaTitle="Donate Bitcoin to Keep the Piggy Oinking" description={LIGHTNING_PAUSED
+  ? 'Support Lightning Piggy, the open source Bitcoin piggy bank for families. Donate bitcoin on-chain through our own BTCPay Server.'
+  : 'Support Lightning Piggy, the open source Bitcoin piggy bank for families. Donate bitcoin on-chain or over Lightning through our own BTCPay Server.'}>
 
   <!-- Hero -->
   <div class="relative overflow-hidden bg-gradient-to-b from-gray-900 to-gray-800 text-white">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 text-center">
       <img
-        src="/images/mascot.png"
-        alt="LightningPiggy mascot"
+        src="/images/mascot-192.webp"
+        alt="Lightning Piggy mascot"
+        width="80"
+        height="80"
         class="w-20 h-20 mx-auto mb-6 rounded-2xl"
       />
       <h1 class="text-4xl md:text-5xl font-bold mb-6">Support Lightning Piggy</h1>
       <p class="text-xl text-gray-300 leading-relaxed max-w-2xl mx-auto">
         Lightning Piggy is free, open source, and community funded. Your donation helps
-        <a href="/about" class="text-pink hover:underline">Lightning Piggy</a>
+        <a href="/about/" class="text-pink hover:underline">Lightning Piggy</a>
         keep building sound money tools for the next generation.
       </p>
     </div>
   </div>
-
-  <!-- Community Supporters: curated credits + $50+ donors, one grid -->
-  {allSupporters.length > 0 && (
-    <section class="py-12 bg-gray-50">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 class="text-xl font-bold text-gray-900 mb-2">Community Supporters</h2>
-        <p class="text-gray-600 mb-8">Generous supporters helping keep Lightning Piggy free and open source.</p>
-        <div class="flex flex-wrap justify-center items-center gap-4">
-          {allSupporters.map((p) => {
-            const link = p.nostrUrl || p.xUrl || p.url;
-            return (
-              <a
-                href={link || undefined}
-                target={link ? '_blank' : undefined}
-                rel={link ? 'noopener noreferrer' : undefined}
-                title={p.name || undefined}
-                class="block w-16 h-16 rounded-full bg-gray-100 overflow-hidden hover:ring-2 hover:ring-pink/50 transition"
-              >
-                {p.logo ? (
-                  <img src={p.logo} alt={p.name || 'Supporter'} class="w-full h-full object-cover" loading="lazy"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                ) : null}
-                <div class="w-full h-full bg-pink/10 flex items-center justify-center text-pink font-bold" style={p.logo ? 'display:none;' : ''}>
-                  {(p.name || '?').charAt(0).toUpperCase()}
-                </div>
-              </a>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  )}
 
   <!-- Bitcoin Donation Form -->
   <section class="py-10 md:py-16 bg-white">
@@ -95,9 +34,14 @@ const allSupporters = [...communitySupporters, ...donorCards];
       <div class="text-center mb-8">
         <h2 class="text-3xl font-bold text-gray-900 mb-4">Support our mission with Bitcoin</h2>
         <p class="text-lg text-gray-600 max-w-xl mx-auto">
-          On-chain or Lightning - any amount is appreciated. Donate $50 and your profile pic will appear here :)
+          {LIGHTNING_PAUSED ? 'Any amount is appreciated.' : 'On-chain or Lightning - any amount is appreciated.'} Donate $50 and your profile pic will appear with our <a href="/#community-supporters" class="text-pink hover:underline">Community Supporters</a> on the home page :)
         </p>
       </div>
+
+      <LightningPaused class="mb-6">
+        <p>Our Lightning server is off for now while we wait for a software update. Lightning payments to us won't work until it's back, including to oink@lightningpiggy.com. Donations through Geyser may not work either.</p>
+        <p>You can still donate with on-chain bitcoin using the form below.</p>
+      </LightningPaused>
 
       <div class="bg-white rounded-2xl border border-gray-200 p-6 md:p-8">
         <form id="donate-form" class="space-y-6">
@@ -189,9 +133,9 @@ const allSupporters = [...communitySupporters, ...donorCards];
 
           <p class="text-xs text-gray-500 text-center">
             Donations are voluntary and non-refundable. By donating you agree to our
-            <a href="/terms" class="underline underline-offset-2 hover:text-pink">Terms</a>
+            <a href="/terms/" class="underline underline-offset-2 hover:text-pink">Terms</a>
             and
-            <a href="/privacy" class="underline underline-offset-2 hover:text-pink">Privacy Policy</a>.
+            <a href="/privacy/" class="underline underline-offset-2 hover:text-pink">Privacy Policy</a>.
           </p>
 
         </form>
@@ -203,7 +147,7 @@ const allSupporters = [...communitySupporters, ...donorCards];
     </div>
   </section>
 
-  <script is:inline>
+  <script is:inline define:vars={{ LIGHTNING_PAUSED }}>
     document.addEventListener('DOMContentLoaded', function () {
       var INVOICE_ENDPOINT = '/.netlify/functions/create-invoice';
 
@@ -325,7 +269,9 @@ const allSupporters = [...communitySupporters, ...donorCards];
           })
           .catch(function (err) {
             console.error('Donation error:', err);
-            showError('Something went wrong creating the invoice. Please try again or use one of the alternative methods below.');
+            showError(LIGHTNING_PAUSED
+              ? 'Something went wrong creating the invoice. Please try again in a few minutes.'
+              : 'Something went wrong creating the invoice. Please try again or use one of the alternative methods below.');
             setLoading(false);
           });
       }
@@ -414,6 +360,7 @@ const allSupporters = [...communitySupporters, ...donorCards];
           </div>
           <h3 class="font-bold text-gray-900 mb-2">Lightning Address</h3>
           <p class="text-sm text-gray-600 mb-4">Send sats directly from any Lightning wallet.</p>
+          {LIGHTNING_PAUSED && <p class="text-sm font-semibold text-yellow-900 mb-4">Paused for now while our Lightning server is off.</p>}
           <a
             href="lightning:oink@lightningpiggy.com"
             class="inline-flex items-center gap-2 px-5 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-800 transition-colors"
@@ -430,6 +377,7 @@ const allSupporters = [...communitySupporters, ...donorCards];
           </div>
           <h3 class="font-bold text-gray-900 mb-2">Geyser.fund</h3>
           <p class="text-sm text-gray-600 mb-4">Support us through the Bitcoin crowdfunding platform.</p>
+          {LIGHTNING_PAUSED && <p class="text-sm font-semibold text-yellow-900 mb-4">May not work while our Lightning server is off.</p>}
           <a
             href="https://geyser.fund/project/lightningpiggy"
             target="_blank"
@@ -491,10 +439,10 @@ const allSupporters = [...communitySupporters, ...donorCards];
         Your support helps us reach more families around the world.
       </p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <Button href="/community" variant="outline">
+        <Button href="/community/" variant="outline">
           Join the Community
         </Button>
-        <Button href="/community/credits" variant="outline">
+        <Button href="/community/credits/" variant="outline">
           Meet the Team
         </Button>
       </div>

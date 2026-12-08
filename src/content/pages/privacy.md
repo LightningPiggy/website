@@ -3,10 +3,12 @@ title: "Privacy Policy"
 slug: "privacy"
 description: "What personal data Lightning Piggy collects, publishes and shares, why, and the choices and rights you have."
 pubDate: 2026-06-26
-updatedDate: 2026-11-30
+updatedDate: 2026-12-08
 ---
 
-**Last updated: 30 November 2026**
+**Last updated: 8 December 2026**
+
+**What changed on 8 December 2026:** we added the [ZapStand Badge Maker](/build/badge-maker/). It keeps your badge design, including any logo you add, in your browser's local storage and never sends it to us. Buying a stand from it works like buying a case design download (see 3d, 3i and 6).
 
 **What changed on 15 November 2026:** the admin pages of our LNbits server are now behind a sign-in page that only our team uses. Nothing changes for visitors or for anyone who pays us. We describe what the sign-in page records, how long that is kept, the cookies and browser storage it uses and the emails it sends our team (see 1, 2a, 2e, 6, 7, 9 and 11).
 
@@ -109,7 +111,7 @@ If you donate **$50 or more** and give your npub or X handle, we look up your pu
 
 ### d) Buying a case design download
 
-When you support a case design on the [Cases page](/build/cases/), we record the design, the amount and, if you give one, your **email address**. Giving an email address is optional: without one you still get your files straight after paying, but no receipt to download them again later. If you give one, it is stored with the payment on our BTCPay Server. We use it to send you a receipt with your download links (through Resend), to reply if you contact us about your purchase, and in the note we send ourselves about the purchase. It is not added to the newsletter. While you are paying, your browser keeps the address in its session storage, so that the page can confirm where your receipt is going.
+When you support a case design on the [Cases page](/build/cases/) or in the [ZapStand Badge Maker](/build/badge-maker/), we record the design, the amount and, if you give one, your **email address**. Giving an email address is optional: without one you still get your files straight after paying, but no receipt to download them again later. If you give one, it is stored with the payment on our BTCPay Server. We use it to send you a receipt with your download links (through Resend), to reply if you contact us about your purchase, and in the note we send ourselves about the purchase. It is not added to the newsletter. While you are paying, your browser keeps the address in its session storage, so that the page can confirm where your receipt is going. Paying from the badge maker sends us only the stand, the amount and your email address if you give one. Your badge design stays in your browser, which adds it to the zip after you have paid.
 
 **Your download links work like a key:** anyone who has one can download those files, so please keep them to yourself.
 
@@ -143,7 +145,7 @@ If you zap a hider or a player, your browser contacts **their** Lightning addres
 
 ### i) Tools that run in your browser
 
-Our QR code generators, Wi-Fi QR tool, serial monitor and firmware installer run entirely in your browser. What you type into them (including wallet connection strings and Wi-Fi passwords) and what your Device sends back over USB are **not sent to us**. The firmware installer sends Wi-Fi details only to your Device, over its USB connection.
+Our QR code generators, Wi-Fi QR tool, serial monitor, firmware installer and ZapStand Badge Maker run entirely in your browser. What you type into them (including wallet connection strings and Wi-Fi passwords), the logos you add to a badge and what your Device sends back over USB are **not sent to us**. The firmware installer sends Wi-Fi details only to your Device, over its USB connection. The badge maker keeps your design in your browser between visits (see 6). Only its **Support & download** button contacts our server and our BTCPay Server, as described in 3d.
 
 ### j) Emails and messages you send us
 
@@ -163,7 +165,8 @@ We never collect, and the Device and App never transmit to us, your **private ke
 
 The Website's own pages (on lightningpiggy.com itself) do not set cookies. They use your browser's storage only where a feature needs it:
 
-- **Session storage** holds your email address while you buy a case design download (see 3d). It is cleared once your payment is confirmed, or when you close the tab.
+- **Session storage** holds your email address while you buy a case design download (see 3d), on the Cases page or in the badge maker (`zapstand-badge-email`). It is cleared once your payment is confirmed (in the badge maker, once your zip is saved), or when you close the tab.
+- **Local storage** in the ZapStand Badge Maker keeps your badge design (`zapstand-badge-v1`: its name, font, colours and stand, and any logo you added, up to about 400 KB) so that it is still there when you come back, and your choice of light or dark mode (`zapstand-badge-theme`, only if you change it). It never leaves your browser and stays until you clear this site's data in your browser settings.
 - Umami checks local storage for a setting that switches analytics off. It does not store anything there itself.
 
 Our BTCPay Server (btcpay.lightningpiggy.com), which also loads inside our point-of-sale and shop pages, may use cookies and local storage that it needs for checkout and for your shopping cart.

@@ -37,10 +37,11 @@ import LightningPaused from '../../components/ui/LightningPaused.astro';
     </div>
   </section>
 
-  <!-- the app fills the window under the site's sticky 4rem header -->
+  <!-- the app fills the window under the site's sticky 4rem header. Its index.html by name:
+       Astro's dev server doesn't turn a folder address in public/ into its index.html. -->
   <iframe
     id="badge-maker"
-    src="/build/badge-maker/app/"
+    src="/build/badge-maker/app/index.html"
     title="ZapStand Badge Maker"
     class="block w-full border-0 bg-white"
     style="height: calc(100dvh - 4rem); min-height: 640px;"
@@ -57,5 +58,5 @@ import LightningPaused from '../../components/ui/LightningPaused.astro';
     pass.set('dl', dl); pass.set('invoice', invoice);
     history.replaceState(null, '', location.pathname + (stand ? `?stand=${encodeURIComponent(stand)}` : ''));
   }
-  if (frame && [...pass.keys()].length) frame.src = `/build/badge-maker/app/?${pass}`;
+  if (frame && [...pass.keys()].length) frame.src = `/build/badge-maker/app/index.html?${pass}`;
 </script>

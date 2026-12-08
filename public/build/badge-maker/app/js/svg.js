@@ -253,9 +253,18 @@ function expandUses(root) {
   }
 }
 
-// Scripts, event handlers, outside links and embedded documents go before the file is shown.
+const SVG_NS = "http://www.w3.org/2000/svg";
+const OUTSIDE_URL = /url\(\s*['"]?(?!#)[^)]*\)/g;          // any url() but a #fragment in the file
+
+// Scripts, event handlers, outside links and embedded documents go before the file is shown. This
+// runs on the parsed file, before any of it is imported into the page: an imported element starts
+// loading straight away (an HTML <img>'s picture, say), even if it is removed a moment later, and
+// an onerror or onload on it then runs.
 function sanitize(svg, notes) {
-  for (const el of Array.from(svg.querySelectorAll("script, foreignObject, iframe, object, embed, audio, video"))) el.remove();
+  // Only the drawing's own SVG elements stay: an HTML <img>, <iframe>, <video> and the like go,
+  // wherever they are, and so do animations, which could put back an attribute removed below.
+  for (const el of Array.from(svg.querySelectorAll("*"))) if (el.namespaceURI !== SVG_NS) el.remove();
+  for (const el of Array.from(svg.querySelectorAll("script, foreignObject, animate, animateMotion, animateTransform, set"))) el.remove();
   const images = svg.querySelectorAll("image");
   if (images.length) notes.add("picture");
   for (const el of Array.from(images)) el.remove();
@@ -263,10 +272,14 @@ function sanitize(svg, notes) {
     for (const at of Array.from(el.attributes)) {
       if (/^on/i.test(at.name)) el.removeAttribute(at.name);
       else if (/href$/i.test(at.name) && !at.value.trim().startsWith("#")) el.removeAttribute(at.name);
+      else if (at.name === "style") {
+        const kept = at.value.replace(OUTSIDE_URL, "none");
+        if (kept !== at.value) el.setAttribute("style", kept);
+      }
     }
   }
   for (const st of svg.querySelectorAll("style")) {
-    st.textContent = st.textContent.replace(/@import[^;]*;?/g, "").replace(/url\(\s*['"]?(?!#)[^)]*\)/g, "none");
+    st.textContent = st.textContent.replace(/@import[^;]*;?/g, "").replace(OUTSIDE_URL, "none");
   }
 }
 
@@ -311,8 +324,8 @@ export function readLogo(text) {
   host.style.cssText = `position:fixed;left:0;top:0;width:${VIEW}px;height:${VIEW}px;opacity:0;pointer-events:none;z-index:-1;overflow:hidden;contain:strict`;
   document.body.appendChild(host);
   const shadow = host.attachShadow({ mode: "open" });
+  sanitize(src, notes);                      // first, while the file is still outside the page
   const svg = document.importNode(src, true);
-  sanitize(svg, notes);
   expandUses(svg);
   shadow.appendChild(svg);
   try {

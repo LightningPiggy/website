@@ -1,8 +1,8 @@
 ---
-title: "Lightning Piggy App v0.8: Kiki & Rufus join the farm"
+title: "Lightning Piggy MicroPythonOS App v0.8: Kiki & Rufus join the farm"
 slug: lightning-piggy-app-v0-8
-description: "Lightning Piggy App v0.8 brings Kiki, Rufus, Toby and Ubel Owl from Kiki & Rufus, 20 new heroes, your own photo as the hero, a new payment sound and a faster, more private wallet connection."
-seoTitle: "Lightning Piggy App v0.8 Release Notes"
+description: "Lightning Piggy MicroPythonOS App v0.8 brings Kiki, Rufus, Toby and Ubel Owl from Kiki & Rufus, 20 new heroes, your own photo as the hero, a new payment sound and a faster, more private wallet connection."
+seoTitle: "Lightning Piggy MicroPythonOS App v0.8 Release Notes"
 heroImage: './lightning-piggy-x-kiki-and-rufus.png'
 heroImageAlt: "Lightning Piggy with Ubel Owl, Kiki, Rufus and Toby, each wearing a 21,000 sats sign, above the Lightning Piggy × Kiki & Rufus logo"
 category: software-update
@@ -12,7 +12,7 @@ tags: ["news"]
 
 **Lightning Piggy has new friends on the farm! ⚡🐽**
 
-Lightning Piggy App v0.8 is out, and it welcomes four characters from [Kiki & Rufus: The Secret of Money](https://ubelowlstudios.com/series/kiki-and-rufus-the-secret-of-money), the picture book series by our education partner [Ubel Owl Studios](https://ubelowlstudios.com/). Kiki, Rufus, Toby and Ubel Owl can now be the hero on your piggy's screen, each wearing their own 21,000 sats sign.
+Lightning Piggy MicroPythonOS App v0.8 is out, and it welcomes four characters from [Kiki & Rufus: The Secret of Money](https://ubelowlstudios.com/series/kiki-and-rufus-the-secret-of-money), the picture book series by our education partner [Ubel Owl Studios](https://ubelowlstudios.com/). Kiki, Rufus, Toby and Ubel Owl can now be the hero on your piggy's screen, each wearing their own 21,000 sats sign.
 
 Each Kiki & Rufus adventure travels to a different time and place to explain one idea about money. That makes them a perfect match for families learning to save in bitcoin together. Pick one in **Settings > Customise > Hero Image**, under **Friends**.
 

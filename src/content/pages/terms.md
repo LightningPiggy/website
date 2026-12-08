@@ -3,10 +3,10 @@ title: "Terms & Conditions"
 slug: "terms"
 description: "The terms governing your use of the Lightning Piggy website, hardware, mobile app, Treasure Hunt, marketplace and related services."
 pubDate: 2026-06-26
-updatedDate: 2026-10-04
+updatedDate: 2026-12-08
 ---
 
-**Last updated: 4 October 2026**
+**Last updated: 8 December 2026**
 
 These Terms & Conditions ("Terms") govern your access to and use of the Lightning Piggy website at lightningpiggy.com and its subdomains, the open-source Lightning Piggy hardware, the Lightning Piggy mobile application, the Treasure Hunt, the vendor marketplace, and any related content, tools and services (together, the "Services").
 
@@ -96,6 +96,8 @@ The Treasure Hunt and "Piglet" geocaches are an optional, recreational feature. 
 The marketplace and vendor listings are a **directory for discovery only**. A listing is not an endorsement, recommendation, verification or guarantee of any vendor, product, service, price or claim. We are not a party to any transaction between you and a vendor and accept no responsibility for vendor conduct, fulfilment, quality, legality or accuracy. Any dealings are solely between you and the vendor. Do your own due diligence before transacting.
 
 If you apply to be listed as a vendor, you confirm that the information you submit is accurate and that you have the right to submit it, and you grant us permission to publish the information you provide (which may include a store description and logo) on the Website. We may accept, reject, edit or remove any listing or application at our discretion.
+
+**Case designs.** The [Cases page](/build/cases/) and the market list case and enclosure designs by Lightning Piggy and by other designers. Paying for a design's download supports the project and, for some designs, their designer, and it gets you the files under that design's own licence. If you share a design with us to be listed, our [Terms for Case Designers](/terms/designers/) also apply.
 
 ## 12. Donations
 

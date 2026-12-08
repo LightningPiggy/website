@@ -7,8 +7,11 @@
 //   BTCPAY_STORE_ID       — store ID from BTCPay Server
 //   RESEND_API_KEY        — API key from resend.com
 //   GITHUB_TOKEN          — fine-grained PAT with contents:write on this repo
+//   DESIGN_PAYOUTS, BTCPAY_PAYOUT_API_KEY, DESIGN_PAYOUT_MAX_SATS: optional, for designers'
+//                           shares of download sales (see lib/payouts.js)
 
 const crypto = require('crypto');
+const { designerPayout } = require('./lib/payouts');
 
 // Every format of a purchased model, for the receipt. The private bundle is
 // included with this function (netlify.toml); if it is ever missing, fall back
@@ -305,6 +308,26 @@ async function addSupporter(avatarUrl, profileUrl, invoiceId) {
   }
 }
 
+// A short notice to the team about a designer payout (sent, held or failed). Never throws.
+async function notifyTeam(subject, lines) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) { console.error('RESEND_API_KEY not set; payout notice not sent:', subject); return; }
+  const html = '<div style="font-family:sans-serif;max-width:560px;">'
+    + '<h2 style="color:#e91e8c;">' + escapeHtml(subject) + '</h2>'
+    + lines.map((l) => '<p>' + escapeHtml(l) + '</p>').join('')
+    + '<p style="color:#999;font-size:12px;">Lightning Piggy designer payouts</p></div>';
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+      body: JSON.stringify({ from: FROM_EMAIL, to: [NOTIFICATION_EMAIL], subject: subject, html: html }),
+    });
+    if (!res.ok) console.error('Resend API error (payout notice):', res.status, forLog(await res.text(), apiKey));
+  } catch (err) {
+    console.error('Failed to send the payout notice:', forLog(err && err.message, apiKey));
+  }
+}
+
 exports.handler = async function (event) {
   if (event.httpMethod !== 'POST') {
     return { statusCode: 405, body: 'Method not allowed' };
@@ -377,6 +400,10 @@ exports.handler = async function (event) {
   // supporters wall, and the buyer gets a receipt carrying a re-download link.
   if (metadata.itemCode === 'download') {
     await sendDownloadReceipt(amount, currency, metadata, invoiceId);
+    // A design with a designer's share pays it out (most have none). Never fails the webhook:
+    // anything that needs a person is emailed to the team instead.
+    const payout = await designerPayout({ invoiceId, fileId: String(metadata.fileId || ''), notify: notifyTeam });
+    if (payout.action !== 'none') console.log('designer payout:', payout.action, 'for invoice', invoiceId);
     return { statusCode: 200, body: 'OK (download)' };
   }
 

@@ -1,0 +1,20 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+const posts = await getCollection('pages');
+const page = posts.find(p => p.data.slug === 'designer-terms');
+
+let Content = null;
+if (page) {
+  const rendered = await render(page);
+  Content = rendered.Content;
+}
+---
+
+<ContentLayout
+  title="Terms for Case Designers"
+  description="How Lightning Piggy lists case and enclosure designs, and how a designer's share of download sales is paid over Lightning."
+>
+  {Content && <Content />}
+</ContentLayout>

@@ -7,8 +7,13 @@
 //   BTCPAY_STORE_ID       — store ID from BTCPay Server
 //   RESEND_API_KEY        — API key from resend.com
 //   GITHUB_TOKEN          — fine-grained PAT with contents:write on this repo
+//   DESIGN_PAYOUTS, BTCPAY_PAYOUT_STORE_ID, BTCPAY_PAYOUT_API_KEY, DESIGN_PAYOUT_MAX_SATS:
+//                           optional, for designers' shares of download sales, paid from a
+//                           separate payouts store (see lib/payouts.js)
 
 const crypto = require('crypto');
+const { designerPayout } = require('./lib/payouts');
+const { notifyTeam } = require('./lib/teamNotice');
 
 // Every format of a purchased model, for the receipt. The private bundle is
 // included with this function (netlify.toml); if it is ever missing, fall back
@@ -379,6 +384,10 @@ exports.handler = async function (event) {
   // supporters wall, and the buyer gets a receipt carrying a re-download link.
   if (metadata.itemCode === 'download') {
     await sendDownloadReceipt(amount, currency, metadata, invoiceId);
+    // A design with a designer's share pays it out (most have none). Never fails the webhook:
+    // anything that needs a person is emailed to the team instead.
+    const payout = await designerPayout({ invoiceId, fileId: String(metadata.fileId || ''), notify: notifyTeam });
+    if (payout.action !== 'none') console.log('designer payout:', payout.action, 'for invoice', invoiceId);
     return { statusCode: 200, body: 'OK (download)' };
   }
 

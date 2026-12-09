@@ -10,7 +10,8 @@
     "astro": "astro",
     "admin": "cd tools/admin && npm start",
     "lint:md": "markdownlint 'src/content/**/*.md' 'archive/**/*.md' --fix",
-    "prepare": "husky"
+    "prepare": "husky",
+    "test:functions": "node --test netlify/functions/lib/"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",

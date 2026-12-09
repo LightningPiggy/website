@@ -8,6 +8,8 @@ updatedDate: 2026-12-09
 
 **Last updated: 9 December 2026**
 
+**What changed on 9 December 2026:** designers can now share their case designs with us, and some designs pass a share of each paid download on to their designer over Lightning. We describe what we keep about designers and their payouts, and that buyers' details are never passed on to them (see 3d, 3k, 7 and 9).
+
 **What changed on 9 December 2026:** we added the [ZapStand Badge Maker](/build/badge-maker/). It keeps your badge design, including any logo you add, in your browser's local storage and never sends it to us. Buying a stand from it works like buying a case design download (see 3d, 3i and 6).
 
 **What changed on 15 November 2026:** the admin pages of our LNbits server are now behind a sign-in page that only our team uses. Nothing changes for visitors or for anyone who pays us. We describe what the sign-in page records, how long that is kept, the cookies and browser storage it uses and the emails it sends our team (see 1, 2a, 2e, 6, 7, 9 and 11).
@@ -115,6 +117,8 @@ When you support a case design on the [Cases page](/build/cases/) or in the [Zap
 
 **Your download links work like a key:** anyone who has one can download those files, so please keep them to yourself.
 
+If the design's designer gets a share of its downloads (see 3k), part of what you pay is passed on to them in sats. We never give a designer your email address or anything else about you.
+
 Our legal basis is performing our agreement with you (delivering your download and receipt) and our legitimate interest in keeping payment records.
 
 ### e) Nostr handles
@@ -150,6 +154,10 @@ Our QR code generators, Wi-Fi QR tool, serial monitor, firmware installer and Za
 ### j) Emails and messages you send us
 
 If you email us or contact us through our community channels, we process the information you choose to share so we can respond. Email to <oink@lightningpiggy.com> is hosted by **Namecheap Private Email**. If you send us photos, case designs or troubleshooting tips to share, we may publish them on the Website with the name you give us. Tell us if you would rather not be named. Our legal basis is our legitimate interest in replying to you and, where you send us material to share, your consent.
+
+### k) Case designers
+
+If you share a case or enclosure design with us, we keep the **name you want to be credited with**, your **email address** and our emails with you. Your name, profile link and the design's licence are published with your design (see 4). If your design has a share of its paid downloads, we also keep your **Lightning address** and your share. These are **not published**: they are kept in the private settings of our hosting provider (**Netlify**), where our server functions read them. Each payout is recorded on our BTCPay Server with the sale it belongs to, the amount and your Lightning address, and we email ourselves a note about it (through Resend). To pay you, our BTCPay Server asks your Lightning address provider for an invoice, so that provider learns the amount and that the payment comes from our server. Our legal basis is performing our agreement with you (see our [Terms for Case Designers](/terms/designers/)) and our legitimate interest in keeping payment records.
 
 ## 4. People and content we publish
 
@@ -189,7 +197,7 @@ We share personal data with these service providers, which act on our behalf (wh
 - **GitHub**: hosts our public code repository, including the data we publish on the Website.
 - **Namecheap Private Email**: hosts our <oink@lightningpiggy.com> mailbox.
 
-If you order hardware, we also give your delivery details to the postal or courier service that delivers it. When you use certain features, your browser also connects directly to independent third parties, such as Nostr relays, image hosts, CDNs, map providers and other people's Lightning address providers (see sections 2 and 3). They are not our processors, and their own privacy policies apply. We may also disclose information if required by law, to enforce our Terms, or to protect the rights, safety and security of our users or the Services. Public networks (Bitcoin, Lightning, Nostr) are public by design and are not our processors.
+If you order hardware, we also give your delivery details to the postal or courier service that delivers it. When you use certain features, your browser also connects directly to independent third parties, such as Nostr relays, image hosts, CDNs, map providers and other people's Lightning address providers (see sections 2 and 3). When we pay a designer's share, our BTCPay Server contacts the designer's own Lightning address provider (see 3k). They are not our processors, and their own privacy policies apply. We may also disclose information if required by law, to enforce our Terms, or to protect the rights, safety and security of our users or the Services. Public networks (Bitcoin, Lightning, Nostr) are public by design and are not our processors.
 
 ## 8. International transfers
 
@@ -200,9 +208,10 @@ Some of our providers process data outside your country, including outside the E
 We keep personal data only as long as needed for the purpose it was collected:
 
 - **Newsletter:** your email address stays on our list until you unsubscribe. After that we keep it, marked as unsubscribed, so that we do not email you again. Email us if you want it deleted completely, including from our sign-up notifications.
-- **Payments:** payment records on our BTCPay Server and LNbits, including any email address, delivery address, npub, handle or comment given with them, are kept as our record of payments and so that download links keep working. We do not delete them automatically. Once your order is complete, you can ask us to remove your email or delivery address.
+- **Payments:** payment and payout records on our BTCPay Server and LNbits, including any email address, delivery address, npub, handle or comment given with them, are kept as our record of payments and so that download links keep working. We do not delete them automatically. Once your order is complete, you can ask us to remove your email or delivery address.
 - **Vendor applications:** if we decline an application, we delete it, including the copy emailed to us. We delete the IP address once we have reviewed an application. If we accept one, we keep it as a record of your listing, and delete it on request.
 - **Published content:** we keep it on the Website until it is removed, at your request or ours.
+- **Case designers:** your Lightning address and share are kept while your design has a share, and deleted from our settings when it ends. Payout records are kept as payment records (see above).
 - **Our private list of featured people and vendors:** kept while we feature you, and updated or deleted on request.
 - **Sign-in records:** the sign-in page's own records of sign-in attempts and one-time codes, and its error log, including IP addresses, are deleted automatically within 6 days, and its records of attempts with usernames that are not ours within 1 hour. The web server's access log for the sign-in page is kept for 7 days, like the others (see the next point). Our team members' accounts are kept while they are on the team, and their passkey records until the passkey is removed (see 2e). The sign-in records and logs are not in our own backups, but copies can stay in Hostinger's (see Backups below).
 - **Logs and analytics:** Netlify and Umami keep logs and analytics for limited periods that they set. On our own server, the web server's access logs, including those for the sign-in page, are deleted automatically after 7 days. The LNbits technical logs, which include IP addresses, are normally deleted within three weeks, and BTCPay Server's, which do not, when we next update the software (see 2a). The logs of orders from Nostr marketplaces are deleted within about five weeks (see 3g). Copies may stay longer in backups (see the next point).

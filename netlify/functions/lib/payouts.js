@@ -18,18 +18,24 @@
 //                           pre-approved payouts and see them (btcpay.store.cancreatepullpayments,
 //                           btcpay.store.canviewpayouts). Kept apart from BTCPAY_API_KEY, the
 //                           invoice key: a leaked payout key can at most empty the payouts wallet.
-//   DESIGN_PAYOUT_MAX_SATS  the largest payout sent without a person looking (default 100,000
-//                           sats, also the most LNbits sends in one payment). A larger share is
-//                           held, and oink@ is told. LNbits also keeps a fee reserve of at least
-//                           2,000 sats per payment, so the payouts wallet needs the share plus that.
+//   DESIGN_PAYOUT_MAX_SATS  the largest payout sent without a person looking (default 10,000
+//                           sats: a share of a download is a few thousand sats at most). A larger
+//                           share is held, and oink@ is told. LNbits sends at most 100,000 sats in
+//                           one payment and keeps a fee reserve of at least 2,000 sats, so the
+//                           payouts wallet needs the share plus that.
 // A function sees new values only after a redeploy.
 //
 // The webhook calls designerPayout() for every settled download. It never throws: whatever
 // happens (paid, held, failed) is returned, and anything a person must act on is passed to notify.
+// BTCPay retries a payout that fails to send, and cancels it if it keeps failing; the payouts
+// store's own webhook (btcpay-payout-webhook, lib/payoutEvents.js) then tells oink@.
+//
+// Never pay a share by hand while its payout can still be sent: cancel the payout in BTCPay
+// first (or see that it is already Cancelled), or a later retry could pay the designer twice.
 const { BTCPAY_URL, stemOf } = require('./downloads');
 const downloads = require('./downloads');
 
-const DEFAULT_MAX_SATS = 100000;
+const DEFAULT_MAX_SATS = 10000;
 const LIGHTNING_ADDRESS_RE = /^[a-z0-9._+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
 const LNURL_RE = /^lnurl1[02-9ac-hj-np-z]+$/i;
 
@@ -164,7 +170,7 @@ async function designerPayout({ invoiceId, fileId, env = process.env, fetchImpl 
     await tell(`Designer payout: ${plan.sats} sats for ${plan.model}`, [
       `${plan.sats} sats (${plan.share}% of the ${plan.paid} sats received) to ${plan.to}.`,
       `Invoice ${invoiceId}, file ${fileId}, BTCPay payout ${payout && payout.id}.`,
-      'BTCPay sends it over Lightning from the payouts store; its Payouts page shows when it has been paid.',
+      'BTCPay sends it over Lightning from the payouts store; its Payouts page shows when it has been paid. If it keeps failing, BTCPay cancels it and you get an email.',
     ]);
     return { ...plan, action: 'paid', payoutId: payout && payout.id };
   } catch (err) {
@@ -172,6 +178,7 @@ async function designerPayout({ invoiceId, fileId, env = process.env, fetchImpl 
     await tell('Designer payout failed', [
       `Invoice ${invoiceId} for ${fileId}: ${err.message}`,
       'Check the payouts store in BTCPay (Payouts) before paying by hand: the payout may or may not have been created.',
+      'If it is there and not Cancelled, cancel it first. Otherwise BTCPay could still send it, and the designer would be paid twice.',
     ]);
     return { action: 'failed', reason: err.message };
   }

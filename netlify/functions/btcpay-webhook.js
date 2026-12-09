@@ -13,6 +13,7 @@
 
 const crypto = require('crypto');
 const { designerPayout } = require('./lib/payouts');
+const { notifyTeam } = require('./lib/teamNotice');
 
 // Every format of a purchased model, for the receipt. The private bundle is
 // included with this function (netlify.toml); if it is ever missing, fall back
@@ -308,26 +309,6 @@ async function addSupporter(avatarUrl, profileUrl, invoiceId) {
     } else {
       console.error('Failed to add supporter:', err);
     }
-  }
-}
-
-// A short notice to the team about a designer payout (sent, held or failed). Never throws.
-async function notifyTeam(subject, lines) {
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) { console.error('RESEND_API_KEY not set; payout notice not sent:', subject); return; }
-  const html = '<div style="font-family:sans-serif;max-width:560px;">'
-    + '<h2 style="color:#e91e8c;">' + escapeHtml(subject) + '</h2>'
-    + lines.map((l) => '<p>' + escapeHtml(l) + '</p>').join('')
-    + '<p style="color:#999;font-size:12px;">Lightning Piggy designer payouts</p></div>';
-  try {
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
-      body: JSON.stringify({ from: FROM_EMAIL, to: [NOTIFICATION_EMAIL], subject: subject, html: html }),
-    });
-    if (!res.ok) console.error('Resend API error (payout notice):', res.status, forLog(await res.text(), apiKey));
-  } catch (err) {
-    console.error('Failed to send the payout notice:', forLog(err && err.message, apiKey));
   }
 }
 

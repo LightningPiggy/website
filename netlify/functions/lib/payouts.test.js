@@ -141,6 +141,30 @@ test('a cancelled payout for the invoice also stops a second one', async () => {
   assert.equal(b.calls.filter((c) => c.method === 'POST').length, 0);
 });
 
+test('the default limit is 10,000 sats', async () => {
+  const config = parseConfig(CONFIG);
+  const methods = (btc) => [{ currency: 'BTC', totalPaid: btc }];
+  assert.equal(planPayout({ fileId: FILE, paymentMethods: methods('0.00033333'), config }).action, 'pay');   // 9,999 sats
+  assert.equal(planPayout({ fileId: FILE, paymentMethods: methods('0.00033337'), config }).action, 'hold');  // 10,001 sats
+  const b = fakeBtcpay({ paidBtc: '0.00050000' });                                                          // 15,000 sats
+  const r = await designerPayout({ invoiceId: 'inv1', fileId: FILE, env: ENV, fetchImpl: b.fetchImpl, notify: notices().notify });
+  assert.equal(r.action, 'held');
+  assert.equal(b.calls.filter((c) => c.method === 'POST').length, 0);
+});
+
+test('a failed payout tells the team to cancel it before paying by hand', async () => {
+  const b = fakeBtcpay({ createStatus: 500 });
+  const n = notices();
+  const orig = console.error;
+  console.error = () => {};
+  try {
+    await designerPayout({ invoiceId: 'inv1', fileId: FILE, env: ENV, fetchImpl: b.fetchImpl, notify: n.notify });
+  } finally {
+    console.error = orig;
+  }
+  assert.match(n.sent[0].lines.join(' '), /cancel it first/);
+});
+
 test('a share over the limit is held and the team is told', async () => {
   const b = fakeBtcpay({ paidBtc: '0.01000000' });
   const n = notices();

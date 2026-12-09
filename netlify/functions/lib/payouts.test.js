@@ -2,7 +2,7 @@
 // call, so nothing here reaches the network or moves money.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { designerPayout, planPayout, parseConfig, paidSats, btcToSats, satsToBtc } = require('./payouts');
+const { designerPayout, planPayout, parseConfig, configProblems, soldModels, paidSats, btcToSats, satsToBtc, forLog } = require('./payouts');
 
 const FILE = 'lightningpiggy-v9-example.3mf';
 const ADDRESS = 'designer@example.com';
@@ -16,7 +16,7 @@ const ENV = {
 };
 
 // A stand-in for BTCPay: answers by method and path, and records each call.
-function fakeBtcpay({ paidBtc = '0.00010000', payouts = [], createStatus = 200 } = {}) {
+function fakeBtcpay({ paidBtc = '0.00010000', payouts = [], createStatus = 200, errorBody = { message: 'nope' } } = {}) {
   const calls = [];
   const fetchImpl = async (url, opts = {}) => {
     const method = opts.method || 'GET';
@@ -31,12 +31,15 @@ function fakeBtcpay({ paidBtc = '0.00010000', payouts = [], createStatus = 200 }
     }
     if (method === 'GET' && path.startsWith('/api/v1/stores/payouts1/payouts')) return reply(200, payouts);
     if (method === 'POST' && path === '/api/v1/stores/payouts1/payouts') {
-      return createStatus === 200 ? reply(200, { id: 'payout-1', state: 'AwaitingPayment' }) : reply(createStatus, { message: 'nope' });
+      return createStatus === 200 ? reply(200, { id: 'payout-1', state: 'AwaitingPayment' }) : reply(createStatus, errorBody);
     }
     return reply(404, { message: 'unexpected call' });
   };
   return { calls, fetchImpl };
 }
+// The designs on sale, as the tests see them (the real list is the private downloads).
+const MODELS = new Set(['lightningpiggy-v9-example', 'lightningpiggy-v2-zapbox']);
+const pay = (opts) => designerPayout({ listModels: () => MODELS, ...opts });
 const notices = () => { const sent = []; return { sent, notify: async (subject, lines) => { sent.push({ subject, lines }); } }; };
 
 test('btcToSats reads BTCPay amounts exactly', () => {
@@ -94,7 +97,7 @@ test('planPayout: no share, nothing paid, pay and hold', () => {
 test('a design without a share never calls BTCPay', async () => {
   const b = fakeBtcpay();
   const n = notices();
-  const r = await designerPayout({ invoiceId: 'inv1', fileId: 'lightningpiggy-v2-zapbox.3mf', env: ENV, fetchImpl: b.fetchImpl, notify: n.notify });
+  const r = await pay({ invoiceId: 'inv1', fileId: 'lightningpiggy-v2-zapbox.3mf', env: ENV, fetchImpl: b.fetchImpl, notify: n.notify });
   assert.equal(r.action, 'none');
   assert.equal(b.calls.length, 0);
   assert.equal(n.sent.length, 0);
@@ -103,7 +106,7 @@ test('a design without a share never calls BTCPay', async () => {
 test('pays the share as a pre-approved Lightning payout, with the right keys and stores', async () => {
   const b = fakeBtcpay({ paidBtc: '0.00004000' });
   const n = notices();
-  const r = await designerPayout({ invoiceId: 'inv1', fileId: FILE, env: ENV, fetchImpl: b.fetchImpl, notify: n.notify });
+  const r = await pay({ invoiceId: 'inv1', fileId: FILE, env: ENV, fetchImpl: b.fetchImpl, notify: n.notify });
   assert.equal(r.action, 'paid');
   assert.equal(r.payoutId, 'payout-1');
   assert.deepEqual(b.calls.map((c) => `${c.method} ${c.path}`), [
@@ -128,7 +131,7 @@ test('pays the share as a pre-approved Lightning payout, with the right keys and
 test('a webhook delivered twice pays once', async () => {
   const b = fakeBtcpay({ payouts: [{ id: 'payout-0', state: 'Completed', metadata: { invoiceId: 'inv1' } }] });
   const n = notices();
-  const r = await designerPayout({ invoiceId: 'inv1', fileId: FILE, env: ENV, fetchImpl: b.fetchImpl, notify: n.notify });
+  const r = await pay({ invoiceId: 'inv1', fileId: FILE, env: ENV, fetchImpl: b.fetchImpl, notify: n.notify });
   assert.equal(r.action, 'duplicate');
   assert.equal(b.calls.filter((c) => c.method === 'POST').length, 0);
   assert.equal(n.sent.length, 0);
@@ -136,7 +139,7 @@ test('a webhook delivered twice pays once', async () => {
 
 test('a cancelled payout for the invoice also stops a second one', async () => {
   const b = fakeBtcpay({ payouts: [{ id: 'payout-0', state: 'Cancelled', metadata: { invoiceId: 'inv1' } }] });
-  const r = await designerPayout({ invoiceId: 'inv1', fileId: FILE, env: ENV, fetchImpl: b.fetchImpl });
+  const r = await pay({ invoiceId: 'inv1', fileId: FILE, env: ENV, fetchImpl: b.fetchImpl });
   assert.equal(r.action, 'duplicate');
   assert.equal(b.calls.filter((c) => c.method === 'POST').length, 0);
 });
@@ -147,7 +150,7 @@ test('the default limit is 10,000 sats', async () => {
   assert.equal(planPayout({ fileId: FILE, paymentMethods: methods('0.00033333'), config }).action, 'pay');   // 9,999 sats
   assert.equal(planPayout({ fileId: FILE, paymentMethods: methods('0.00033337'), config }).action, 'hold');  // 10,001 sats
   const b = fakeBtcpay({ paidBtc: '0.00050000' });                                                          // 15,000 sats
-  const r = await designerPayout({ invoiceId: 'inv1', fileId: FILE, env: ENV, fetchImpl: b.fetchImpl, notify: notices().notify });
+  const r = await pay({ invoiceId: 'inv1', fileId: FILE, env: ENV, fetchImpl: b.fetchImpl, notify: notices().notify });
   assert.equal(r.action, 'held');
   assert.equal(b.calls.filter((c) => c.method === 'POST').length, 0);
 });
@@ -158,7 +161,7 @@ test('a failed payout tells the team to cancel it before paying by hand', async 
   const orig = console.error;
   console.error = () => {};
   try {
-    await designerPayout({ invoiceId: 'inv1', fileId: FILE, env: ENV, fetchImpl: b.fetchImpl, notify: n.notify });
+    await pay({ invoiceId: 'inv1', fileId: FILE, env: ENV, fetchImpl: b.fetchImpl, notify: n.notify });
   } finally {
     console.error = orig;
   }
@@ -168,7 +171,7 @@ test('a failed payout tells the team to cancel it before paying by hand', async 
 test('a share over the limit is held and the team is told', async () => {
   const b = fakeBtcpay({ paidBtc: '0.01000000' });
   const n = notices();
-  const r = await designerPayout({ invoiceId: 'inv1', fileId: FILE, env: { ...ENV, DESIGN_PAYOUT_MAX_SATS: '1000' }, fetchImpl: b.fetchImpl, notify: n.notify });
+  const r = await pay({ invoiceId: 'inv1', fileId: FILE, env: { ...ENV, DESIGN_PAYOUT_MAX_SATS: '1000' }, fetchImpl: b.fetchImpl, notify: n.notify });
   assert.equal(r.action, 'held');
   assert.equal(b.calls.filter((c) => c.method === 'POST').length, 0);
   assert.equal(n.sent.length, 1);
@@ -181,7 +184,7 @@ test('a failed payout is reported, not thrown', async () => {
   const orig = console.error;
   console.error = () => {};
   try {
-    const r = await designerPayout({ invoiceId: 'inv1', fileId: FILE, env: ENV, fetchImpl: b.fetchImpl, notify: n.notify });
+    const r = await pay({ invoiceId: 'inv1', fileId: FILE, env: ENV, fetchImpl: b.fetchImpl, notify: n.notify });
     assert.equal(r.action, 'failed');
   } finally {
     console.error = orig;
@@ -195,7 +198,7 @@ test('without the payout key nothing is sent and the team is told', async () => 
   const n = notices();
   const env = { ...ENV };
   delete env.BTCPAY_PAYOUT_API_KEY;
-  const r = await designerPayout({ invoiceId: 'inv1', fileId: FILE, env, fetchImpl: b.fetchImpl, notify: n.notify });
+  const r = await pay({ invoiceId: 'inv1', fileId: FILE, env, fetchImpl: b.fetchImpl, notify: n.notify });
   assert.equal(r.action, 'failed');
   assert.equal(b.calls.length, 0);
   assert.equal(n.sent.length, 1);
@@ -203,7 +206,7 @@ test('without the payout key nothing is sent and the team is told', async () => 
 
 test('nothing paid (an invoice marked settled by hand) pays nothing', async () => {
   const b = fakeBtcpay({ paidBtc: '0' });
-  const r = await designerPayout({ invoiceId: 'inv1', fileId: FILE, env: ENV, fetchImpl: b.fetchImpl });
+  const r = await pay({ invoiceId: 'inv1', fileId: FILE, env: ENV, fetchImpl: b.fetchImpl });
   assert.equal(r.action, 'none');
   assert.equal(b.calls.filter((c) => c.method === 'POST').length, 0);
 });
@@ -213,9 +216,92 @@ test('without the payouts store nothing is sent and the team is told', async () 
   const n = notices();
   const env = { ...ENV };
   delete env.BTCPAY_PAYOUT_STORE_ID;
-  const r = await designerPayout({ invoiceId: 'inv1', fileId: FILE, env, fetchImpl: b.fetchImpl, notify: n.notify });
+  const r = await pay({ invoiceId: 'inv1', fileId: FILE, env, fetchImpl: b.fetchImpl, notify: n.notify });
   assert.equal(r.action, 'failed');
   assert.equal(b.calls.length, 0);   // never falls back to the sales store
   assert.equal(n.sent.length, 1);
   assert.match(n.sent[0].lines[0], /BTCPAY_PAYOUT_STORE_ID/);
+});
+
+test('forLog masks Lightning addresses and LNURLs', () => {
+  assert.equal(forLog('could not pay designer@example.com.'), 'could not pay [address]');
+  assert.equal(forLog('to=designer%40example.com&x=1'), '[address]');
+  assert.equal(forLog('bad LNURL1DP68GURN8GHJ7UM9WFMXJCM99E3K7MF0V9CXJ0M385EKVCENXC6R2C35XVUKXEFCV5MKVV34X5EKZD3EV56NYD3HXQURZEPEXEJXXEPNXSCRVWFNV9NXZCN9XQ6XYEFHVGCXXCMYXYMNSERXFQ5FNS here'), 'bad [lnurl] here');
+  assert.equal(forLog(undefined), '');
+});
+
+test('a failed payout keeps the designer\'s address out of the logs', async () => {
+  const b = fakeBtcpay({ createStatus: 400, errorBody: [{ path: 'destination', message: `Could not resolve ${ADDRESS}` }] });
+  const n = notices();
+  const logged = [];
+  const orig = console.error;
+  console.error = (...a) => logged.push(a.join(' '));
+  try {
+    const r = await pay({ invoiceId: 'inv1', fileId: FILE, env: ENV, fetchImpl: b.fetchImpl, notify: n.notify });
+    assert.equal(r.action, 'failed');
+  } finally {
+    console.error = orig;
+  }
+  assert.ok(logged.some((l) => l.includes('inv1') && l.includes('[address]')), 'the failure was not logged');
+  assert.ok(logged.every((l) => !l.includes(ADDRESS)), 'the address reached the logs');
+  // oink@ still gets the whole error, address included, to act on.
+  assert.match(n.sent[0].lines.join(' '), /designer@example\.com/);
+});
+
+test('configProblems names broken and misspelt entries, never their addresses', () => {
+  const quiet = console.error; console.error = () => {};
+  try {
+    assert.deepEqual(configProblems('', MODELS).problems, []);
+    assert.deepEqual(configProblems(CONFIG, MODELS).problems, []);
+    assert.match(configProblems('{not json', MODELS).problems[0], /not valid JSON/);
+    assert.match(configProblems('[1]', MODELS).problems[0], /JSON object/);
+    const p = configProblems(JSON.stringify({
+      'lightningpiggy-v9-example': { to: ADDRESS, share: 30 },
+      'lightningpiggy-v9-exampel': { to: 'secret-designer@example.com', share: 30 },   // misspelt
+      'lightningpiggy-v2-zapbox': { to: 'secret-designer@example.com', share: 0 },     // no share
+    }), MODELS);
+    assert.deepEqual([...p.config.keys()], ['lightningpiggy-v9-example', 'lightningpiggy-v9-exampel']);
+    assert.equal(p.problems.length, 2);
+    assert.match(p.problems.join(' '), /lightningpiggy-v2-zapbox needs a Lightning address/);
+    assert.match(p.problems.join(' '), /lightningpiggy-v9-exampel matches no download/);
+    assert.ok(p.problems.every((t) => !t.includes('secret-designer')), 'an address reached a problem text');
+    // When the downloads can't be listed, nothing is called a misspelling.
+    assert.deepEqual(configProblems(JSON.stringify({ anything: { to: ADDRESS, share: 30 } }), null).problems, []);
+  } finally { console.error = quiet; }
+});
+
+test('soldModels lists the real downloads by design name', () => {
+  const models = soldModels();
+  assert.ok(models && models.has('lightningpiggy-v2-zapbox') && models.has('P1 ZapStand_Classic'));
+});
+
+test('a broken DESIGN_PAYOUTS is emailed on every sale, and good entries still pay', async () => {
+  const quiet = console.error; console.error = () => {};
+  try {
+    // Unreadable: one email, no BTCPay calls.
+    let b = fakeBtcpay(); let n = notices();
+    let r = await pay({ invoiceId: 'inv1', fileId: 'lightningpiggy-v2-zapbox.3mf', env: { ...ENV, DESIGN_PAYOUTS: '{oops' }, fetchImpl: b.fetchImpl, notify: n.notify });
+    assert.equal(r.action, 'none');
+    assert.equal(b.calls.length, 0);
+    assert.equal(n.sent.length, 1);
+    assert.equal(n.sent[0].subject, 'Designer payouts: DESIGN_PAYOUTS needs fixing');
+    assert.match(n.sent[0].lines.join(' '), /not valid JSON.*invoice inv1 for lightningpiggy-v2-zapbox\.3mf/);
+
+    // A good entry next to a misspelt one: the sale is paid, and oink@ hears about the typo.
+    b = fakeBtcpay({ paidBtc: '0.00004000' }); n = notices();
+    const env = { ...ENV, DESIGN_PAYOUTS: JSON.stringify({ 'lightningpiggy-v9-example': { to: ADDRESS, share: 30 }, 'lightningpiggy-v1-zapbx': { to: ADDRESS, share: 10 } }) };
+    r = await pay({ invoiceId: 'inv1', fileId: FILE, env, fetchImpl: b.fetchImpl, notify: n.notify });
+    assert.equal(r.action, 'paid');
+    assert.deepEqual(n.sent.map((x) => x.subject), ['Designer payouts: DESIGN_PAYOUTS needs fixing', 'Designer payout: 1200 sats for lightningpiggy-v9-example']);
+    assert.match(n.sent[0].lines.join(' '), /lightningpiggy-v1-zapbx matches no download/);
+    assert.match(n.sent[0].lines.join(' '), /has a good entry and is paid as usual/);
+  } finally { console.error = quiet; }
+});
+
+test('no DESIGN_PAYOUTS at all is not a problem', async () => {
+  const b = fakeBtcpay(); const n = notices();
+  const env = { ...ENV }; delete env.DESIGN_PAYOUTS;
+  const r = await pay({ invoiceId: 'inv1', fileId: FILE, env, fetchImpl: b.fetchImpl, notify: n.notify, listModels: () => { throw new Error('should not list'); } });
+  assert.equal(r.action, 'none');
+  assert.equal(n.sent.length, 0);
 });

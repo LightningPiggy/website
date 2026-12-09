@@ -60,7 +60,7 @@ export const cases = [
       displaySize: '2 inch',
       os: 'MicroPythonOS',
       material: 'Stand: PLA or PETG | Badges: PLA (multi-colour)',
-      printing: 'Prints support-free, every piece turned the way it prints. Add rafts to secure the two buttons to the printer bed. The badges print flat, each colour its own part, with 0.2 mm layers; the README in the download covers colours, settings and assembly.',
+      printing: 'Prints support-free, every piece turned the way it prints. Add rafts to secure the two buttons to the printer bed. The badges print flat, each colour its own part, with 0.2 mm layers; the README and assembly sheet in the download cover colours, settings and assembly.',
       extraHardware: [
         { label: 'M2 x8mm screws (Qty 4)', links: [
           { url: 'https://www.amazon.co.uk/dp/B00XP4UCBA', source: 'amazon.co.uk' },
@@ -71,8 +71,9 @@ export const cases = [
     },
     creator: { name: 'Jake', url: 'https://njump.me/npub1a8us7vr738n7cvdxh0gdtnt5qzrk4qe3qklhmsrs45llq2k48agqjkrvn3' },
     licence: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
-    // One download per stand: a zip with the stand (a plain 3MF for any slicer), its README and the
-    // SATOSHI and Lightning Piggy badges, made by the badge maker project (make-stand-files.py).
+    // One download per stand: a zip with the stand (a plain 3MF for any slicer), its README, its
+    // assembly sheet (PDF) and the SATOSHI and Lightning Piggy badges, made by the badge maker
+    // project (make-stand-files.py).
     downloads: [
       { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Classic.zip', edition: 'classic' },
       { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Piggy.zip', edition: 'piggy' },

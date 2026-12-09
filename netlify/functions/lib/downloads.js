@@ -23,7 +23,7 @@ function privateDir() {
 }
 
 // Formats that can be sold, and the Content-Type each is served with. A zip holds several files
-// (a ZapStand: the stand, its README and badges).
+// (a ZapStand: the stand, its README, its assembly sheet and badges).
 const FORMATS = { '3mf': 'model/3mf', stl: 'model/stl', step: 'model/step', stp: 'model/step', zip: 'application/zip' };
 // A name may hold spaces (the ZapStand's are "P1 ZapStand_Classic.zip"), never a slash.
 const FILE_ID_RE = /^[a-z0-9][a-z0-9 ._-]{0,80}\.(3mf|stl|step|stp|zip)$/i;

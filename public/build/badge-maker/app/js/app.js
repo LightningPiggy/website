@@ -412,7 +412,7 @@ function stepStand(d) {
   pickStand(stands[(i + d + stands.length) % stands.length].id);
 }
 
-// The chosen stand's own print files: its pieces as a plain .3mf, with a README on printing them --
+// The chosen stand's own print files: its pieces as a plain .3mf, with a README on printing them and its assembly sheet --
 // or, where a page offers them (on lightningpiggy.com, the Cases page), a link to that page.
 function standFilesUI() {
   const s = standEntry(), box = $("#stand-files");
@@ -424,7 +424,7 @@ function standFilesUI() {
   $("#stand-files-title").textContent = `ZapStand ${s.title}`;
   if (files) {
     const mb = files.size / 1e6;
-    info.textContent = `${files.pieces} pieces to print, ${mb < 1 ? "under 1" : mb.toFixed(0)} MB with the badges, and a README on settings and colours.`;
+    info.textContent = `${files.pieces} pieces to print, ${mb < 1 ? "under 1" : mb.toFixed(0)} MB with the badges, ${files.sheet ? "a README on settings and colours, and an assembly sheet" : "and a README on settings and colours"}.`;
   } else {
     info.textContent = "Its print files aren’t up yet.";
   }
@@ -817,7 +817,7 @@ async function bundleZip(standBytes) {
     note = `and your badge (filaments ${order})`;
   }
   const zip = {};
-  for (const [n, b] of Object.entries(entries)) zip[n] = [b, { level: /\.(3mf|zip)$/i.test(n) ? 0 : 6 }];
+  for (const [n, b] of Object.entries(entries)) zip[n] = [b, { level: /\.(3mf|zip|pdf)$/i.test(n) ? 0 : 6 }];
   return { bytes: fflate.zipSync(zip), note };
 }
 
@@ -866,7 +866,8 @@ function downloadUI() {
     : state.printer === OTHER
       ? "your badge as a plain .3mf, each colour its own part named with its filament number (pick each part’s filament in your slicer and print with 0.2 mm layers), and as STL files, one per colour"
       : "your badge as a .3mf project for the printer you chose, each colour on its own filament: open it, check its settings and filaments, then slice and print";
-  hint.textContent = `The ZapStand ${s.title} as a plain .3mf for any slicer, with a README on printing it, and ${badge}, all in one zip.`
+  const files = s.support || s.download;
+  hint.textContent = `The ZapStand ${s.title} as a plain .3mf for any slicer, with a README on printing it, ${files && files.sheet ? "an assembly sheet, " : ""}and ${badge}, all in one zip.`
     + (site ? ` A thank-you of $${s.support.min || 3} or more supports Lightning Piggy and unlocks the download.` : "");
 }
 

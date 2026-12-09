@@ -192,55 +192,6 @@
   "approved": true
  },
  {
-  "id": "bull-bitcoin",
-  "title": "Bull Bitcoin",
-  "svg": "designs/bull-bitcoin.svg",
-  "badge": "PLA Basic/Black",
-  "badgeHex": "#000000",
-  "style": "raised",
-  "made": "raised",
-  "thickness": 3.6,
-  "colours": {
-   "#D6001C": "custom/#D6001C",
-   "#FFFFFF": "PLA Basic/Jade White"
-  },
-  "source": "bull_bitcoin_badge.3mf",
-  "relief": 1.2,
-  "approved": true
- },
- {
-  "id": "blink",
-  "title": "Blink",
-  "svg": "designs/blink.svg",
-  "badge": "PLA Basic/Jade White",
-  "badgeHex": "#FFFFFF",
-  "style": "raised",
-  "made": "flush",
-  "thickness": 3.6,
-  "colours": {
-   "#FF9016": "PLA Basic/Pumpkin Orange",
-   "#000000": "PLA Basic/Black"
-  },
-  "source": "blink-badge-tight-facedown_1.3mf",
-  "approved": false
- },
- {
-  "id": "21energy",
-  "title": "21energy",
-  "svg": "designs/21energy.svg",
-  "badge": "PLA Basic/Black",
-  "badgeHex": "#000000",
-  "style": "raised",
-  "made": "raised",
-  "thickness": 3.6,
-  "colours": {
-   "#00AE42": "PLA Basic/Bambu Green"
-  },
-  "source": "21energy_lifted.3mf",
-  "relief": 1.2,
-  "approved": false
- },
- {
   "id": "plebeian-market",
   "title": "Plebeian Market",
   "svg": "designs/plebeian-market.svg",

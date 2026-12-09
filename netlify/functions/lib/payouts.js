@@ -32,6 +32,7 @@
 //
 // Never pay a share by hand while its payout can still be sent: cancel the payout in BTCPay
 // first (or see that it is already Cancelled), or a later retry could pay the designer twice.
+const fs = require('fs');
 const { BTCPAY_URL, stemOf } = require('./downloads');
 const downloads = require('./downloads');
 
@@ -46,30 +47,58 @@ function modelOf(fileId) {
   return typeof current === 'string' ? stemOf(current) : '';
 }
 
-// DESIGN_PAYOUTS -> Map(model -> { to, share }). A bad entry is skipped and reported by model
-// name only: the addresses and shares are private, so they never reach the logs.
-function parseConfig(raw) {
-  const out = new Map();
-  if (!raw) return out;
+// DESIGN_PAYOUTS -> { config: Map(model -> { to, share }), problems: [text] }. A bad entry is
+// skipped and reported by model name only: the addresses and shares are private, so they never
+// reach the logs or the problem texts.
+function readConfig(raw) {
+  const config = new Map();
+  const problems = [];
+  if (!raw) return { config, problems };
   let data;
   try { data = JSON.parse(raw); } catch {
     console.error('payouts: DESIGN_PAYOUTS is not valid JSON; no payouts until it is fixed');
-    return out;
+    problems.push('DESIGN_PAYOUTS is not valid JSON, so no design gets a payout.');
+    return { config, problems };
   }
   if (!data || typeof data !== 'object' || Array.isArray(data)) {
     console.error('payouts: DESIGN_PAYOUTS must be an object of models');
-    return out;
+    problems.push('DESIGN_PAYOUTS must be a JSON object with one entry per design, so no design gets a payout.');
+    return { config, problems };
   }
   for (const [model, entry] of Object.entries(data)) {
     const to = entry && typeof entry.to === 'string' ? entry.to.trim() : '';
     const share = entry ? Number(entry.share) : NaN;
     if (!(LIGHTNING_ADDRESS_RE.test(to) || LNURL_RE.test(to)) || !(share > 0 && share <= 100)) {
       console.error('payouts: skipping the DESIGN_PAYOUTS entry for', model, '(needs a Lightning address and a share from 1 to 100)');
+      problems.push(`The entry for ${model} needs a Lightning address and a share from 1 to 100, so ${model} gets no payout.`);
       continue;
     }
-    out.set(model, { to, share });
+    config.set(model, { to, share });
   }
-  return out;
+  return { config, problems };
+}
+const parseConfig = (raw) => readConfig(raw).config;
+
+// The designs that can be sold: the private downloads' names without their extension. null when
+// they can't be listed, so a missing bundle is never taken for "no such design".
+function soldModels() {
+  try {
+    return new Set(fs.readdirSync(downloads.privateDir()).filter((n) => downloads.FILE_ID_RE.test(n)).map(stemOf));
+  } catch {
+    return null;
+  }
+}
+
+// Everything wrong with DESIGN_PAYOUTS, as texts for oink@ (design names only): entries that
+// can't be read, and entries whose name matches no download (a typo there means no payouts).
+function configProblems(raw, models) {
+  const { config, problems } = readConfig(raw);
+  const unknown = models ? [...config.keys()].filter((m) => !models.has(m)) : [];
+  for (const m of unknown) {
+    console.error('payouts: the DESIGN_PAYOUTS entry for', m, 'matches no download');
+    problems.push(`The entry for ${m} matches no download, so it never gets a payout. A design's name is its file name without the extension, for example lightningpiggy-v2-zapbox.`);
+  }
+  return { config, problems };
 }
 
 // "0.00012345" (BTC, as BTCPay gives it) -> 12345 sats, without floating-point rounding.
@@ -128,17 +157,29 @@ async function btcpay(fetchImpl, apiKey, method, path, body) {
 //                      BTCPAY_API_KEY, BTCPAY_STORE_ID, DESIGN_PAYOUT_MAX_SATS)
 //   notify(subject, lines)  tells oink@ about a payout, a hold or a failure
 // -> { action: 'none' | 'paid' | 'duplicate' | 'held' | 'failed', ... }
-async function designerPayout({ invoiceId, fileId, env = process.env, fetchImpl = fetch, notify = async () => {} }) {
-  const config = parseConfig(env.DESIGN_PAYOUTS);
+async function designerPayout({ invoiceId, fileId, env = process.env, fetchImpl = fetch, notify = async () => {}, listModels = soldModels }) {
+  const tell = async (subject, lines) => {
+    try { await notify(subject, lines); } catch (e) { console.error('payouts: could not send the notice:', e.message); }
+  };
+  const model = modelOf(fileId);
+  // A broken DESIGN_PAYOUTS would otherwise stop payouts without anyone noticing, so every
+  // download sale checks it and tells oink@ while anything is wrong.
+  const { config, problems } = configProblems(env.DESIGN_PAYOUTS, env.DESIGN_PAYOUTS ? listModels() : null);
+  if (problems.length) {
+    await tell('Designer payouts: DESIGN_PAYOUTS needs fixing', [
+      `DESIGN_PAYOUTS in Netlify has ${problems.length === 1 ? 'a problem' : problems.length + ' problems'}:`,
+      ...problems,
+      `This sale: invoice ${invoiceId} for ${fileId}.${config.has(model) ? ` Its design, ${model}, has a good entry and is paid as usual.` : ''}`,
+      'A sale of a design whose entry is broken or misspelt gets no payout, so pay its share by hand. No payout was made for it, so it cannot be paid twice.',
+      'Fix the setting in Netlify (Site configuration, Environment variables), then redeploy: functions only see a new value after a deploy. Until then this email comes with every download sale.',
+    ]);
+  }
   // Most sales stop here, before any call to BTCPay.
-  if (!config.has(modelOf(fileId))) return { action: 'none' };
+  if (!config.has(model)) return { action: 'none' };
 
   // The invoice is read on the sales store; the payout is made on the payouts store.
   const salesStore = env.BTCPAY_STORE_ID;
   const payoutStore = env.BTCPAY_PAYOUT_STORE_ID;
-  const tell = async (subject, lines) => {
-    try { await notify(subject, lines); } catch (e) { console.error('payouts: could not send the notice:', e.message); }
-  };
   if (!env.BTCPAY_PAYOUT_API_KEY || !payoutStore || !env.BTCPAY_API_KEY || !salesStore) {
     await tell('Designer payout not sent: settings missing', [
       `Invoice ${invoiceId} for ${fileId} has a designer's share, but BTCPAY_PAYOUT_API_KEY, BTCPAY_PAYOUT_STORE_ID, BTCPAY_API_KEY or BTCPAY_STORE_ID is not set.`,
@@ -192,4 +233,4 @@ async function designerPayout({ invoiceId, fileId, env = process.env, fetchImpl 
   }
 }
 
-module.exports = { designerPayout, planPayout, parseConfig, paidSats, btcToSats, satsToBtc, modelOf, forLog, DEFAULT_MAX_SATS };
+module.exports = { designerPayout, planPayout, parseConfig, readConfig, configProblems, soldModels, paidSats, btcToSats, satsToBtc, modelOf, forLog, DEFAULT_MAX_SATS };

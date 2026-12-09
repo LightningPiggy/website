@@ -2,10 +2,10 @@
 title: "Terms for Case Designers"
 slug: "designer-terms"
 description: "How Lightning Piggy lists case and enclosure designs, and how a designer's share of download sales is paid over Lightning."
-pubDate: 2026-12-08
+pubDate: 2026-12-09
 ---
 
-**Last updated: 8 December 2026**
+**Last updated: 9 December 2026**
 
 These terms apply when you share a case or enclosure design ("your design") with Lightning Piggy, to be listed on the [Cases page](/build/cases/) and in the [market](/market/). They add to our [Terms & Conditions](/terms/) and [Privacy Policy](/privacy/), which also apply. Where they differ, these terms apply to your design.
 

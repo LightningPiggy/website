@@ -3,10 +3,10 @@ title: "Terms & Conditions"
 slug: "terms"
 description: "The terms governing your use of the Lightning Piggy website, hardware, mobile app, Treasure Hunt, marketplace and related services."
 pubDate: 2026-06-26
-updatedDate: 2026-12-08
+updatedDate: 2026-12-09
 ---
 
-**Last updated: 8 December 2026**
+**Last updated: 9 December 2026**
 
 These Terms & Conditions ("Terms") govern your access to and use of the Lightning Piggy website at lightningpiggy.com and its subdomains, the open-source Lightning Piggy hardware, the Lightning Piggy mobile application, the Treasure Hunt, the vendor marketplace, and any related content, tools and services (together, the "Services").
 

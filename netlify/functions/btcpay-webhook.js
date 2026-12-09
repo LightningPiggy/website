@@ -7,8 +7,9 @@
 //   BTCPAY_STORE_ID       — store ID from BTCPay Server
 //   RESEND_API_KEY        — API key from resend.com
 //   GITHUB_TOKEN          — fine-grained PAT with contents:write on this repo
-//   DESIGN_PAYOUTS, BTCPAY_PAYOUT_API_KEY, DESIGN_PAYOUT_MAX_SATS: optional, for designers'
-//                           shares of download sales (see lib/payouts.js)
+//   DESIGN_PAYOUTS, BTCPAY_PAYOUT_STORE_ID, BTCPAY_PAYOUT_API_KEY, DESIGN_PAYOUT_MAX_SATS:
+//                           optional, for designers' shares of download sales, paid from a
+//                           separate payouts store (see lib/payouts.js)
 
 const crypto = require('crypto');
 const { designerPayout } = require('./lib/payouts');

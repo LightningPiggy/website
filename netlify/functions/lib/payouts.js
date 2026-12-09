@@ -8,11 +8,20 @@
 //                           { "<model>": { "to": "<lightning address>", "share": <percent> } }
 //                           <model> is the file name without its extension, as in
 //                           download-pricing.json (lightningpiggy-v2-zapbox for lightningpiggy-v2-zapbox.3mf).
-//   BTCPAY_PAYOUT_API_KEY   a BTCPay key that can only create pre-approved payouts and see them
-//                           (btcpay.store.cancreatepullpayments, btcpay.store.canviewpayouts).
-//                           Kept apart from BTCPAY_API_KEY, the invoice key.
+//   BTCPAY_PAYOUT_STORE_ID  the BTCPay store that sends payouts, and does nothing else. Its
+//                           Lightning connection is a small LNbits wallet that can pay (an admin
+//                           key), kept topped up by hand, and BTCPay's automated Lightning payout
+//                           processor is switched on for it alone. The sales store
+//                           (BTCPAY_STORE_ID) keeps its receive-only key, so its takings are never
+//                           behind a key that can send.
+//   BTCPAY_PAYOUT_API_KEY   a BTCPay key for the payouts store only, that can only create
+//                           pre-approved payouts and see them (btcpay.store.cancreatepullpayments,
+//                           btcpay.store.canviewpayouts). Kept apart from BTCPAY_API_KEY, the
+//                           invoice key: a leaked payout key can at most empty the payouts wallet.
 //   DESIGN_PAYOUT_MAX_SATS  the largest payout sent without a person looking (default 100,000
-//                           sats). A larger share is held, and oink@ is told.
+//                           sats, also the most LNbits sends in one payment). A larger share is
+//                           held, and oink@ is told. LNbits also keeps a fee reserve of at least
+//                           2,000 sats per payment, so the payouts wallet needs the share plus that.
 // A function sees new values only after a redeploy.
 //
 // The webhook calls designerPayout() for every settled download. It never throws: whatever
@@ -101,8 +110,8 @@ async function btcpay(fetchImpl, apiKey, method, path, body) {
 
 // For one settled download: pay the designer's share if the design has one.
 //   invoiceId, fileId  the settled invoice and the file it was for (its metadata.fileId)
-//   env                process.env (DESIGN_PAYOUTS, BTCPAY_PAYOUT_API_KEY, BTCPAY_API_KEY,
-//                      BTCPAY_STORE_ID, DESIGN_PAYOUT_MAX_SATS)
+//   env                process.env (DESIGN_PAYOUTS, BTCPAY_PAYOUT_API_KEY, BTCPAY_PAYOUT_STORE_ID,
+//                      BTCPAY_API_KEY, BTCPAY_STORE_ID, DESIGN_PAYOUT_MAX_SATS)
 //   notify(subject, lines)  tells oink@ about a payout, a hold or a failure
 // -> { action: 'none' | 'paid' | 'duplicate' | 'held' | 'failed', ... }
 async function designerPayout({ invoiceId, fileId, env = process.env, fetchImpl = fetch, notify = async () => {} }) {
@@ -110,27 +119,29 @@ async function designerPayout({ invoiceId, fileId, env = process.env, fetchImpl 
   // Most sales stop here, before any call to BTCPay.
   if (!config.has(modelOf(fileId))) return { action: 'none' };
 
-  const store = env.BTCPAY_STORE_ID;
+  // The invoice is read on the sales store; the payout is made on the payouts store.
+  const salesStore = env.BTCPAY_STORE_ID;
+  const payoutStore = env.BTCPAY_PAYOUT_STORE_ID;
   const tell = async (subject, lines) => {
     try { await notify(subject, lines); } catch (e) { console.error('payouts: could not send the notice:', e.message); }
   };
-  if (!env.BTCPAY_PAYOUT_API_KEY || !env.BTCPAY_API_KEY || !store) {
+  if (!env.BTCPAY_PAYOUT_API_KEY || !payoutStore || !env.BTCPAY_API_KEY || !salesStore) {
     await tell('Designer payout not sent: settings missing', [
-      `Invoice ${invoiceId} for ${fileId} has a designer's share, but BTCPAY_PAYOUT_API_KEY, BTCPAY_API_KEY or BTCPAY_STORE_ID is not set.`,
+      `Invoice ${invoiceId} for ${fileId} has a designer's share, but BTCPAY_PAYOUT_API_KEY, BTCPAY_PAYOUT_STORE_ID, BTCPAY_API_KEY or BTCPAY_STORE_ID is not set.`,
       'Pay this share by hand, then set the variables and redeploy.',
     ]);
     return { action: 'failed', reason: 'settings missing' };
   }
 
   try {
-    const methods = await btcpay(fetchImpl, env.BTCPAY_API_KEY, 'GET', `/api/v1/stores/${store}/invoices/${encodeURIComponent(invoiceId)}/payment-methods`);
+    const methods = await btcpay(fetchImpl, env.BTCPAY_API_KEY, 'GET', `/api/v1/stores/${salesStore}/invoices/${encodeURIComponent(invoiceId)}/payment-methods`);
     const maxSats = Number(env.DESIGN_PAYOUT_MAX_SATS) > 0 ? Number(env.DESIGN_PAYOUT_MAX_SATS) : DEFAULT_MAX_SATS;
     const plan = planPayout({ fileId, paymentMethods: methods, config, maxSats });
     if (plan.action === 'none') return plan;
 
     // InvoiceSettled can arrive more than once: one payout per invoice, cancelled ones included
     // (a cancelled payout is for a person to look at, not to send again).
-    const existing = await btcpay(fetchImpl, env.BTCPAY_PAYOUT_API_KEY, 'GET', `/api/v1/stores/${store}/payouts?includeCancelled=true`);
+    const existing = await btcpay(fetchImpl, env.BTCPAY_PAYOUT_API_KEY, 'GET', `/api/v1/stores/${payoutStore}/payouts?includeCancelled=true`);
     const already = (Array.isArray(existing) ? existing : []).find((p) => p && p.metadata && p.metadata.invoiceId === invoiceId);
     if (already) return { action: 'duplicate', payoutId: already.id, state: already.state };
 
@@ -138,12 +149,12 @@ async function designerPayout({ invoiceId, fileId, env = process.env, fetchImpl 
       await tell(`Designer payout held: ${plan.model}`, [
         `Not sent automatically: ${plan.reason}.`,
         `Invoice ${invoiceId} for ${fileId} received ${plan.paid} sats. The designer's share is ${plan.share}%: ${plan.sats} sats to ${plan.to}.`,
-        'Check the sale, then pay it by hand in BTCPay (Payouts).',
+        'Check the sale, then pay it by hand from the payouts store in BTCPay (Payouts).',
       ]);
       return { ...plan, action: 'held' };
     }
 
-    const payout = await btcpay(fetchImpl, env.BTCPAY_PAYOUT_API_KEY, 'POST', `/api/v1/stores/${store}/payouts`, {
+    const payout = await btcpay(fetchImpl, env.BTCPAY_PAYOUT_API_KEY, 'POST', `/api/v1/stores/${payoutStore}/payouts`, {
       destination: plan.to,
       amount: satsToBtc(plan.sats),
       payoutMethodId: 'BTC-LN',
@@ -153,14 +164,14 @@ async function designerPayout({ invoiceId, fileId, env = process.env, fetchImpl 
     await tell(`Designer payout: ${plan.sats} sats for ${plan.model}`, [
       `${plan.sats} sats (${plan.share}% of the ${plan.paid} sats received) to ${plan.to}.`,
       `Invoice ${invoiceId}, file ${fileId}, BTCPay payout ${payout && payout.id}.`,
-      'BTCPay sends it over Lightning; its Payouts page shows when it has been paid.',
+      'BTCPay sends it over Lightning from the payouts store; its Payouts page shows when it has been paid.',
     ]);
     return { ...plan, action: 'paid', payoutId: payout && payout.id };
   } catch (err) {
     console.error('payouts: failed for invoice', invoiceId, '-', err.message);
     await tell('Designer payout failed', [
       `Invoice ${invoiceId} for ${fileId}: ${err.message}`,
-      'Check BTCPay (Payouts) before paying by hand: the payout may or may not have been created.',
+      'Check the payouts store in BTCPay (Payouts) before paying by hand: the payout may or may not have been created.',
     ]);
     return { action: 'failed', reason: err.message };
   }

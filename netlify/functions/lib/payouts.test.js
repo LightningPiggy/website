@@ -12,6 +12,7 @@ const ENV = {
   BTCPAY_PAYOUT_API_KEY: 'payout-key',
   BTCPAY_API_KEY: 'invoice-key',
   BTCPAY_STORE_ID: 'store1',
+  BTCPAY_PAYOUT_STORE_ID: 'payouts1',
 };
 
 // A stand-in for BTCPay: answers by method and path, and records each call.
@@ -22,14 +23,14 @@ function fakeBtcpay({ paidBtc = '0.00010000', payouts = [], createStatus = 200 }
     const path = url.replace('https://btcpay.lightningpiggy.com', '');
     calls.push({ method, path, auth: opts.headers && opts.headers.Authorization, body: opts.body ? JSON.parse(opts.body) : undefined });
     const reply = (status, data) => ({ ok: status < 300, status, text: async () => JSON.stringify(data) });
-    if (method === 'GET' && path.endsWith('/payment-methods')) {
+    if (method === 'GET' && path.startsWith('/api/v1/stores/store1/invoices/') && path.endsWith('/payment-methods')) {
       return reply(200, [
         { paymentMethodId: 'BTC-CHAIN', currency: 'BTC', totalPaid: paidBtc },
         { paymentMethodId: 'BTC-LN', currency: 'BTC', totalPaid: paidBtc },
       ]);
     }
-    if (method === 'GET' && path.startsWith('/api/v1/stores/store1/payouts')) return reply(200, payouts);
-    if (method === 'POST' && path === '/api/v1/stores/store1/payouts') {
+    if (method === 'GET' && path.startsWith('/api/v1/stores/payouts1/payouts')) return reply(200, payouts);
+    if (method === 'POST' && path === '/api/v1/stores/payouts1/payouts') {
       return createStatus === 200 ? reply(200, { id: 'payout-1', state: 'AwaitingPayment' }) : reply(createStatus, { message: 'nope' });
     }
     return reply(404, { message: 'unexpected call' });
@@ -99,16 +100,16 @@ test('a design without a share never calls BTCPay', async () => {
   assert.equal(n.sent.length, 0);
 });
 
-test('pays the share as a pre-approved Lightning payout, with the right keys', async () => {
+test('pays the share as a pre-approved Lightning payout, with the right keys and stores', async () => {
   const b = fakeBtcpay({ paidBtc: '0.00004000' });
   const n = notices();
   const r = await designerPayout({ invoiceId: 'inv1', fileId: FILE, env: ENV, fetchImpl: b.fetchImpl, notify: n.notify });
   assert.equal(r.action, 'paid');
   assert.equal(r.payoutId, 'payout-1');
   assert.deepEqual(b.calls.map((c) => `${c.method} ${c.path}`), [
-    'GET /api/v1/stores/store1/invoices/inv1/payment-methods',
-    'GET /api/v1/stores/store1/payouts?includeCancelled=true',
-    'POST /api/v1/stores/store1/payouts',
+    'GET /api/v1/stores/store1/invoices/inv1/payment-methods',   // the sale: the sales store
+    'GET /api/v1/stores/payouts1/payouts?includeCancelled=true', // payouts: the payouts store
+    'POST /api/v1/stores/payouts1/payouts',
   ]);
   assert.equal(b.calls[0].auth, 'token invoice-key');   // reading the invoice: the invoice key
   assert.equal(b.calls[1].auth, 'token payout-key');    // payouts: only the payout key
@@ -181,4 +182,16 @@ test('nothing paid (an invoice marked settled by hand) pays nothing', async () =
   const r = await designerPayout({ invoiceId: 'inv1', fileId: FILE, env: ENV, fetchImpl: b.fetchImpl });
   assert.equal(r.action, 'none');
   assert.equal(b.calls.filter((c) => c.method === 'POST').length, 0);
+});
+
+test('without the payouts store nothing is sent and the team is told', async () => {
+  const b = fakeBtcpay();
+  const n = notices();
+  const env = { ...ENV };
+  delete env.BTCPAY_PAYOUT_STORE_ID;
+  const r = await designerPayout({ invoiceId: 'inv1', fileId: FILE, env, fetchImpl: b.fetchImpl, notify: n.notify });
+  assert.equal(r.action, 'failed');
+  assert.equal(b.calls.length, 0);   // never falls back to the sales store
+  assert.equal(n.sent.length, 1);
+  assert.match(n.sent[0].lines[0], /BTCPAY_PAYOUT_STORE_ID/);
 });

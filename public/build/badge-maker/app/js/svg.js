@@ -254,7 +254,7 @@ function expandUses(root) {
 }
 
 const SVG_NS = "http://www.w3.org/2000/svg";
-const OUTSIDE_URL = /url\(\s*['"]?(?!#)[^)]*\)/g;          // any url() but a #fragment in the file
+const OUTSIDE_URL = /url\((?!\s*['"]?\s*#)[^)]*\)/gi;     // any url() but a #fragment in the file, quoted or not, in any case
 
 // Scripts, event handlers, outside links and embedded documents go before the file is shown. This
 // runs on the parsed file, before any of it is imported into the page: an imported element starts

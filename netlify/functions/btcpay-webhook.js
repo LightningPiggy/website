@@ -131,7 +131,7 @@ async function sendDownloadReceipt(amount, currency, metadata, invoiceId) {
   const ext = fileId.split('.').pop().toLowerCase();
   const niceName = fileId.replace(/^lightningpiggy-v\d-/, '').replace(/\.[a-z0-9]+$/i, '').replace(/[-_]/g, ' ') + ' (' + (ext === 'stp' ? 'STEP' : ext.toUpperCase()) + ')';
   const formatNote = ext === 'zip'
-    ? 'The zip holds the stand as a plain 3MF that any slicer opens, a README on its colours, print settings and assembly, and the badges for its slot.'
+    ? 'The zip holds the stand as a plain 3MF that any slicer opens, a README on its colours, print settings and assembly, an assembly sheet (PDF) and the badges for its slot.'
     : ext === 'stl'
     ? 'The file is an STL mesh: the shape only. Import it into your slicer and choose your own material, supports and settings; the <a href="https://lightningpiggy.com/build/cases" style="color:#EC008C;">cases page</a> has printing notes for each design.'
     : (ext === 'step' || ext === 'stp')

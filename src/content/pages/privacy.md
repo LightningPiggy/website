@@ -3,12 +3,12 @@ title: "Privacy Policy"
 slug: "privacy"
 description: "What personal data Lightning Piggy collects, publishes and shares, why, and the choices and rights you have."
 pubDate: 2026-06-26
-updatedDate: 2026-12-08
+updatedDate: 2026-12-09
 ---
 
-**Last updated: 8 December 2026**
+**Last updated: 9 December 2026**
 
-**What changed on 8 December 2026:** we added the [ZapStand Badge Maker](/build/badge-maker/). It keeps your badge design, including any logo you add, in your browser's local storage and never sends it to us. Buying a stand from it works like buying a case design download (see 3d, 3i and 6).
+**What changed on 9 December 2026:** we added the [ZapStand Badge Maker](/build/badge-maker/). It keeps your badge design, including any logo you add, in your browser's local storage and never sends it to us. Buying a stand from it works like buying a case design download (see 3d, 3i and 6).
 
 **What changed on 15 November 2026:** the admin pages of our LNbits server are now behind a sign-in page that only our team uses. Nothing changes for visitors or for anyone who pays us. We describe what the sign-in page records, how long that is kept, the cookies and browser storage it uses and the emails it sends our team (see 1, 2a, 2e, 6, 7, 9 and 11).
 

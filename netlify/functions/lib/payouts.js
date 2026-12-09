@@ -103,6 +103,14 @@ function planPayout({ fileId, paymentMethods, config, maxSats = DEFAULT_MAX_SATS
   return { action: 'pay', ...plan };
 }
 
+// Text that is safe for the function logs, which must never hold a designer's address: Lightning
+// addresses (also URL-encoded) and LNURLs are masked. BTCPay's error answers can quote them.
+function forLog(text) {
+  return String(text == null ? '' : text)
+    .replace(/\S+(@|%40)\S+/gi, '[address]')
+    .replace(/lnurl1[0-9a-z]+/gi, '[lnurl]');
+}
+
 async function btcpay(fetchImpl, apiKey, method, path, body) {
   const res = await fetchImpl(BTCPAY_URL + path, {
     method,
@@ -174,7 +182,7 @@ async function designerPayout({ invoiceId, fileId, env = process.env, fetchImpl 
     ]);
     return { ...plan, action: 'paid', payoutId: payout && payout.id };
   } catch (err) {
-    console.error('payouts: failed for invoice', invoiceId, '-', err.message);
+    console.error('payouts: failed for invoice', invoiceId, '-', forLog(err.message));
     await tell('Designer payout failed', [
       `Invoice ${invoiceId} for ${fileId}: ${err.message}`,
       'Check the payouts store in BTCPay (Payouts) before paying by hand: the payout may or may not have been created.',
@@ -184,4 +192,4 @@ async function designerPayout({ invoiceId, fileId, env = process.env, fetchImpl 
   }
 }
 
-module.exports = { designerPayout, planPayout, parseConfig, paidSats, btcToSats, satsToBtc, modelOf, DEFAULT_MAX_SATS };
+module.exports = { designerPayout, planPayout, parseConfig, paidSats, btcToSats, satsToBtc, modelOf, forLog, DEFAULT_MAX_SATS };

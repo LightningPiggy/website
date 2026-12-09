@@ -2,7 +2,7 @@
 // call, so nothing here reaches the network or moves money.
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { designerPayout, planPayout, parseConfig, paidSats, btcToSats, satsToBtc } = require('./payouts');
+const { designerPayout, planPayout, parseConfig, paidSats, btcToSats, satsToBtc, forLog } = require('./payouts');
 
 const FILE = 'lightningpiggy-v9-example.3mf';
 const ADDRESS = 'designer@example.com';
@@ -16,7 +16,7 @@ const ENV = {
 };
 
 // A stand-in for BTCPay: answers by method and path, and records each call.
-function fakeBtcpay({ paidBtc = '0.00010000', payouts = [], createStatus = 200 } = {}) {
+function fakeBtcpay({ paidBtc = '0.00010000', payouts = [], createStatus = 200, errorBody = { message: 'nope' } } = {}) {
   const calls = [];
   const fetchImpl = async (url, opts = {}) => {
     const method = opts.method || 'GET';
@@ -31,7 +31,7 @@ function fakeBtcpay({ paidBtc = '0.00010000', payouts = [], createStatus = 200 }
     }
     if (method === 'GET' && path.startsWith('/api/v1/stores/payouts1/payouts')) return reply(200, payouts);
     if (method === 'POST' && path === '/api/v1/stores/payouts1/payouts') {
-      return createStatus === 200 ? reply(200, { id: 'payout-1', state: 'AwaitingPayment' }) : reply(createStatus, { message: 'nope' });
+      return createStatus === 200 ? reply(200, { id: 'payout-1', state: 'AwaitingPayment' }) : reply(createStatus, errorBody);
     }
     return reply(404, { message: 'unexpected call' });
   };
@@ -218,4 +218,29 @@ test('without the payouts store nothing is sent and the team is told', async () 
   assert.equal(b.calls.length, 0);   // never falls back to the sales store
   assert.equal(n.sent.length, 1);
   assert.match(n.sent[0].lines[0], /BTCPAY_PAYOUT_STORE_ID/);
+});
+
+test('forLog masks Lightning addresses and LNURLs', () => {
+  assert.equal(forLog('could not pay designer@example.com.'), 'could not pay [address]');
+  assert.equal(forLog('to=designer%40example.com&x=1'), '[address]');
+  assert.equal(forLog('bad LNURL1DP68GURN8GHJ7UM9WFMXJCM99E3K7MF0V9CXJ0M385EKVCENXC6R2C35XVUKXEFCV5MKVV34X5EKZD3EV56NYD3HXQURZEPEXEJXXEPNXSCRVWFNV9NXZCN9XQ6XYEFHVGCXXCMYXYMNSERXFQ5FNS here'), 'bad [lnurl] here');
+  assert.equal(forLog(undefined), '');
+});
+
+test('a failed payout keeps the designer\'s address out of the logs', async () => {
+  const b = fakeBtcpay({ createStatus: 400, errorBody: [{ path: 'destination', message: `Could not resolve ${ADDRESS}` }] });
+  const n = notices();
+  const logged = [];
+  const orig = console.error;
+  console.error = (...a) => logged.push(a.join(' '));
+  try {
+    const r = await designerPayout({ invoiceId: 'inv1', fileId: FILE, env: ENV, fetchImpl: b.fetchImpl, notify: n.notify });
+    assert.equal(r.action, 'failed');
+  } finally {
+    console.error = orig;
+  }
+  assert.ok(logged.some((l) => l.includes('inv1') && l.includes('[address]')), 'the failure was not logged');
+  assert.ok(logged.every((l) => !l.includes(ADDRESS)), 'the address reached the logs');
+  // oink@ still gets the whole error, address included, to act on.
+  assert.match(n.sent[0].lines.join(' '), /designer@example\.com/);
 });

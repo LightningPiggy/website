@@ -32,7 +32,8 @@ interface Props {
   tags?: string[];
   author?: string;
   // false leaves out analytics, for pages whose address carries personal data
-  // (Umami receives the full address, query string included).
+  // (Umami receives the full address, query string included, apart from the
+  // parameters umamiScrub removes below).
   analytics?: boolean;
   // true asks search engines not to index the page.
   noindex?: boolean;
@@ -173,9 +174,33 @@ const graph = {
     <meta name="robots" content={noindex ? 'noindex' : 'max-image-preview:large'} />
     {noReferrer && <meta name="referrer" content="no-referrer" />}
 
-    <!-- Analytics -->
-    <!-- data-domains: only visits to the live site count, not the local dev server or deploy previews -->
-    {analytics && <script defer src="https://cloud.umami.is/script.js" data-website-id="078dd909-9f20-4738-a479-d1d0c0226f94" data-domains="lightningpiggy.com"></script>}
+    {/* Analytics: our own Umami. The tracker is served from this site (public/stats/script.js,
+        Umami 3.5.1's, unchanged) and only sends counts to stats.lightningpiggy.com. Never load a
+        script from a stats. host. data-domains: only visits to the live site count, not the
+        local dev server or deploy previews. umamiScrub takes secret parameters (the invoice ID
+        is also the download key) out of the page address and the previous page's address
+        before anything is sent. */}
+    {analytics && (
+      <Fragment>
+        <script is:inline>
+          window.umamiScrub = function (type, p) {
+            var secret = ['invoice', 'dl', 'token', 'key', 'email'];
+            ['url', 'referrer'].forEach(function (f) {
+              if (!p || !p[f]) return;
+              try {
+                var u = new URL(p[f], location.origin);
+                var hit = secret.filter(function (k) { return u.searchParams.has(k); });
+                if (!hit.length) return;
+                hit.forEach(function (k) { u.searchParams.delete(k); });
+                p[f] = String(p[f]).charAt(0) === '/' ? u.pathname + u.search + u.hash : u.toString();
+              } catch (e) { p[f] = String(p[f]).split(/[?#]/)[0]; }
+            });
+            return p;
+          };
+        </script>
+        <script defer src="/stats/script.js" data-host-url="https://stats.lightningpiggy.com" data-website-id="a60e85d0-7a57-49a8-9433-ce3393ae2376" data-domains="lightningpiggy.com" data-before-send="umamiScrub"></script>
+      </Fragment>
+    )}
   </head>
   <body class="min-h-screen flex flex-col bg-white">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:rounded focus:shadow-lg focus:text-pink">

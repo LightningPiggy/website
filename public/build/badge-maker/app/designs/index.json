@@ -239,5 +239,21 @@
   },
   "source": "shop21dk-badge-tight-facedown.3mf",
   "approved": true
+ },
+ {
+  "id": "robotechy",
+  "title": "Robotechy",
+  "svg": "designs/robotechy.svg",
+  "badge": "PLA Basic/Jade White",
+  "badgeHex": "#FFFFFF",
+  "style": "raised",
+  "thickness": 3.6,
+  "colours": {
+   "#000000": "PLA Basic/Black",
+   "#9DFF09": "custom/#9DFF09"
+  },
+  "source": "sources/robotechy.svg",
+  "fit": true,
+  "approved": true
  }
 ]

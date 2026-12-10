@@ -121,15 +121,21 @@ let designs = [];
 // A ready-made badge whose owner hasn't said yes to it yet (no "approved" in designs.json) is a
 // preview: it shows, and can be tried on the stands, but isn't handed out; the download then has the
 // SATOSHI and Lightning Piggy badges. Changing its name or colours doesn't change that; a logo of
-// one's own (uploaded) does. -> the badge waiting for its OK, or null
+// one's own (uploaded) does. A ready-made badge since taken off the page ("hidden"), still on a
+// visitor's screen, isn't handed out either. -> the badge waiting for its OK ({title, gone: true}
+// for one taken off), or null
 function waiting() {
   if (!state.preset || !state.logo) return null;
   const d = designs.find((x) => x.id === state.preset);
   if (d) return d.approved ? null : d;
-  // the list didn't load (or no longer has it): a ready-made logo still counts as waiting
-  return / \(ready-made\)$/.test(state.logo.fileName || "") ? { title: state.logo.fileName.replace(/ \(ready-made\)$/, "") } : null;
+  // the list no longer has it (taken off the page, "hidden" in designs.json: "gone"), or didn't
+  // load: a ready-made logo still isn't handed out
+  return / \(ready-made\)$/.test(state.logo.fileName || "")
+    ? { title: state.logo.fileName.replace(/ \(ready-made\)$/, ""), gone: designs.length > 0 } : null;
 }
-const waitingWords = (w) => `the ${w.title} badge is a preview, waiting for an OK from ${w.title}`;
+const waitingWords = (w) => w.gone
+  ? `the ${w.title} badge isn't offered at the moment`
+  : `the ${w.title} badge is a preview, waiting for an OK from ${w.title}`;
 
 function readymadeUI() {
   $("#readymade").hidden = !designs.length;
@@ -161,7 +167,9 @@ function readymadeNote() {
   const note = $("#readymade-note");
   if (!note) return;
   const w = waiting();
-  note.textContent = w
+  note.textContent = w && w.gone
+    ? `The ${w.title} badge isn't offered at the moment. Try it on the stands as you like; the download comes with the SATOSHI and Lightning Piggy badges.`
+    : w
     ? `The ${w.title} badge is a preview, waiting for an OK from ${w.title}. Try it on the stands as you like; until then the download comes with the SATOSHI and Lightning Piggy badges.`
     : "Badges marked Preview are waiting for an OK from their project. Try them on the stands as you like; they'll be in the download once the project says yes.";
   note.hidden = !w && !designs.some((d) => !d.approved);
@@ -790,7 +798,7 @@ async function badgeFiles() {
 
 // Is the badge the page's own SATOSHI, as it opens? Then the stand comes with the SATOSHI and
 // Lightning Piggy badges; any other badge (picked, changed or made) takes their place, unless it's a
-// ready-made badge still waiting for its owner's OK (waiting()).
+// ready-made badge still waiting for its owner's OK, or no longer offered (waiting()).
 let defaultSig = null;
 const designSig = (s) => JSON.stringify(DESIGN_KEYS.map((k) => (k === "logo" ? (s.logo ? [s.logo.svg, s.logo.use, +s.logo.height] : null) : s[k])));
 function isDefaultDesign() {
@@ -804,7 +812,7 @@ function isDefaultDesign() {
 
 // The stand's zip with the badge: the visitor's own in place of the SATOSHI and Lightning Piggy
 // badges it comes with, unless they kept the page's own SATOSHI or picked a badge that's still a
-// preview. -> {bytes, note}
+// preview or no longer offered (waiting()). -> {bytes, note}
 async function bundleZip(standBytes) {
   const entries = fflate.unzipSync(new Uint8Array(standBytes));
   const w = waiting();

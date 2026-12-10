@@ -3,10 +3,12 @@ title: "Privacy Policy"
 slug: "privacy"
 description: "What personal data Lightning Piggy collects, publishes and shares, why, and the choices and rights you have."
 pubDate: 2026-06-26
-updatedDate: 2026-12-09
+updatedDate: 2026-12-10
 ---
 
-**Last updated: 9 December 2026**
+**Last updated: 10 December 2026**
+
+**What changed on 10 December 2026:** we now run our visitor statistics ourselves, with Umami on a server we manage in France, instead of using Umami Cloud in the United States. Invoice numbers, download keys, tokens and email addresses are taken out of page addresses before a visit is counted, and statistics are deleted after 13 months (see 2b, 6, 7, 8 and 9).
 
 **What changed on 9 December 2026:** designers can now share their case designs with us, and some designs pass a share of each paid download on to their designer over Lightning. We describe what we keep about designers and their payouts, and that buyers' details are never passed on to them (see 3d, 3k, 7 and 9).
 
@@ -53,7 +55,15 @@ Our legal basis for all of this is our legitimate interest in operating, securin
 
 ### b) Analytics
 
-We use **Umami Cloud**, a privacy-friendly, **cookieless** analytics service, to understand aggregate use of the Website. When a page loads, Umami receives the full page address (including anything after a "?" or "#"), the page title, the site you came from, your screen size and your browser language. As with any web request, it also receives your IP address and browser details, which it uses to estimate your country, region and city and your browser, operating system and device type. Umami does not use cookies. It groups your page views into visits using a code calculated from your IP address and browser details, which is reset regularly, and it is not used to track you across other sites or to identify you. Our setup does not act on "Do Not Track" signals, but you can block Umami with any content blocker. Our legal basis is our legitimate interest in understanding and improving the Website.
+We count visits with **Umami**, open-source, **cookieless** analytics software, to understand aggregate use of the Website. We run it ourselves, on a server we manage that is rented from **Hostinger** in Paris, France. It is a different server from our payment server. Our pages load the Umami script from the Website itself (`/stats/script.js`), and the script sends each page view to stats.lightningpiggy.com, an address on that server that accepts nothing but these counts.
+
+For each page view, the script sends the page address (including any campaign tags, such as `utm_source`) and its title, the address of the page you came from, your screen size and your browser language. Before anything is sent, it takes invoice numbers, download keys, tokens and email addresses out of both addresses. As with any web request, our statistics server also receives your IP address and browser details. It uses them to estimate your country, region and city and your browser, operating system and device type, and to group your page views into visits with a code that changes every month. It stores those results, but not your IP address or browser details. Umami does not use cookies, and it is not used to track you across other sites or to identify you.
+
+We keep these statistics for 13 months, and they are then deleted automatically. The server's logs, which can contain IP addresses, are deleted within 7 days. Encrypted backups are kept for up to 6 weeks by **Scaleway** in Amsterdam, the Netherlands, and Hostinger's weekly backups of the whole server for about two weeks.
+
+Until 10 December 2026 we used **Umami Cloud**, the same software run for us by Umami in the United States. On 10 December we copied its statistics, from March 2026 onwards, to our own server, leaving out test and preview visits and any invoice numbers, download keys or tokens in page addresses. They follow the same 13-month rule. We close our Umami Cloud account 14 days after the switch, and the statistics held there are deleted then. We keep an offline copy of them for 13 months, without the page views whose address held an invoice number.
+
+Our setup does not act on "Do Not Track" signals, but you can block the script and stats.lightningpiggy.com with any content blocker, or switch the statistics off in your browser (see 6). Our legal basis is our legitimate interest in understanding and improving the Website.
 
 ### c) Fonts and code libraries
 
@@ -175,7 +185,7 @@ The Website's own pages (on lightningpiggy.com itself) do not set cookies. They 
 
 - **Session storage** holds your email address while you buy a case design download (see 3d), on the Cases page or in the badge maker (`zapstand-badge-email`). It is cleared once your payment is confirmed (in the badge maker, once your zip is saved), or when you close the tab.
 - **Local storage** in the ZapStand Badge Maker keeps your badge design (`zapstand-badge-v1`: its name, font, colours and stand, and any logo you added, up to about 400 KB) so that it is still there when you come back, and your choice of light or dark mode (`zapstand-badge-theme`, only if you change it). It never leaves your browser and stays until you clear this site's data in your browser settings.
-- Umami checks local storage for a setting that switches analytics off. It does not store anything there itself.
+- Our Umami script checks local storage for a setting, `umami.disabled`, that switches the statistics off in your browser. It does not store anything there itself.
 
 Our BTCPay Server (btcpay.lightningpiggy.com), which also loads inside our point-of-sale and shop pages, may use cookies and local storage that it needs for checkout and for your shopping cart.
 
@@ -192,8 +202,9 @@ We share personal data with these service providers, which act on our behalf (wh
 
 - **Netlify**: hosts the Website and its server functions and logs, and stores vendor applications.
 - **Resend**: sends our emails and holds the newsletter list. It also sends our team the one-time codes and notices from the sign-in page (see 2e), which contain no IP address or location and are not tracked.
-- **Umami**: analytics (see 2b).
-- **Hostinger**: provides the server, in Lithuania, that runs our BTCPay Server, LNbits and our team's sign-in page, and handles orders from Nostr marketplaces. Hostinger also makes weekly backups of that whole server.
+- **Umami**: ran our analytics until 10 December 2026, and keeps those statistics until we close our account (see 2b).
+- **Hostinger**: provides the server, in Lithuania, that runs our BTCPay Server, LNbits and our team's sign-in page, and handles orders from Nostr marketplaces, and the server, in Paris, France, that runs our statistics (see 2b). Hostinger also makes weekly backups of both whole servers.
+- **Scaleway**: keeps encrypted backups of our statistics server, in Amsterdam, the Netherlands.
 - **GitHub**: hosts our public code repository, including the data we publish on the Website.
 - **Namecheap Private Email**: hosts our <oink@lightningpiggy.com> mailbox.
 
@@ -201,7 +212,7 @@ If you order hardware, we also give your delivery details to the postal or couri
 
 ## 8. International transfers
 
-Some of our providers process data outside your country, including outside the European Economic Area (EEA). Netlify, Resend and GitHub, for example, are based in the United States. Where that happens, we rely on appropriate safeguards (such as the providers' standard contractual clauses or equivalent mechanisms) to protect your data. Our payment server is hosted in the European Union.
+Some of our providers process data outside your country, including outside the European Economic Area (EEA). Netlify, Resend and GitHub, for example, are based in the United States. Where that happens, we rely on appropriate safeguards (such as the providers' standard contractual clauses or equivalent mechanisms) to protect your data. Our payment server and our statistics server, and the statistics server's backups, are in the European Union.
 
 ## 9. Data retention
 
@@ -214,8 +225,8 @@ We keep personal data only as long as needed for the purpose it was collected:
 - **Case designers:** your Lightning address and share are kept while your design has a share, and deleted from our settings when it ends. Payout records are kept as payment records (see above).
 - **Our private list of featured people and vendors:** kept while we feature you, and updated or deleted on request.
 - **Sign-in records:** the sign-in page's own records of sign-in attempts and one-time codes, and its error log, including IP addresses, are deleted automatically within 6 days, and its records of attempts with usernames that are not ours within 1 hour. The web server's access log for the sign-in page is kept for 7 days, like the others (see the next point). Our team members' accounts are kept while they are on the team, and their passkey records until the passkey is removed (see 2e). The sign-in records and logs are not in our own backups, but copies can stay in Hostinger's (see Backups below).
-- **Logs and analytics:** Netlify and Umami keep logs and analytics for limited periods that they set. On our own server, the web server's access logs, including those for the sign-in page, are deleted automatically after 7 days. The LNbits technical logs, which include IP addresses, are normally deleted within three weeks, and BTCPay Server's, which do not, when we next update the software (see 2a). The logs of orders from Nostr marketplaces are deleted within about five weeks (see 3g). Copies may stay longer in backups (see the next point).
-- **Backups:** we back up our payment server every day, to the same server, and delete each backup after 30 days. These backups include the payment records, the LNbits technical logs and our team members' sign-in accounts, but not the access logs, the sign-in page's records and logs, or passkey records. Hostinger's weekly backups of the whole server contain everything on it at that moment, including the access logs, the sign-in page's records and logs, our team members' passkey records and our own backups. Hostinger decides how long to keep them, and at present that appears to be about two weeks. So something we delete from that server may stay in our own backups for up to 30 days, and in Hostinger's for about two weeks more.
+- **Logs and analytics:** Netlify keeps logs for limited periods that it sets. Our statistics are kept for 13 months and then deleted automatically, and our statistics server's logs within 7 days. Umami Cloud keeps our earlier statistics until we close that account (see 2b). On our payment server, the web server's access logs, including those for the sign-in page, are deleted automatically after 7 days. The LNbits technical logs, which include IP addresses, are normally deleted within three weeks, and BTCPay Server's, which do not, when we next update the software (see 2a). The logs of orders from Nostr marketplaces are deleted within about five weeks (see 3g). Copies may stay longer in backups (see the next point).
+- **Backups:** we back up our payment server every day, to the same server, and delete each backup after 30 days. These backups include the payment records, the LNbits technical logs and our team members' sign-in accounts, but not the access logs, the sign-in page's records and logs, or passkey records. Hostinger's weekly backups of the whole server contain everything on it at that moment, including the access logs, the sign-in page's records and logs, our team members' passkey records and our own backups. Hostinger decides how long to keep them, and at present that appears to be about two weeks. So something we delete from that server may stay in our own backups for up to 30 days, and in Hostinger's for about two weeks more. Our statistics server's encrypted backups are kept for up to 6 weeks, and Hostinger's weekly backups of it for about two weeks (see 2b).
 - **Emails:** emails you send us, and the notifications our systems send us about sign-ups, donations, purchases, orders and vendor applications, are kept in our mailbox only as long as we need them, and we delete them on request. Resend, our email provider, keeps a copy of each email we send, and its records of sending it, for 30 days, and then deletes them. This includes the sign-in codes and notices it sends our team (see 2e).
 
 ## 10. Your rights

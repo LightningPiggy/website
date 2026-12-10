@@ -103,7 +103,6 @@ export function sanitizeUrl(url: string): string {
 // -----------------------------------------------------------------------
 export const GC_RELAYS = [
   'wss://nos.lol',
-  'wss://nostr.oxtr.dev',
   'wss://relay.ditto.pub',
   'wss://relay.dreamith.to',
 ];

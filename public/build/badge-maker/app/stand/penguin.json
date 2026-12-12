@@ -100,10 +100,10 @@
    "name": "head_back",
    "colour": "#2B2D33",
    "main": true,
-   "points": 5964,
+   "points": 4547,
    "positions": 416836,
-   "triangles": 12003,
-   "indices": 452620,
+   "triangles": 9120,
+   "indices": 444120,
    "wide": false
   },
   {
@@ -111,9 +111,9 @@
    "colour": "#F59A23",
    "main": false,
    "points": 4598,
-   "positions": 524640,
+   "positions": 498840,
    "triangles": 9274,
-   "indices": 552228,
+   "indices": 526428,
    "wide": false
   },
   {
@@ -121,9 +121,9 @@
    "colour": "#F59A23",
    "main": false,
    "points": 753,
-   "positions": 607872,
+   "positions": 582072,
    "triangles": 1506,
-   "indices": 612392,
+   "indices": 586592,
    "wide": false
   },
   {
@@ -131,9 +131,9 @@
    "colour": "#F59A23",
    "main": false,
    "points": 753,
-   "positions": 621428,
+   "positions": 595628,
    "triangles": 1506,
-   "indices": 625948,
+   "indices": 600148,
    "wide": false
   },
   {
@@ -141,9 +141,9 @@
    "colour": "#2B2D33",
    "main": true,
    "points": 750,
-   "positions": 634984,
+   "positions": 609184,
    "triangles": 1500,
-   "indices": 639484,
+   "indices": 613684,
    "wide": false
   },
   {
@@ -151,9 +151,9 @@
    "colour": "#2B2D33",
    "main": true,
    "points": 750,
-   "positions": 648484,
+   "positions": 622684,
    "triangles": 1500,
-   "indices": 652984,
+   "indices": 627184,
    "wide": false
   },
   {
@@ -161,9 +161,9 @@
    "colour": "#2B2D33",
    "main": true,
    "points": 2496,
-   "positions": 661984,
+   "positions": 636184,
    "triangles": 5223,
-   "indices": 676960,
+   "indices": 651160,
    "wide": false
   },
   {
@@ -171,9 +171,19 @@
    "colour": "#2B2D33",
    "main": true,
    "points": 2541,
-   "positions": 708300,
+   "positions": 682500,
    "triangles": 5266,
-   "indices": 723548,
+   "indices": 697748,
+   "wide": false
+  },
+  {
+   "name": "lightning_bolt",
+   "colour": "#F6C106",
+   "main": false,
+   "points": 325,
+   "positions": 729344,
+   "triangles": 646,
+   "indices": 731296,
    "wide": false
   }
  ],

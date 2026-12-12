@@ -197,13 +197,23 @@
    "wide": false
   },
   {
+   "name": "lightning_bolt",
+   "colour": "#F6C106",
+   "main": false,
+   "points": 450,
+   "positions": 568636,
+   "triangles": 896,
+   "indices": 571336,
+   "wide": false
+  },
+  {
    "name": "head_front+head_back",
    "colour": "#CFCFD6",
    "main": true,
-   "points": 11632,
-   "positions": 568636,
-   "triangles": 23467,
-   "indices": 638428,
+   "points": 10733,
+   "positions": 576712,
+   "triangles": 21719,
+   "indices": 641112,
    "wide": false
   }
  ],

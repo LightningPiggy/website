@@ -130,10 +130,10 @@
    "name": "head_front",
    "colour": "#E8B04A",
    "main": true,
-   "points": 6435,
+   "points": 5584,
    "positions": 626080,
-   "triangles": 13016,
-   "indices": 664692,
+   "triangles": 11378,
+   "indices": 659584,
    "wide": false
   },
   {
@@ -141,9 +141,9 @@
    "colour": "#E8B04A",
    "main": true,
    "points": 4263,
-   "positions": 742788,
+   "positions": 727852,
    "triangles": 8573,
-   "indices": 768368,
+   "indices": 753432,
    "wide": false
   },
   {
@@ -151,9 +151,9 @@
    "colour": "#A8561C",
    "main": false,
    "points": 5528,
-   "positions": 819808,
+   "positions": 804872,
    "triangles": 11133,
-   "indices": 852976,
+   "indices": 838040,
    "wide": false
   },
   {
@@ -161,9 +161,9 @@
    "colour": "#A8561C",
    "main": false,
    "points": 832,
-   "positions": 919776,
+   "positions": 904840,
    "triangles": 1668,
-   "indices": 924768,
+   "indices": 909832,
    "wide": false
   },
   {
@@ -171,9 +171,9 @@
    "colour": "#A8561C",
    "main": false,
    "points": 833,
-   "positions": 934776,
+   "positions": 919840,
    "triangles": 1671,
-   "indices": 939776,
+   "indices": 924840,
    "wide": false
   },
   {
@@ -181,9 +181,9 @@
    "colour": "#A8561C",
    "main": false,
    "points": 776,
-   "positions": 949804,
+   "positions": 934868,
    "triangles": 1555,
-   "indices": 954460,
+   "indices": 939524,
    "wide": false
   },
   {
@@ -191,9 +191,19 @@
    "colour": "#A8561C",
    "main": false,
    "points": 844,
-   "positions": 963792,
+   "positions": 948856,
    "triangles": 1694,
-   "indices": 968856,
+   "indices": 953920,
+   "wide": false
+  },
+  {
+   "name": "lightning_bolt",
+   "colour": "#F6C106",
+   "main": false,
+   "points": 450,
+   "positions": 964084,
+   "triangles": 896,
+   "indices": 966784,
    "wide": false
   }
  ],

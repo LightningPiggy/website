@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lightning Piggy Quests</title>
+<meta name="claude:search" content="Online activity book for children with the Lightning Piggy heroes: colouring, mazes, sudoku, crossword, word search, secret codes, sats maths, a treasure map, privacy and Bitcoin quests, drawing and a savings tracker. Bright pink and gold quest map in English, Danish, German and Spanish where each finished quest earns a lightning bolt and a certificate. Progress stays in the browser.">
+<style>
+/* the fonts are served with the page (fonts/), not fetched from a font service: nothing leaves the site */
+@font-face{font-family:"Luckiest Guy";src:url(fonts/LuckiestGuy-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Andika;src:url(fonts/Andika-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Andika;src:url(fonts/Andika-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+</style>
+<style>
+/* VOICE occasion: a children's activity book come alive, bright and friendly, every answer explained like a good teacher
+   IDEA the Lightning Piggy activity book: a quest map of hero cards, bolts to collect, a certificate at the end
+   PICTURE on the map, the hero cards; inside a quest, the live exercise itself, large, with its hero beside it
+   COLOUR Lightning Piggy pink #FF2D95, purple #9B40FF, gold #FFD700 on white; deep plum at night
+   TYPE Luckiest Guy (the book's titles) + Andika (the book's body text, made for early readers)
+   LAYOUT pink header band with nym and bolts; map = groups of card grids; quest = panel with exercise left, hero right; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1020);--panel:light-dark(#fff,#24162c);--soft:light-dark(#f4ebff,#2f1f3a);--gold-soft:light-dark(#fff6cc,#3a3016);--pink-soft:light-dark(#ffe6f3,#3a1830);--ink:light-dark(#1e1630,#f6eefc);--muted:light-dark(#5d5470,#c4b8d0);--line:light-dark(#1e1630,#a99bb8);--pink:#ff2d95;--purple:light-dark(#8a2be2,#b98cff);--gold:#ffd700;--good:light-dark(#1b8a3a,#6fdc8c);--good-bg:light-dark(#e3f7e8,#173322);--bad:light-dark(#c62828,#ff8a80);--bad-bg:light-dark(#fde7e7,#3a1a1a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Andika,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Luckiest Guy","Arial Black",sans-serif;font-weight:400;line-height:1.05;letter-spacing:.01em;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,4vw)}
+header{background:var(--pink);color:#fff}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding-block:18px 22px}
+.brand{display:flex;align-items:center;gap:12px;flex:1 1 320px;color:#fff;text-decoration:none}
+.brand img{height:76px;width:auto}
+.brand h1{font-size:clamp(30px,5vw,46px);color:#fff;text-shadow:0 3px 0 #b3006a}
+.brand p{margin:4px 0 0;font-size:15px;color:#fff;max-width:46ch}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.who label{font-weight:700;font-size:15px}
+.who input{width:12em;padding:9px 12px;border-radius:12px;border:2px solid #1e1630;background:#fff;color:#1e1630;font-size:16px}
+.lang{display:flex;border:2px solid #1e1630;border-radius:12px;overflow:hidden;background:#fff}
+.lang button{border:0;background:#fff;color:#1e1630;padding:8px 12px;min-height:44px;font-weight:700}
+.lang button[aria-pressed=true]{background:#1e1630;color:#fff}
+#boltcount{display:flex;align-items:center;gap:6px;font-weight:700;background:#1e1630;color:#fff;border-radius:12px;padding:6px 12px 6px 8px;min-height:44px;white-space:nowrap}
+.boltsvg{width:22px;height:29px;flex:none}
+main{background:var(--soft);padding:28px 0 44px;min-height:60vh}
+.group{margin-bottom:28px}
+.group h2{font-size:clamp(24px,3vw,32px);color:var(--purple);margin-bottom:12px}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.qcard{display:flex;align-items:center;gap:10px;text-decoration:none;border:3px solid #1e1630;border-radius:18px;background:#fff;color:#1e1630;padding:10px 12px;min-height:80px;box-shadow:0 5px 0 #1e1630;transition:transform .12s}
+.qcard:hover{transform:translateY(-3px)}
+.qcard img{width:50px;height:56px;object-fit:contain;flex:none}
+.qcard b{display:block;font-family:"Luckiest Guy",sans-serif;font-weight:400;font-size:19px;line-height:1.05}
+.qcard small{font-size:13px;color:#5d5470;display:block;margin-top:2px}
+.qcard .qb{margin-left:auto;flex:none;font-style:normal}
+.qcard .qb .boltsvg path{fill:#ece6f3}
+.qcard.got{background:#fff6cc}
+.qcard.got .qb .boltsvg path{fill:#ffd700}
+.certleft{display:flex;align-items:center;gap:8px;font-weight:700;margin:0 0 22px}
+.certleft .boltsvg path{fill:var(--gold)}
+.qnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:16px}
+.qnav-r{display:flex;gap:8px}
+.panel{background:var(--panel);border:3px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:24px;align-items:start}
+.side{text-align:center;position:sticky;top:16px}
+.side img{width:100%;max-width:160px;height:auto}
+.side p{font-size:15px;color:var(--muted);margin:6px 0 0}
+.sidebolt .boltsvg{width:40px;height:52px}
+.sidebolt .boltsvg path{fill:#ece6f3}
+.sidebolt.on .boltsvg path{fill:#ffd700}
+.qmain h2{font-size:clamp(28px,3.6vw,40px);color:var(--pink)}
+.lead{margin:8px 0 18px;max-width:62ch}
+.sub{font-size:22px;color:var(--purple);margin:18px 0 6px}
+.muted{color:var(--muted);font-size:15px;margin:0 0 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border:3px solid #1e1630;border-radius:14px;padding:10px 18px;min-height:48px;font-weight:700;background:#fff;color:#1e1630;box-shadow:0 4px 0 #1e1630}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1e1630}
+.btn.go{background:var(--gold)}
+.btn.small{min-height:44px;padding:6px 12px;font-size:15px;box-shadow:0 3px 0 #1e1630}
+.btn.on{background:var(--gold)}
+.btn[disabled]{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.card{border:3px dashed var(--line);border-radius:18px;padding:22px;text-align:center;font-size:clamp(20px,2.6vw,26px);font-weight:700;margin-bottom:16px;background:var(--gold-soft)}
+.card small{display:block;font-size:15px;font-weight:400;color:var(--muted);margin-top:4px}
+.feedback{border-radius:14px;padding:12px 16px;margin:14px 0;font-size:16px}
+.feedback.good{background:var(--good-bg);color:var(--good)}
+.feedback.bad{background:var(--bad-bg);color:var(--bad)}
+.feedback b{display:block}
+.feedback span{color:var(--ink)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);display:block}
+.dots i.g{background:var(--good);border-color:var(--good)}
+.dots i.b{background:var(--bad);border-color:var(--bad)}
+.dots i.now{background:var(--gold)}
+.score{font-family:"Luckiest Guy",sans-serif;font-size:clamp(34px,5vw,52px);color:var(--purple);margin:8px 0}
+.seg{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;width:max-content;max-width:100%}
+.seg button{border:0;background:var(--panel);padding:8px 14px;min-height:44px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--purple);color:#fff}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opt{text-align:left;border:3px solid var(--line);border-radius:14px;background:var(--panel);padding:12px 16px;min-height:52px;font-size:17px}
+.opt.right{background:var(--good-bg);border-color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.q{font-size:clamp(20px,2.4vw,24px);font-weight:700;margin:0}
+.ans{width:7em;padding:9px 12px;border:2px solid var(--line);border-radius:10px;background:var(--panel);font-size:18px;font-weight:700}
+.ans.ok{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.ans.no{background:var(--bad-bg);border-color:var(--bad)}
+.txt{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--panel);font-size:16px}
+.warn{border:3px solid var(--bad);background:var(--bad-bg);color:var(--bad);border-radius:14px;padding:12px 16px;font-weight:700;margin:14px 0}
+.tip{background:var(--pink-soft);border-radius:14px;padding:12px 16px;margin:14px 0}
+.pad{margin:10px 0}
+.pad canvas{width:100%;height:auto;border:3px solid var(--line);border-radius:16px;background:#fff;touch-action:none;display:block}
+.padbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.swatches{display:flex;flex-wrap:wrap;gap:6px}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid #1e1630;padding:0}
+.sw.on{outline:3px solid var(--purple);outline-offset:2px}
+.padsize{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700}
+.padsize input{width:110px;accent-color:var(--pink)}
+.cert{text-align:center;border:4px solid var(--gold);border-radius:24px;padding:24px;background:var(--panel);margin-bottom:28px}
+.cert h2{color:var(--pink);font-size:clamp(32px,5vw,50px)}
+.nymbig{font-family:"Luckiest Guy",sans-serif;font-size:clamp(28px,4vw,40px);color:var(--purple);margin:10px 0}
+.cert img{height:100px;width:auto;margin:6px}
+footer{padding-block:20px 28px;font-size:15px;color:var(--muted)}
+footer a{color:var(--purple)}
+.noscript{padding:24px;font-weight:700}
+@media(max-width:860px){.panel{grid-template-columns:minmax(0,1fr)}.side{display:flex;align-items:center;gap:12px;text-align:left;order:-1;position:static}.side img{width:64px}.side p{margin:0;flex:1}.sidebolt .boltsvg{width:28px;height:36px}}
+@media(max-width:600px){.brand img{height:58px}.who input{width:100%}.who{width:100%}.qgrid{grid-template-columns:minmax(0,1fr)}.qcard{min-height:68px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#home"><img src="img/hero/piggy.webp" alt=""><div><h1 id="title">Lightning Piggy Quests</h1><p id="tagline">Colour, puzzle and learn with the Lightning heroes.</p></div></a>
+    <div class="who">
+      <label for="nym" id="nymLabel">My nym</label>
+      <input id="nym" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="PinkPanther21">
+      <div class="lang" role="group" aria-label="Language"><button id="lang-en" aria-pressed="true" lang="en" title="English">EN</button><button id="lang-da" aria-pressed="false" lang="da" title="Dansk">DA</button><button id="lang-de" aria-pressed="false" lang="de" title="Deutsch">DE</button><button id="lang-es" aria-pressed="false" lang="es" title="Español">ES</button></div>
+      <div id="boltcount" aria-live="polite"></div>
+    </div>
+  </div>
+</header>
+<main><div class="wrap" id="view"><noscript><p class="noscript">These quests need JavaScript.</p></noscript></div></main>
+<footer class="wrap"><span id="foot">Nothing you do here leaves this browser: no accounts, no tracking.</span> <a href="https://lightningpiggy.com">lightningpiggy.com</a></footer>
+<script src="core.js"></script>
+<!-- QUESTS:START (one script per quest, in any order; the map groups them) -->
+<script src="quests/story.js"></script>
+<script src="quests/meet.js"></script>
+<script src="quests/order.js"></script>
+<script src="quests/colour.js"></script>
+<script src="quests/dots.js"></script>
+<script src="quests/mazes.js"></script>
+<script src="quests/shadows.js"></script>
+<script src="quests/words.js"></script>
+<script src="quests/count.js"></script>
+<script src="quests/spot.js"></script>
+<script src="quests/sudoku.js"></script>
+<script src="quests/crossword.js"></script>
+<script src="quests/map.js"></script>
+<script src="quests/maths.js"></script>
+<script src="quests/trade.js"></script>
+<script src="quests/later.js"></script>
+<script src="quests/magic.js"></script>
+<script src="quests/scarce.js"></script>
+<script src="quests/race.js"></script>
+<script src="quests/block.js"></script>
+<script src="quests/privacy.js"></script>
+<script src="quests/scam.js"></script>
+<script src="quests/codes.js"></script>
+<script src="quests/seal.js"></script>
+<script src="quests/works.js"></script>
+<script src="quests/pips.js"></script>
+<script src="quests/quiz.js"></script>
+<script src="quests/draw.js"></script>
+<script src="quests/card.js"></script>
+<script src="quests/build.js"></script>
+<script src="quests/tracker.js"></script>
+<!-- QUESTS:END -->
+<script>LPQ.boot();</script>
+</body>
+</html>

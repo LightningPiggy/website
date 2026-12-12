@@ -3,6 +3,27 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const activities = [
   {
+    title: 'Colour, Puzzle & Learn Book and Quests',
+    // the intro video takes the photo's place; the four languages share one download button
+    video: '/videos/lightning-piggy-activity-book.mp4',
+    poster: '/videos/lightning-piggy-activity-book-poster.jpg',
+    duration: '10–40 minutes a page',
+    difficulty: 'Easy',
+    venue: 'Classrooms, after-school clubs, workshops, and family fun at home.',
+    audience: 'Smart savers aged 6–14, on their own or with a grown-up.',
+    description: 'A free 58-page activity book with the Lightning heroes: colouring, mazes, sudoku, a crossword and secret codes, plus gentle lessons on saving, trading, scarcity, online safety and how Bitcoin works. Every page stands on its own, a guide for grown-ups and teachers opens the book, and the answers are at the back. In English, Danish, German and Spanish. The same activities are online as <a href="/quests/" class="text-pink hover:underline">Lightning Piggy Quests</a>: 31 quests to play on a phone, tablet or computer, with no accounts and nothing to install. Progress stays on the device.',
+    equipment: 'A printer (A4, black and white is fine), pencils, crayons, a coin and some dice (two for each player in the dice race). For the quests, any device with a web browser.',
+    materials: [
+      { label: 'Activity Book', formats: [
+        { name: 'English .pdf', href: '/files/activity-book/lightning-piggy-activity-book-en.pdf' },
+        { name: 'Dansk .pdf', href: '/files/activity-book/lightning-piggy-activity-book-da.pdf' },
+        { name: 'Deutsch .pdf', href: '/files/activity-book/lightning-piggy-activity-book-de.pdf' },
+        { name: 'Español .pdf', href: '/files/activity-book/lightning-piggy-activity-book-es.pdf' },
+      ]},
+    ],
+    link: { label: 'Play the Quests', href: '/quests/' },
+  },
+  {
     title: 'Group Build Workshop',
     image: '/images/educators/group-build-workshop.webp',
     duration: '1 hour',
@@ -86,7 +107,7 @@ const difficultyColor = (d: string) => {
 };
 ---
 
-<BaseLayout title="For Educators" metaTitle="Bitcoin Workshops for Educators" description="Free resources for teachers and workshop leaders: run a group build, a character design challenge or a Piggy Pips seed workshop with Lightning Piggy.">
+<BaseLayout title="For Educators" metaTitle="Bitcoin Workshops for Educators" description="Free resources for teachers and workshop leaders: a colouring, puzzle and learning book with online quests, a group build, a character design challenge or a Piggy Pips seed workshop with Lightning Piggy.">
   <section class="py-10 md:py-16">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <header class="mb-12">
@@ -99,7 +120,9 @@ const difficultyColor = (d: string) => {
       <div class="space-y-8">
         {activities.map((activity, i) => (
           <div class="bg-white rounded-2xl border border-gray-200 hover:shadow-lg transition-shadow">
-            {activity.image && (
+            {activity.video ? (
+              <video src={activity.video} poster={activity.poster} controls preload="none" playsinline class="w-full aspect-video bg-gray-900 rounded-t-2xl" aria-label={`${activity.title}: intro video`}></video>
+            ) : activity.image && (
               <img src={activity.image} alt={activity.title} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" class="w-full h-48 md:h-56 object-cover rounded-t-2xl" />
             )}
             <div class="p-6 md:p-8">
@@ -166,8 +189,8 @@ const difficultyColor = (d: string) => {
                         </button>
                         <div class="edu-dropdown-menu hidden absolute left-0 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg z-10 min-w-[140px]">
                           {m.formats.map((f: any) => (
-                            <a href={f.href} download class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 first:rounded-t-lg last:rounded-b-lg">
-                              Download {f.ext}
+                            <a href={f.href} download class="block whitespace-nowrap px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 first:rounded-t-lg last:rounded-b-lg">
+                              Download {f.name ?? f.ext}
                             </a>
                           ))}
                         </div>

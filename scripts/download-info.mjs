@@ -6,7 +6,7 @@
  * lib/downloadReceipt.js) reads it, so the email names the right licence and contents for every
  * design, a new one included, with no change to the email.
  *
- * Usage (from the repo root): node scripts/download-info.mjs
+ * Usage (from the repo root): node scripts/download-info.mjs [output file]
  *
  * `npm run build` runs it before Astro, so the deployed functions always match src/data/cases.ts
  * and the bundled files. The JSON is generated, so it isn't kept in git.
@@ -18,7 +18,7 @@ import { cases, titleOf, anchorOf } from '../src/data/cases.ts';
 
 const PAID = '/downloads/cases/';
 const DIR = path.join('netlify', 'private', 'downloads', 'cases');
-const OUT = path.join('netlify', 'functions', 'lib', 'download-info.json');
+const OUT = process.argv[2] || path.join('netlify', 'functions', 'lib', 'download-info.json');
 const SITE = 'https://lightningpiggy.com';
 const stemOf = (f) => f.replace(/\.(3mf|stl|step|stp|zip)$/i, '');
 

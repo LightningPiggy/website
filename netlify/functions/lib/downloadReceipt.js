@@ -36,7 +36,8 @@ function receiptDetails(fileId, info = loadInfo()) {
     : `Its designer and licence are on ${link(page, 'its page')}. If you share it or remix it, please follow that licence.`;
 
   let files;
-  const names = entry?.contents?.[fileId];
+  const listed = entry?.contents?.[fileId];
+  const names = Array.isArray(listed) ? listed.filter((n) => typeof n === 'string') : null;
   if (ext === 'zip') {
     const readme = (names || []).find((n) => /^readme/i.test(n.split('/').pop()));
     files = names?.length
@@ -53,7 +54,7 @@ function receiptDetails(fileId, info = loadInfo()) {
   return {
     title,
     page,
-    button: `Download ${esc(title)} (${fmtOf(fileId)})`,
+    button: `Download ${esc(title)} (${esc(fmtOf(fileId))})`,
     licence,
     files,
     pageNote: `Pictures and printing notes for it are on ${link(page, 'our Cases page')}.`,

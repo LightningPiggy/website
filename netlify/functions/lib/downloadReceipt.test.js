@@ -2,6 +2,10 @@
 // Resend is a stand-in, so nothing here sends an email.
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 const { receiptDetails } = require('./downloadReceipt');
 
 const INFO = {
@@ -72,7 +76,39 @@ test('everything from the data is escaped', () => {
   assert.match(d.licence, /Its designer and licence are on/);
 });
 
-test('the receipt email uses the design\'s details, not the old fixed text', async () => {
+// The build script, run the way `npm run build` runs it (Node runs src/data/cases.ts as is).
+const ROOT = path.join(__dirname, '..', '..', '..');
+const BUNDLED = path.join(ROOT, 'netlify', 'private', 'downloads', 'cases');
+const stemOf = (f) => f.replace(/\.(3mf|stl|step|stp|zip)$/i, '');
+function buildInfo(out) {
+  execFileSync(process.execPath, ['scripts/download-info.mjs', ...(out ? [out] : [])], { cwd: ROOT, stdio: 'ignore' });
+}
+
+test('the build script describes every paid download, and nothing else', () => {
+  const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'download-info-')), 'info.json');
+  buildInfo(out);
+  const info = JSON.parse(fs.readFileSync(out, 'utf8'));
+  const files = fs.readdirSync(BUNDLED);
+  const models = new Set(files.map(stemOf));
+  for (const f of files) {
+    const e = info[stemOf(f)];
+    assert.ok(e, `${f} has an entry`);
+    assert.ok(e.title && e.creator && e.licence?.name, `${f} has a title, designer and licence`);
+    assert.match(e.page, /^https:\/\/lightningpiggy\.com\/build\/cases\/#[a-z0-9-]+$/);
+    if (/\.zip$/i.test(f)) assert.ok(e.contents[f].length, `${f}: its files are listed`);
+  }
+  assert.deepEqual(Object.keys(info).filter((m) => !models.has(m)), [], 'no free downloads');
+  assert.equal(info['P1 ZapStand_Lion'].title, 'P1 ZapStand · Lion');
+  assert.equal(info['robotechy-p1-piglet'].licence.name, 'MIT');
+  assert.ok(info['robotechy-p1-piglet'].contents['robotechy-p1-piglet.zip'].includes('README.txt'));
+  assert.ok(!Object.values(info).some((e) => Object.values(e.contents || {}).flat().some((n) => n.endsWith('/') || n.startsWith('__MACOSX/'))));
+});
+
+// Sends the receipts for fileId through btcpay-webhook with Resend stubbed, and returns the
+// buyer's email. Uses the download-info.json the build writes, as the deployed function does.
+async function buyerReceipt(fileId) {
+  buildInfo();
+  for (const m of ['./download-info.json', './downloadReceipt', '../btcpay-webhook']) delete require.cache[require.resolve(m)];
   const sent = [];
   const realFetch = global.fetch;
   const realKey = process.env.RESEND_API_KEY;
@@ -82,7 +118,7 @@ test('the receipt email uses the design\'s details, not the old fixed text', asy
   console.error = console.log = () => {};
   try {
     const { _sendDownloadReceipt } = require('../btcpay-webhook');
-    await _sendDownloadReceipt('5', 'USD', { fileId: 'robotechy-p1-piglet.zip', buyerEmail: 'buyer@example.com' }, 'INV123');
+    await _sendDownloadReceipt('5', 'USD', { fileId, buyerEmail: 'buyer@example.com' }, 'INV123');
   } finally {
     global.fetch = realFetch;
     [console.error, console.log] = orig;
@@ -90,7 +126,23 @@ test('the receipt email uses the design\'s details, not the old fixed text', asy
   }
   const buyer = sent.find((m) => m.to[0] === 'buyer@example.com');
   assert.ok(buyer, 'the buyer gets a receipt');
-  assert.doesNotMatch(buyer.html, /CC BY-SA|plain 3MF that any slicer opens|badges for its slot/);
-  assert.match(buyer.html, /download\?invoice=INV123&file=robotechy-p1-piglet\.zip/);
-  assert.match(buyer.html, /please follow that licence/);
+  return buyer.html;
+}
+
+test('the receipt email names the design, its licence and its files', async () => {
+  const html = await buyerReceipt('robotechy-p1-piglet.zip');
+  assert.doesNotMatch(html, /CC BY-SA|plain 3MF that any slicer opens|badges for its slot/);
+  assert.match(html, /Download P1 ROBOTECHY Piglet \(ZIP\)/);
+  assert.match(html, />MIT<\/a> licence/);
+  assert.match(html, /<strong>Display\.stl<\/strong>/);
+  assert.match(html, /start with README\.txt/);
+  assert.match(html, /href="https:\/\/lightningpiggy\.com\/build\/cases\/#p1-robotechy-piglet"/);
+  assert.match(html, /download\?invoice=INV123&file=robotechy-p1-piglet\.zip/);
+});
+
+test('an old file name gets its design\'s receipt, with no second link to the same file', async () => {
+  const html = await buyerReceipt('lightningpiggy-v2-zapstand.3mf');
+  assert.match(html, /Download P1 ZapStand · Classic \(ZIP\)/);
+  assert.match(html, />CC BY-SA 4\.0<\/a> licence/);
+  assert.doesNotMatch(html, /Also included/);
 });

@@ -132,13 +132,21 @@ async function sendDownloadReceipt(amount, currency, metadata, invoiceId) {
   const linkFor = (f) => 'https://lightningpiggy.com/.netlify/functions/download?invoice=' + encodeURIComponent(invoiceId) + '&file=' + encodeURIComponent(f);
   const link = linkFor(fileId);
   const fmtLabel = (f) => { const e = f.split('.').pop().toLowerCase(); return e === 'stp' ? 'STEP' : e.toUpperCase(); };
-  // One payment covers every format of the model; list the others under the main button.
-  const otherFormats = modelFormats(fileId).filter((f) => f !== fileId);
   // The design's title, designer, licence and what the file holds, from the same data as the
-  // Cases page (lib/downloadReceipt.js), under the file's current name.
+  // Cases page (lib/downloadReceipt.js), under the file's current name. If that data can't be
+  // read, the receipt describes the design in general terms rather than not going out.
   let current = fileId;
   try { current = require('./lib/downloads').currentName(fileId); } catch (e) { /* keep fileId */ }
-  const details = receiptDetails(current);
+  let details;
+  try {
+    details = receiptDetails(current);
+  } catch (e) {
+    console.error('receipt: could not read the design details, so the receipt describes the design in general terms');
+    details = receiptDetails(current, {});
+  }
+  // One payment covers every format of the model; list the others under the main button
+  // (an old file name's current name is the same file, so it isn't listed again).
+  const otherFormats = modelFormats(fileId).filter((f) => f !== fileId && f !== current);
   const paid = '$' + escapeHtml(String(amount)) + ' ' + escapeHtml(currency);
   const when = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   // A send Resend refuses (a revoked key, say) doesn't throw, so its status is

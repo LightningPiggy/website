@@ -42,7 +42,6 @@ Enjoy the update! Stay humble, hog sats!
 
 Team Lightning Piggy
 
-
 Lightning Piggy is an electronic cash piggy bank for children, that accepts Bitcoin sent over the Lightning Network. It displays payment amounts, messages, and the total satoshis saved.
 
 Our vision is to make bitcoin the savings’ standard for every child, while creating an educational platform to inspire future generations, not only to save in bitcoin, but also to learn to code and build in a free and open-source way.

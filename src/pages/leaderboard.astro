@@ -9,12 +9,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <style is:global>
     .pg-lb-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      /* minmax(0, 1fr), not 1fr: a long name must ellipsise, not widen the page */
+      grid-template-columns: minmax(0, 1fr);
       gap: 18px;
     }
     @media (min-width: 760px) {
       .pg-lb-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       }
     }
     .pg-lb-card {

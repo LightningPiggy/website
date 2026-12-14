@@ -1,7 +1,6 @@
 {
  "title": "Kitty",
  "version": 1,
- "source": "previews/P1 ZapStand_Kitty.glb",
  "unit": 0.01,
  "colour": "#F2A65A",
  "data": "kitty.bin",

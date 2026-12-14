@@ -1,7 +1,6 @@
 {
  "title": "Dino",
  "version": 1,
- "source": "previews/P1 ZapStand_Dino.glb",
  "unit": 0.01,
  "colour": "#7CC95A",
  "data": "dino.bin",

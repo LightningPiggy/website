@@ -118,7 +118,7 @@ async function readFile(file) {
 
 let designs = [];
 
-// A ready-made badge whose owner hasn't said yes to it yet (no "approved" in designs.json) is a
+// A ready-made badge whose owner hasn't said yes to it yet (no "approved" in its entry) is a
 // preview: it shows, and can be tried on the stands, but isn't handed out; the download then has the
 // SATOSHI and Lightning Piggy badges. Changing its name or colours doesn't change that; a logo of
 // one's own (uploaded) does. A ready-made badge since taken off the page ("hidden"), still on a
@@ -128,7 +128,7 @@ function waiting() {
   if (!state.preset || !state.logo) return null;
   const d = designs.find((x) => x.id === state.preset);
   if (d) return d.approved ? null : d;
-  // the list no longer has it (taken off the page, "hidden" in designs.json: "gone"), or didn't
+  // the list no longer has it (taken off the page, "hidden" in its entry: "gone"), or didn't
   // load: a ready-made logo still isn't handed out
   return / \(ready-made\)$/.test(state.logo.fileName || "")
     ? { title: state.logo.fileName.replace(/ \(ready-made\)$/, ""), gone: designs.length > 0 } : null;
@@ -426,8 +426,8 @@ function standFilesUI() {
   const s = standEntry(), box = $("#stand-files");
   box.hidden = !s;
   if (!s) return;
-  // the stand's files: s.download here (stand/files/), s.support on lightningpiggy.com (behind
-  // Support & download); either way they come with the badge, from the one button
+  // the stand's files: s.download here (the badge maker's own), s.support on lightningpiggy.com
+  // (behind Support & download); either way they come with the badge, from the one button
   const files = s.support || s.download, info = $("#stand-files-info");
   $("#stand-files-title").textContent = `ZapStand ${s.title}`;
   if (files) {
@@ -838,7 +838,7 @@ async function saveBundle(s, standBytes) {
 }
 
 // The one button: the chosen stand with the badge, in one zip. On lightningpiggy.com (s.support)
-// after a thank-you payment; here, straight from stand/files/.
+// after a thank-you payment; here, straight from the stand's own zip.
 async function getStand() {
   const s = standEntry();
   if (!s) return;

@@ -1,7 +1,6 @@
 {
  "title": "Bunny",
  "version": 1,
- "source": "previews/P1 ZapStand_Bunny.glb",
  "unit": 0.01,
  "colour": "#CFCFD6",
  "data": "bunny.bin",

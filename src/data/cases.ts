@@ -73,7 +73,7 @@ export const cases = [
     licence: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
     // One download per stand: a zip with the stand (a plain 3MF for any slicer), its README, its
     // assembly sheet (PDF) and the SATOSHI and Lightning Piggy badges, made by the badge maker
-    // project (make-stand-files.py).
+    // project.
     downloads: [
       { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Classic.zip', edition: 'classic' },
       { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Piggy.zip', edition: 'piggy' },

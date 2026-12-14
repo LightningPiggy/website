@@ -1,7 +1,6 @@
 {
  "title": "Chicken",
  "version": 1,
- "source": "previews/P1 ZapStand_Chicken.glb",
  "unit": 0.01,
  "colour": "#F4F1E8",
  "data": "chicken.bin",

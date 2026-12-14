@@ -1,7 +1,6 @@
 {
  "title": "Piggy",
  "version": 1,
- "source": "previews/P1 ZapStand_Piggy.glb",
  "unit": 0.01,
  "colour": "#F4A6B8",
  "data": "piggy.bin",

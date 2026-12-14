@@ -1,7 +1,6 @@
 {
  "title": "Penguin",
  "version": 1,
- "source": "previews/P1 ZapStand_Penguin.glb",
  "unit": 0.01,
  "colour": "#2B2D33",
  "data": "penguin.bin",

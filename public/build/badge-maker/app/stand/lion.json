@@ -1,7 +1,6 @@
 {
  "title": "Lion",
  "version": 1,
- "source": "previews/P1 ZapStand_Lion.glb",
  "unit": 0.01,
  "colour": "#E8B04A",
  "data": "lion.bin",

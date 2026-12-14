@@ -31,7 +31,7 @@ const footerLinks = {
 
 <footer class="bg-gray-900 text-gray-300">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="grid grid-cols-2 md:grid-cols-6 gap-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8">
       <!-- Brand Column -->
       <div class="col-span-2">
         <a href="/" class="flex items-center gap-2 mb-4">
@@ -117,8 +117,8 @@ const footerLinks = {
         </ul>
       </div>
 
-      <!-- Newsletter -->
-      <div>
+      <!-- Newsletter: beside News at md, so the form isn't squeezed into a sixth of the width -->
+      <div class="md:col-span-3 lg:col-span-1">
         <p class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Newsletter</p>
         <p class="text-sm text-gray-400 mb-3">Get updates on new features and community news.</p>
         <NewsletterForm variant="dark" />

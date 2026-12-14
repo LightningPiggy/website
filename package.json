@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/download-info.mjs && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "admin": "cd tools/admin && npm start",

@@ -207,11 +207,6 @@ import { LIGHTNING_PAUSED } from '../lib/lightning';
         toggleDonorFields();
       });
 
-      // Case downloads suggest a small, editable contribution. Keep the usual default elsewhere.
-      if (new URLSearchParams(window.location.search).get('from') === 'cases') {
-        document.querySelector('.preset-btn[data-amount="5"]')?.click();
-      }
-
       npubInput.addEventListener('input', function () {
         var val = npubInput.value.trim();
         npubStatusEl.className = 'text-sm mt-1.5 h-5';

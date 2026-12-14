@@ -14,11 +14,11 @@ const robotechyLicence = { name: 'MIT', url: `${robotechyRepo}/blob/main/LICENSE
 
 export const cases = [
   {
-    name: 'ROBOTECHY — Piglet',
+    name: 'ROBOTECHY Piglet',
     landscape: true,
     imageAlts: [
-      'AI illustration of Piglet on a garden table with a ginger cat',
       'Piglet display side with the Waveshare screen and yellow forehead bolt',
+      'AI illustration of Piglet on a garden table with a ginger cat',
       'Piglet speaker side with a lightning bolt in the grille',
       'Piglet assembly with speaker gasket, locking five-wire sound harness, alternative camera ribbon and both USB-C tray designs',
     ],
@@ -27,8 +27,8 @@ export const cases = [
     tag: 'ESP32-S3 2 inch',
     description: 'At 145 mm from snout to rump, Piglet fits on a small desk. The two halves, eye inserts and USB-C socket trays fit on one Prusa MK3S+ plate with room for the camera cradle and key.',
     images: [
-      '/images/cases/robotechy-p1-piglet-scene.webp',
       '/images/cases/robotechy-p1-piglet-display.jpg',
+      '/images/cases/robotechy-p1-piglet-scene.webp',
       '/images/cases/robotechy-p1-piglet-speaker.jpg',
       '/images/cases/robotechy-p1-piglet-exploded.jpg',
     ],
@@ -41,20 +41,19 @@ export const cases = [
     },
     creator: robotechyCreator,
     licence: robotechyLicence,
-    suggestDonation: true,
     downloads: [
-      { label: 'Free STL files (ZIP)', url: '/files/cases/robotechy-p1-piglet-v1.0.zip' },
+      { label: 'Download STL files', url: '/downloads/cases/robotechy-p1-piglet.zip' },
       { label: 'Piglet build guide', url: `${robotechyRepo}/tree/main/Piglet` },
       { label: 'Source on GitHub', url: robotechyRepo },
       { label: 'Ask about printed cases', url: 'https://www.robotechy.com/' },
     ],
   },
   {
-    name: 'ROBOTECHY — Daddy',
+    name: 'ROBOTECHY Daddy',
     landscape: true,
     imageAlts: [
-      'AI illustration of Daddy on a desk with a pink USB-C tail',
       'Daddy display side with the Waveshare screen and yellow forehead bolt',
+      'AI illustration of Daddy on a desk with a pink USB-C tail',
       'Daddy speaker side with a lightning bolt in the grille',
       'Exploded view of Daddy showing the two shells, display, speaker and fixings',
     ],
@@ -63,8 +62,8 @@ export const cases = [
     tag: 'ESP32-P4 4.3 inch',
     description: 'Daddy has a wide 4.3-inch screen on one side and a lightning-bolt speaker grille on the other. The 207 mm body opens along the centre seam. The USB-C cable curls into a tail and unplugs for travel.',
     images: [
-      '/images/cases/robotechy-p3-daddy-scene.webp',
       '/images/cases/robotechy-p3-daddy-display.jpg',
+      '/images/cases/robotechy-p3-daddy-scene.webp',
       '/images/cases/robotechy-p3-daddy-speaker.jpg',
       '/images/cases/robotechy-p3-daddy-exploded.jpg',
     ],
@@ -77,9 +76,8 @@ export const cases = [
     },
     creator: robotechyCreator,
     licence: robotechyLicence,
-    suggestDonation: true,
     downloads: [
-      { label: 'Free STL files (ZIP)', url: '/files/cases/robotechy-p3-daddy-v1.0.zip' },
+      { label: 'Download STL files', url: '/downloads/cases/robotechy-p3-daddy.zip' },
       { label: 'Daddy build guide', url: `${robotechyRepo}/blob/main/BUILD.md` },
       { label: 'Source on GitHub', url: robotechyRepo },
       { label: 'Ask about printed cases', url: 'https://www.robotechy.com/' },

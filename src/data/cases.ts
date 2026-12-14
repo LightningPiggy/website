@@ -41,6 +41,7 @@ export const cases = [
     },
     creator: robotechyCreator,
     licence: robotechyLicence,
+    suggestDonation: true,
     downloads: [
       { label: 'Free STL files (ZIP)', url: '/files/cases/robotechy-p1-piglet-v1.0.zip' },
       { label: 'Piglet build guide', url: `${robotechyRepo}/tree/main/Piglet` },
@@ -76,6 +77,7 @@ export const cases = [
     },
     creator: robotechyCreator,
     licence: robotechyLicence,
+    suggestDonation: true,
     downloads: [
       { label: 'Free STL files (ZIP)', url: '/files/cases/robotechy-p3-daddy-v1.0.zip' },
       { label: 'Daddy build guide', url: `${robotechyRepo}/blob/main/BUILD.md` },

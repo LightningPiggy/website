@@ -1,6 +1,6 @@
-// The badge on a stand, in 3D: a stand from stand/<id>.json + .bin (made by tools/make-stand.py
-// from the stand's own model) with the badge's parts set in its slot, back on the slot's floor,
-// in their filament colours. three.js is loaded the first time the view starts.
+// The badge on a stand, in 3D: a stand from stand/<id>.json + .bin (made from the stand's own
+// model) with the badge's parts set in its slot, back on the slot's floor, in their filament
+// colours. three.js is loaded the first time the view starts.
 //
 // The stands and the badge are modelled z up (as printed); three.js is y up, so the scene turns
 // them -90 degrees about x.

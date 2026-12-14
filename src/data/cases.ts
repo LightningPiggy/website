@@ -8,7 +8,81 @@ export type Dl = { label: string; url: string; source?: string; edition?: string
 // An extra-hardware shop link: the page shows each visitor their own Amazon store first.
 export type HwLink = { url: string; source: string };
 
+const robotechyRepo = 'https://github.com/BenGWeeks/lightning-piggy-model';
+const robotechyCreator = { name: 'Ben Weeks and Lightning Piggy contributors', url: robotechyRepo };
+const robotechyLicence = { name: 'MIT', url: `${robotechyRepo}/blob/main/LICENSE` };
+
 export const cases = [
+  {
+    name: 'ROBOTECHY Piglet',
+    landscape: true,
+    imageAlts: [
+      'Piglet display side with the Waveshare screen and yellow forehead bolt',
+      'AI illustration of Piglet on a garden table with a ginger cat',
+      'Piglet speaker side with a lightning bolt in the grille',
+      'Piglet assembly with speaker gasket, locking five-wire sound harness, alternative camera ribbon and both USB-C tray designs',
+    ],
+    family: 'ROBOTECHY',
+    anchor: 'p1-robotechy-piglet',
+    tag: 'ESP32-S3 2 inch',
+    description: 'At 145 mm from snout to rump, Piglet fits on a small desk. The two halves, eye inserts and USB-C socket trays fit on one Prusa MK3S+ plate with room for the camera cradle and key.',
+    images: [
+      '/images/cases/robotechy-p1-piglet-display.jpg',
+      '/images/cases/robotechy-p1-piglet-scene.webp',
+      '/images/cases/robotechy-p1-piglet-speaker.jpg',
+      '/images/cases/robotechy-p1-piglet-exploded.jpg',
+    ],
+    specs: {
+      board: 'Waveshare ESP32-S3-Touch-LCD-2',
+      displaySize: '2 inch',
+      material: 'PLA',
+      printing: 'Print both halves with the centre seam on the bed. The single-colour 66 mm build uses about 281 g of PLA. Use the PrusaSlicer project on GitHub for painted supports.',
+      notes: 'Choose sound or camera. A locking five-wire lead connects the amplifier to the display. For camera use, unplug that lead. The 8° cradle trial uses an Adafruit 4524 coupler and a 24-pin Type A ribbon. Check the build guide before buying parts. The gallery includes an AI illustration and CAD renders.',
+    },
+    creator: robotechyCreator,
+    licence: robotechyLicence,
+    downloads: [
+      { label: 'Download STL files', url: '/downloads/cases/robotechy-p1-piglet.zip' },
+      { label: 'Piglet build guide', url: `${robotechyRepo}/tree/main/Piglet` },
+      { label: 'Source on GitHub', url: robotechyRepo },
+      { label: 'Ask about printed cases', url: 'https://www.robotechy.com/' },
+    ],
+  },
+  {
+    name: 'ROBOTECHY Daddy',
+    landscape: true,
+    imageAlts: [
+      'Daddy display side with the Waveshare screen and yellow forehead bolt',
+      'AI illustration of Daddy on a desk with a pink USB-C tail',
+      'Daddy speaker side with a lightning bolt in the grille',
+      'Exploded view of Daddy showing the two shells, display, speaker and fixings',
+    ],
+    family: 'ROBOTECHY',
+    anchor: 'p3-robotechy-daddy',
+    tag: 'ESP32-P4 4.3 inch',
+    description: 'Daddy has a wide 4.3-inch screen on one side and a lightning-bolt speaker grille on the other. The 207 mm body opens along the centre seam. The USB-C cable curls into a tail and unplugs for travel.',
+    images: [
+      '/images/cases/robotechy-p3-daddy-display.jpg',
+      '/images/cases/robotechy-p3-daddy-scene.webp',
+      '/images/cases/robotechy-p3-daddy-speaker.jpg',
+      '/images/cases/robotechy-p3-daddy-exploded.jpg',
+    ],
+    specs: {
+      board: 'Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3',
+      displaySize: '4.3 inch',
+      material: 'PLA',
+      printing: 'Print one half per MK3S+ plate with the centre seam on the bed. Allow about 522 g of PLA for both halves and the two USB-C socket trays.',
+      notes: 'The ZIP includes plain eyes and an optional camera mount. See GitHub for the LED eye and two-colour versions. The gallery shows an AI illustration and CAD renders with optional features.',
+    },
+    creator: robotechyCreator,
+    licence: robotechyLicence,
+    downloads: [
+      { label: 'Download STL files', url: '/downloads/cases/robotechy-p3-daddy.zip' },
+      { label: 'Daddy build guide', url: `${robotechyRepo}/blob/main/BUILD.md` },
+      { label: 'Source on GitHub', url: robotechyRepo },
+      { label: 'Ask about printed cases', url: 'https://www.robotechy.com/' },
+    ],
+  },
   {
     name: 'Genesis Piggy',
     anchor: 'p1-genesis-piggy',
@@ -351,8 +425,8 @@ export const cases = [
 ];
 
 // Generation is derived from the board: Classic = T5 e-paper, P1 = S3 2 inch,
-// P2 = S3 3.5 inch. It prefixes each title and is the top filter row.
-export const GENERATION = { 'ESP32-T5 2.13 inch': 'Classic', 'ESP32-S3 2 inch': 'P1', 'ESP32-S3 3.5 inch': 'P2' };
+// P2 = S3 3.5 inch, P3 = P4 4.3 inch. It prefixes each title and is the top filter row.
+export const GENERATION = { 'ESP32-T5 2.13 inch': 'Classic', 'ESP32-S3 2 inch': 'P1', 'ESP32-S3 3.5 inch': 'P2', 'ESP32-P4 4.3 inch': 'P3' };
 export const generationOf = (c) => GENERATION[c.tag] || 'Other';
 export const titleOf = (c) => `${generationOf(c)} ${c.name}`;
 // Headings used to get their anchor from the title text at runtime. Adding the

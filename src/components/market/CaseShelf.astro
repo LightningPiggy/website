@@ -39,7 +39,7 @@ const pictureOf = (c) => {
           {picture ? (
             <img
               src={picture}
-              alt={`${titleOf(c)} case for Lightning Piggy`}
+              alt={c.imageAlts?.[0] ?? `${titleOf(c)} case for Lightning Piggy`}
               width="720"
               height="540"
               loading="lazy"

@@ -8,6 +8,8 @@ updatedDate: 2026-12-15
 
 **Last updated: 15 December 2026**
 
+**What changed on 15 December 2026:** our <oink@lightningpiggy.com> mailbox moved from Namecheap Private Email to Purelymail, a company based in the United States. We close the old mailbox once its emails have been copied across (see 3j, 7, 8 and 9).
+
 **What changed on 15 December 2026:** we added [Lightning Piggy Quests](/quests/), online activities about saving, sats and Bitcoin. They need no account, nothing you type or make there is sent to us, and the page counts no visits. Your nym, finished quests, chosen language, answers and drawings stay in your browser's local storage (see 3i and 6).
 
 **What changed on 10 December 2026:** we now run our visitor statistics ourselves, with Umami on a server we manage in France, instead of using Umami Cloud in the United States. Invoice numbers, download keys, tokens and email addresses are taken out of page addresses before a visit is counted, and statistics are deleted after 13 months (see 2b, 6, 7, 8 and 9).
@@ -165,7 +167,7 @@ Our QR code generators, Wi-Fi QR tool, serial monitor, firmware installer, ZapSt
 
 ### j) Emails and messages you send us
 
-If you email us or contact us through our community channels, we process the information you choose to share so we can respond. Email to <oink@lightningpiggy.com> is hosted by **Namecheap Private Email**. If you send us photos, case designs or troubleshooting tips to share, we may publish them on the Website with the name you give us. Tell us if you would rather not be named. Our legal basis is our legitimate interest in replying to you and, where you send us material to share, your consent.
+If you email us or contact us through our community channels, we process the information you choose to share so we can respond. Email to <oink@lightningpiggy.com> is hosted by **Purelymail**. If you send us photos, case designs or troubleshooting tips to share, we may publish them on the Website with the name you give us. Tell us if you would rather not be named. Our legal basis is our legitimate interest in replying to you and, where you send us material to share, your consent.
 
 ### k) Case designers
 
@@ -209,13 +211,14 @@ We share personal data with these service providers, which act on our behalf (wh
 - **Hostinger**: provides the server, in Lithuania, that runs our BTCPay Server, LNbits and our team's sign-in page, and handles orders from Nostr marketplaces, and the server, in Paris, France, that runs our statistics (see 2b). Hostinger also makes weekly backups of both whole servers.
 - **Scaleway**: keeps encrypted backups of our statistics server, in Amsterdam, the Netherlands.
 - **GitHub**: hosts our public code repository, including the data we publish on the Website.
-- **Namecheap Private Email**: hosts our <oink@lightningpiggy.com> mailbox.
+- **Purelymail** (run by Add Rabbit, LLC): hosts our <oink@lightningpiggy.com> mailbox, on Amazon Web Services.
+- **Namecheap Private Email**: hosted that mailbox until 15 December 2026, and keeps its emails until we close the account.
 
 If you order hardware, we also give your delivery details to the postal or courier service that delivers it. When you use certain features, your browser also connects directly to independent third parties, such as Nostr relays, image hosts, CDNs, map providers and other people's Lightning address providers (see sections 2 and 3). When we pay a designer's share, our BTCPay Server contacts the designer's own Lightning address provider (see 3k). They are not our processors, and their own privacy policies apply. We may also disclose information if required by law, to enforce our Terms, or to protect the rights, safety and security of our users or the Services. Public networks (Bitcoin, Lightning, Nostr) are public by design and are not our processors.
 
 ## 8. International transfers
 
-Some of our providers process data outside your country, including outside the European Economic Area (EEA). Netlify, Resend and GitHub, for example, are based in the United States. Where that happens, we rely on appropriate safeguards (such as the providers' standard contractual clauses or equivalent mechanisms) to protect your data. Our payment server and our statistics server, and the statistics server's backups, are in the European Union.
+Some of our providers process data outside your country, including outside the European Economic Area (EEA). Netlify, Resend and GitHub, for example, are based in the United States. Where that happens, we rely on appropriate safeguards (such as the providers' standard contractual clauses or equivalent mechanisms) to protect your data. Purelymail, which hosts our mailbox, is also based in the United States, so a US company holds the emails you send us. Our payment server and our statistics server, and the statistics server's backups, are in the European Union.
 
 ## 9. Data retention
 
@@ -230,7 +233,7 @@ We keep personal data only as long as needed for the purpose it was collected:
 - **Sign-in records:** the sign-in page's own records of sign-in attempts and one-time codes, and its error log, including IP addresses, are deleted automatically within 6 days, and its records of attempts with usernames that are not ours within 1 hour. The web server's access log for the sign-in page is kept for 7 days, like the others (see the next point). Our team members' accounts are kept while they are on the team, and their passkey records until the passkey is removed (see 2e). The sign-in records and logs are not in our own backups, but copies can stay in Hostinger's (see Backups below).
 - **Logs and analytics:** Netlify keeps logs for limited periods that it sets. Our statistics are kept for 13 months and then deleted automatically, and our statistics server's logs within 7 days. Umami Cloud keeps our earlier statistics until we close that account (see 2b). On our payment server, the web server's access logs, including those for the sign-in page, are deleted automatically after 7 days. The LNbits technical logs, which include IP addresses, are normally deleted within three weeks, and BTCPay Server's, which do not, when we next update the software (see 2a). The logs of orders from Nostr marketplaces are deleted within about five weeks (see 3g). Copies may stay longer in backups (see the next point).
 - **Backups:** we back up our payment server every day, to the same server, and delete each backup after 30 days. These backups include the payment records, the LNbits technical logs and our team members' sign-in accounts, but not the access logs, the sign-in page's records and logs, or passkey records. Hostinger's weekly backups of the whole server contain everything on it at that moment, including the access logs, the sign-in page's records and logs, our team members' passkey records and our own backups. Hostinger decides how long to keep them, and at present that appears to be about two weeks. So something we delete from that server may stay in our own backups for up to 30 days, and in Hostinger's for about two weeks more. Our statistics server's encrypted backups are kept for up to 6 weeks, and Hostinger's weekly backups of it for about two weeks (see 2b).
-- **Emails:** emails you send us, and the notifications our systems send us about sign-ups, donations, purchases, orders and vendor applications, are kept in our mailbox only as long as we need them, and we delete them on request. Resend, our email provider, keeps a copy of each email we send, and its records of sending it, for 30 days, and then deletes them. This includes the sign-in codes and notices it sends our team (see 2e).
+- **Emails:** emails you send us, and the notifications our systems send us about sign-ups, donations, purchases, orders and vendor applications, are kept in our mailbox only as long as we need them, and we delete them on request. Purelymail, which hosts the mailbox, keeps backups of deleted emails for one month. Resend, our email provider, keeps a copy of each email we send, and its records of sending it, for 30 days, and then deletes them. This includes the sign-in codes and notices it sends our team (see 2e).
 
 ## 10. Your rights
 

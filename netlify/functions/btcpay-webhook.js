@@ -14,6 +14,7 @@
 const crypto = require('crypto');
 const { designerPayout } = require('./lib/payouts');
 const { notifyTeam } = require('./lib/teamNotice');
+const { receiptDetails } = require('./lib/downloadReceipt');
 
 // Every format of a purchased model, for the receipt. The private bundle is
 // included with this function (netlify.toml); if it is ever missing, fall back
@@ -34,6 +35,9 @@ function modelFormats(fileId) {
 const BTCPAY_URL = 'https://btcpay.lightningpiggy.com';
 const NOTIFICATION_EMAIL = 'oink@lightningpiggy.com';
 const FROM_EMAIL = 'Lightning Piggy <donations@mail.lightningpiggy.com>';
+// Receipts have an address of their own, not the newsletter's: bounces and spam reports on a
+// newsletter would otherwise count against the sender of every receipt.
+const RECEIPT_FROM = 'Lightning Piggy <receipts@mail.lightningpiggy.com>';
 
 const GITHUB_REPO = 'LightningPiggy/website';
 const SUPPORTERS_PATH = 'src/data/supporters.json';
@@ -131,17 +135,21 @@ async function sendDownloadReceipt(amount, currency, metadata, invoiceId) {
   const linkFor = (f) => 'https://lightningpiggy.com/.netlify/functions/download?invoice=' + encodeURIComponent(invoiceId) + '&file=' + encodeURIComponent(f);
   const link = linkFor(fileId);
   const fmtLabel = (f) => { const e = f.split('.').pop().toLowerCase(); return e === 'stp' ? 'STEP' : e.toUpperCase(); };
-  // One payment covers every format of the model; list the others under the main button.
-  const otherFormats = modelFormats(fileId).filter((f) => f !== fileId);
-  const ext = fileId.split('.').pop().toLowerCase();
-  const niceName = fileId.replace(/^lightningpiggy-v\d-/, '').replace(/\.[a-z0-9]+$/i, '').replace(/[-_]/g, ' ') + ' (' + (ext === 'stp' ? 'STEP' : ext.toUpperCase()) + ')';
-  const formatNote = ext === 'zip'
-    ? 'The zip holds the stand as a plain 3MF that any slicer opens, a README on its colours, print settings and assembly, an assembly sheet (PDF) and the badges for its slot.'
-    : ext === 'stl'
-    ? 'The file is an STL mesh: the shape only. Import it into your slicer and choose your own material, supports and settings; the <a href="https://lightningpiggy.com/build/cases" style="color:#EC008C;">cases page</a> has printing notes for each design.'
-    : (ext === 'step' || ext === 'stp')
-      ? 'The file is a STEP CAD model, the best format for remixing: open it in CAD software to change dimensions, then export an STL or 3MF to print.'
-      : 'The file is a sliced 3MF project. Open it in your slicer to see the plates, materials and print settings the designer used; the <a href="https://lightningpiggy.com/build/cases" style="color:#EC008C;">cases page</a> has printing notes for each design.';
+  // The design's title, designer, licence and what the file holds, from the same data as the
+  // Cases page (lib/downloadReceipt.js), under the file's current name. If that data can't be
+  // read, the receipt describes the design in general terms rather than not going out.
+  let current = fileId;
+  try { current = require('./lib/downloads').currentName(fileId); } catch (e) { /* keep fileId */ }
+  let details;
+  try {
+    details = receiptDetails(current);
+  } catch (e) {
+    console.error('receipt: could not read the design details, so the receipt describes the design in general terms');
+    details = receiptDetails(current, {});
+  }
+  // One payment covers every format of the model; list the others under the main button
+  // (an old file name's current name is the same file, so it isn't listed again).
+  const otherFormats = modelFormats(fileId).filter((f) => f !== fileId && f !== current);
   const paid = '$' + escapeHtml(String(amount)) + ' ' + escapeHtml(currency);
   const when = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   // A send Resend refuses (a revoked key, say) doesn't throw, so its status is
@@ -154,7 +162,7 @@ async function sendDownloadReceipt(amount, currency, metadata, invoiceId) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + apiKey },
         // mail.lightningpiggy.com has no MX, so replies ("Just reply to this email") need reply_to.
-        body: JSON.stringify({ from: 'Lightning Piggy <newsletter@mail.lightningpiggy.com>', reply_to: 'oink@lightningpiggy.com', to: [to], subject, html }),
+        body: JSON.stringify({ from: RECEIPT_FROM, reply_to: 'oink@lightningpiggy.com', to: [to], subject, html }),
       });
       if (!res.ok) {
         let reason = '';
@@ -188,7 +196,7 @@ async function sendDownloadReceipt(amount, currency, metadata, invoiceId) {
       '      </td></tr>',
       '      <tr><td style="padding:0 40px 8px 40px;" align="center">',
       '        <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background-color:#EC008C;border-radius:50px;">',
-      '          <a href="' + link + '" style="display:inline-block;padding:14px 32px;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:50px;">Download ' + escapeHtml(niceName) + '</a>',
+      '          <a href="' + link + '" style="display:inline-block;padding:14px 32px;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:50px;">' + details.button + '</a>',
       '        </td></tr></table>',
       '        <p style="margin:12px 0 0 0;font-size:12px;line-height:18px;color:#9ca3af;">' + escapeHtml(fileId) + '</p>',
       otherFormats.length
@@ -210,8 +218,9 @@ async function sendDownloadReceipt(amount, currency, metadata, invoiceId) {
       '        <p style="margin:0 0 12px 0;"><strong style="color:#111827;">A few things worth knowing</strong></p>',
       '        <ul style="margin:0 0 16px 0;padding-left:20px;">',
       '          <li style="margin-bottom:8px;">The download button above keeps working, so please keep this email if you ever need the file again.</li>',
-      '          <li style="margin-bottom:8px;">The model is licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:#EC008C;">CC BY-SA 4.0</a>. You are free to print it, share it, and remix it - just credit the designer and share your changes under the same terms.</li>',
-      '          <li style="margin-bottom:8px;">' + formatNote + '</li>',
+      '          <li style="margin-bottom:8px;">' + details.licence + '</li>',
+      '          <li style="margin-bottom:8px;">' + details.files + '</li>',
+      '          <li style="margin-bottom:8px;">' + details.pageNote + '</li>',
       '        </ul>',
       '        <p style="margin:0 0 16px 0;">Once your piggy is built, we would love to see it. Post a photo on Nostr tagging <a href="https://njump.me/npub1y2qcaseaspuwvjtyk4suswdhgselydc42ttlt0t2kzhnykne7s5swvaffq" style="color:#EC008C;">@LightningPiggy</a> or email it to <a href="mailto:oink@lightningpiggy.com" style="color:#EC008C;">oink@lightningpiggy.com</a>, and it may appear on our <a href="https://lightningpiggy.com/community/wild" style="color:#EC008C;">In the Wild</a> page.</p>',
       '        <p style="margin:0 0 24px 0;">Questions, or something not working? Just reply to this email, or find us on <a href="https://t.me/LightningPiggy" style="color:#EC008C;">Telegram</a>.</p>',
@@ -224,7 +233,8 @@ async function sendDownloadReceipt(amount, currency, metadata, invoiceId) {
       '</td></tr></table>',
       '</body></html>',
     ].join('\n');
-    await send('buyer', buyer, 'Thank you - your Lightning Piggy model file', html);
+    // The subject starts with the email's own heading, so searching for either finds it.
+    await send('buyer', buyer, 'Thank you for supporting Lightning Piggy: ' + details.title, html);
   }
   await send('owner', 'oink@lightningpiggy.com', 'Model download: ' + fileId + ' (' + '$' + amount + ' ' + currency + ')',
     '<p>' + escapeHtml(fileId) + (otherFormats.length ? ' (+ ' + otherFormats.map((f) => escapeHtml(fmtLabel(f))).join(', ') + ')' : '') + ' - ' + paid + (buyer ? ' - ' + escapeHtml(buyer) : ' - no email given') + '<br>Invoice ' + escapeHtml(invoiceId) + '</p>');
@@ -311,6 +321,9 @@ async function addSupporter(avatarUrl, profileUrl, invoiceId) {
     }
   }
 }
+
+// For the tests (lib/downloadReceipt.test.js), with Resend stood in.
+exports._sendDownloadReceipt = sendDownloadReceipt;
 
 exports.handler = async function (event) {
   if (event.httpMethod !== 'POST') {

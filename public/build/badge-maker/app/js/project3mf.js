@@ -1,11 +1,10 @@
 // The Bambu Studio project (.3mf): the printer's template with the badges in it.
 //
-// A port of the Sign maker's build_3mf (tools/sign.py, tools/parts.py and the keyfob script):
-// one object per badge, each colour a part with its own filament, numbered the way Bambu Studio
+// One object per badge, each colour a part with its own filament, numbered the way Bambu Studio
 // numbers them (bbs_3mf.cpp): object k's parts are meshes n..n+P-1 in 3D/Objects/object_k.model,
 // the object wrapping them is n+P in 3D/3dmodel.model, and model_settings.config gives each part
-// its filament. The printer file (printers/<id>.json, from tools/make-printers.py) holds the
-// template's files and its print settings for four filaments; the ones a badge doesn't use go.
+// its filament. The printer file (printers/<id>.json) holds the template's files and its print
+// settings for four filaments; the ones a badge doesn't use go.
 
 /* global fflate */
 import { luminance, near } from "./colour.js";
@@ -20,7 +19,7 @@ const hex8 = (n) => n.toString(16).padStart(8, "0");
 const attr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const num = (v) => +v.toFixed(5);
 
-// Purge between filaments: the Sign maker's label card measured 900 mm3 into white after black
+// Purge between filaments: a printed label card measured 900 mm3 into white after black
 // (less leaves the first white layer grey) and 280 the other way; whichever colour is lighter
 // gets the 900. Two near-identical colours (matte and glossy white) get the small purge both ways.
 export function flushVolume(from, to) {

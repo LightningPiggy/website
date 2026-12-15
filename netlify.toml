@@ -11,9 +11,10 @@
   included_files = ["netlify/private/downloads/**"]
 [functions.create-download-invoice]
   included_files = ["netlify/private/downloads/**"]
-# The webhook lists every format of a purchased model in the receipt email.
+# The webhook lists every format of a purchased model in the receipt email, and describes the
+# design from download-info.json, which `npm run build` writes (scripts/download-info.mjs).
 [functions.btcpay-webhook]
-  included_files = ["netlify/private/downloads/**"]
+  included_files = ["netlify/private/downloads/**", "netlify/functions/lib/download-info.json"]
 
 # Enable branch deploys for testing
 [context.branch-deploy]

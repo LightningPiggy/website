@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LightningPaused from '../../components/ui/LightningPaused.astro';
-import { cases, generationOf, titleOf, slugOf } from '../../data/cases';
+import { cases, generationOf, titleOf, anchorOf, cardIdOf, editionTitleOf, editionImagesOf } from '../../data/cases';
 import type { HwLink } from '../../data/cases';
 import { downloadGroups, fmtOf, minSupportFor } from '../../lib/caseDownloads';
 // Extra hardware links. Amazon links carry their store's region: the page
@@ -23,11 +23,12 @@ const orderBy = (order) => (a, b) => order.indexOf(a) - order.indexOf(b);
 // A model only gets its own filter when more than one case carries the name;
 // one-offs are grouped under "Other" so the row does not sprawl. Computed from
 // the cards, so a second ZapStand would promote it to its own button.
-const nameCounts = cases.reduce((m, c) => m.set(c.name, (m.get(c.name) || 0) + 1), new Map());
-const modelGroup = (c) => (nameCounts.get(c.name) > 1 ? c.name : 'Other');
+const familyOf = (c) => c.family ?? c.name;
+const nameCounts = cases.reduce((m, c) => m.set(familyOf(c), (m.get(familyOf(c)) || 0) + 1), new Map());
+const modelGroup = (c) => (nameCounts.get(familyOf(c)) > 1 ? familyOf(c) : 'Other');
 const facets = [
-  { key: 'generation', label: 'Generation', options: [...new Set(cases.map(generationOf))].sort(orderBy(['P2', 'P1', 'Classic'])), accent: ['P1', 'P2'] },
-  { key: 'board', label: 'Board', options: [...new Set(cases.map((c) => c.tag))].sort(orderBy(['ESP32-S3 3.5 inch', 'ESP32-S3 2 inch', 'ESP32-T5 2.13 inch'])), accent: ['ESP32-S3 2 inch', 'ESP32-S3 3.5 inch'] },
+  { key: 'generation', label: 'Generation', options: [...new Set(cases.map(generationOf))].sort(orderBy(['P3', 'P2', 'P1', 'Classic'])), accent: ['P1', 'P2', 'P3'] },
+  { key: 'board', label: 'Board', options: [...new Set(cases.map((c) => c.tag))].sort(orderBy(['ESP32-P4 4.3 inch', 'ESP32-S3 3.5 inch', 'ESP32-S3 2 inch', 'ESP32-T5 2.13 inch'])), accent: ['ESP32-S3 2 inch', 'ESP32-S3 3.5 inch', 'ESP32-P4 4.3 inch'] },
   { key: 'model', label: 'Model', options: [...new Set(cases.map(modelGroup))].sort((a, b) => (a === 'Other') - (b === 'Other')), accent: [] },
 ];
 
@@ -39,11 +40,17 @@ const countOf = (key, v) => cases.filter((c) => facetValue[key](c) === v).length
 
 // Global image counter for unique lightbox IDs
 let imgCounter = 0;
-// A card's picture sets: on a card with editions one per edition, the first being the card's own
-// images, the others images/cases/zapstand-<id>-01..04.jpg; else just the card's images.
-const galleriesOf = (c) => c.editions
-  ? c.editions.map((e, i) => ({ id: e.id, name: e.name, images: i === 0 ? c.images : [1, 2, 3, 4].map((n) => `/images/cases/zapstand-${e.id}-0${n}.jpg`) }))
-  : [{ id: undefined, name: undefined, images: c.images }];
+// A card's picture sets: the card's own images, shown first, then on a card with editions one set
+// per edition, shown when its chip is picked.
+const galleriesOf = (c) => [
+  { id: c.editions ? 'all' : undefined, title: titleOf(c), images: c.images },
+  ...(c.editions ?? []).map((e) => ({ id: e.id, title: editionTitleOf(c, e), images: editionImagesOf(e) })),
+];
+// What a paid download is called in the payment window: the case, and the edition it belongs to.
+const soldAs = (c, edition) => {
+  const e = edition && c.editions?.find((x) => x.id === edition);
+  return e ? editionTitleOf(c, e) : titleOf(c);
+};
 ---
 
 <BaseLayout
@@ -89,22 +96,22 @@ const galleriesOf = (c) => c.editions
         {cases.map((c) => {
           const galleries = galleriesOf(c).map((g) => ({ ...g, start: (imgCounter += g.images.length) - g.images.length }));
           return (
-            <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow" data-generation={generationOf(c)} data-board={c.tag} data-model={modelGroup(c)} data-editions={c.editions ? '' : undefined}>
-              {/* Image gallery (omitted until the card has images); with editions, one per edition, the others hidden */}
+            <div id={cardIdOf(c)} class="bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow scroll-mt-20" data-generation={generationOf(c)} data-board={c.tag} data-model={modelGroup(c)} data-editions={c.editions ? '' : undefined}>
+              {/* Image gallery (omitted until the card has images); with editions, also one per edition, hidden until picked */}
               {galleries.map((g, gi) => g.images.length > 0 && <div data-edition-gallery={g.id} class={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1 bg-gray-100 p-1${gi > 0 ? ' hidden' : ''}`}>
                 {g.images.map((src, i) => {
                   const id = g.start + i;
-                  const alt = `${titleOf(c)}${gi > 0 ? ` ${g.name}` : ''} case for Lightning Piggy, photo ${i + 1}`;
-                  // another edition's pictures wait in data-src until its chip is picked
+                  const alt = (gi === 0 && c.imageAlts?.[i]) || `${g.title} case for Lightning Piggy, image ${i + 1}`;
+                  // an edition's pictures wait in data-src until its chip is picked
                   const pic = gi > 0 ? { 'data-src': src } : { src };
                   return (
-                    <div class="relative aspect-square overflow-hidden rounded-lg">
+                    <div class:list={['relative overflow-hidden rounded-lg', c.landscape ? 'aspect-[3/2]' : 'aspect-square']}>
                       <input type="checkbox" id={`case-lb-${id}`} class="lightbox-toggle hidden" />
                       <label for={`case-lb-${id}`} class="cursor-pointer block w-full h-full">
                         <img
                           {...pic}
                           alt={alt}
-                          class="w-full h-full object-cover hover:opacity-90 transition-opacity"
+                          class:list={['w-full h-full hover:opacity-90 transition-opacity', c.landscape ? 'object-contain' : 'object-cover']}
                           loading="lazy"
                         />
                       </label>
@@ -123,8 +130,8 @@ const galleriesOf = (c) => c.editions
 
               {/* Content */}
               <div class="p-6">
-                <div class="flex items-center gap-3 mb-3">
-                  <h2 id={c.anchor || slugOf(c.name)} class="text-xl font-bold text-gray-900">{titleOf(c)}{c.editions && <span data-edition-title class="text-gray-400"></span>}</h2>
+                <div class="flex flex-wrap items-center gap-3 mb-3">
+                  <h2 id={anchorOf(c)} class="text-xl font-bold text-gray-900">{titleOf(c)}{c.editions && <span data-edition-title class="text-gray-400"></span>}</h2>
                   <span class={`px-2 py-0.5 text-xs font-medium rounded-full ${c.specs.os === 'MicroPythonOS' ? 'bg-yellow text-gray-900' : 'bg-gray-100 text-gray-600'}`}>
                     {c.tag}
                   </span>
@@ -160,7 +167,7 @@ const galleriesOf = (c) => c.editions
                 <div class="grid grid-cols-2 gap-x-6 gap-y-2 text-sm mb-4">
                   <div><span class="font-medium text-gray-900">Board:</span> <span class="text-gray-600">{c.specs.board}</span></div>
                   <div><span class="font-medium text-gray-900">Display size:</span> <span class="text-gray-600">{c.specs.displaySize}</span></div>
-                  <div><span class="font-medium text-gray-900">Operating System:</span> <span class={c.specs.os === 'Embedded' ? 'text-gray-400 italic' : 'text-gray-600'}>{c.specs.os}</span></div>
+                  {c.specs.os && <div><span class="font-medium text-gray-900">Operating System:</span> <span class={c.specs.os === 'Embedded' ? 'text-gray-400 italic' : 'text-gray-600'}>{c.specs.os}</span></div>}
                   <div><span class="font-medium text-gray-900">Material:</span> <span class="text-gray-600">{c.specs.material}</span></div>
                   {c.specs.printing && (
                     <div class="col-span-2"><span class="font-medium text-gray-900">Printing advice:</span> <span class="text-gray-600">{c.specs.printing}</span></div>
@@ -222,7 +229,7 @@ const galleriesOf = (c) => c.editions
                       data-dl-file={g.file}
                       data-dl-formats={[...new Set(g.formats.map(fmtOf))].join(',')}
                       data-dl-min={minSupportFor(g.formats)}
-                      data-dl-name={titleOf(c)}
+                      data-dl-name={soldAs(c, g.edition)}
                       data-dl-creator={c.creator.name}
                       data-dl-licence={c.licence?.name || ''}
                       class={`dl-support inline-flex items-center gap-1.5 px-3 py-1.5 bg-pink text-white hover:bg-gray-900 text-sm font-medium rounded-lg transition-colors${g.edition && c.editions && g.edition !== c.editions[0].id ? ' hidden' : ''}`}
@@ -434,7 +441,7 @@ const galleriesOf = (c) => c.editions
         if (status === 'settled') {
           let email = ''; try { email = sessionStorage.getItem('dl-email') || ''; sessionStorage.removeItem('dl-email'); } catch {}
           txt.textContent = email
-            ? `Thank you! Your download of ${dl} is ready, and a receipt with the link is on its way to ${email}.`
+            ? `Thank you! Your download of ${dl} is ready, and a receipt with the link is on its way to ${email}. If you don't see it, check your spam folder.`
             : `Thank you! Your download of ${dl} is ready.`;
           // One payment covers every format: offer each one, and start the one they chose.
           const all = formats.length ? formats : [dl];
@@ -527,7 +534,8 @@ const galleriesOf = (c) => c.editions
 
 <script>
   // --- Editions (the ZapStand's animals) ---
-  // A chip shows that edition's pictures, its own download (a download marked with an edition shows
+  // The card opens on a mix of designs, with the first edition's download. A chip shows that
+  // edition's pictures, its own download (a download marked with an edition shows
   // only on that edition; one without files says they are coming) and points "Design your badge"
   // at the badge maker with that stand. ?zapstand=<id> opens the card on an edition (a link to
   // share).
@@ -536,7 +544,6 @@ const galleriesOf = (c) => c.editions
     const show = (id: string) => {
       const chip = chips.find((b) => b.dataset.edition === id);
       if (!chip) return;
-      const first = chip === chips[0];
       const hasFiles = chip.dataset.hasFiles === '1';
       for (const b of chips) b.setAttribute('aria-pressed', String(b === chip));
       for (const g of card.querySelectorAll<HTMLElement>('[data-edition-gallery]')) {
@@ -550,7 +557,7 @@ const galleriesOf = (c) => c.editions
       const pendingName = card.querySelector('[data-edition-pending-name]');
       if (pendingName) pendingName.textContent = chip.dataset.editionName || '';
       const title = card.querySelector('[data-edition-title]');
-      if (title) title.textContent = first ? '' : ` · ${chip.dataset.editionName}`;
+      if (title) title.textContent = ` · ${chip.dataset.editionName}`;
       const badge = card.querySelector<HTMLAnchorElement>('[data-edition-badge]');
       if (badge) badge.href = `/build/badge-maker/?stand=${encodeURIComponent(id)}`;
     };

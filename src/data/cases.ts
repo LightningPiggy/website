@@ -8,7 +8,81 @@ export type Dl = { label: string; url: string; source?: string; edition?: string
 // An extra-hardware shop link: the page shows each visitor their own Amazon store first.
 export type HwLink = { url: string; source: string };
 
+const robotechyRepo = 'https://github.com/BenGWeeks/lightning-piggy-model';
+const robotechyCreator = { name: 'Ben Weeks and Lightning Piggy contributors', url: robotechyRepo };
+const robotechyLicence = { name: 'MIT', url: `${robotechyRepo}/blob/main/LICENSE` };
+
 export const cases = [
+  {
+    name: 'ROBOTECHY Piglet',
+    landscape: true,
+    imageAlts: [
+      'Piglet display side with the Waveshare screen and yellow forehead bolt',
+      'AI illustration of Piglet on a garden table with a ginger cat',
+      'Piglet speaker side with a lightning bolt in the grille',
+      'Piglet assembly with speaker gasket, locking five-wire sound harness, alternative camera ribbon and both USB-C tray designs',
+    ],
+    family: 'ROBOTECHY',
+    anchor: 'p1-robotechy-piglet',
+    tag: 'ESP32-S3 2 inch',
+    description: 'At 145 mm from snout to rump, Piglet fits on a small desk. The two halves, eye inserts and USB-C socket trays fit on one Prusa MK3S+ plate with room for the camera cradle and key.',
+    images: [
+      '/images/cases/robotechy-p1-piglet-display.jpg',
+      '/images/cases/robotechy-p1-piglet-scene.webp',
+      '/images/cases/robotechy-p1-piglet-speaker.jpg',
+      '/images/cases/robotechy-p1-piglet-exploded.jpg',
+    ],
+    specs: {
+      board: 'Waveshare ESP32-S3-Touch-LCD-2',
+      displaySize: '2 inch',
+      material: 'PLA',
+      printing: 'Print both halves with the centre seam on the bed. The single-colour 66 mm build uses about 281 g of PLA. Use the PrusaSlicer project on GitHub for painted supports.',
+      notes: 'Choose sound or camera. A locking five-wire lead connects the amplifier to the display. For camera use, unplug that lead. The 8° cradle trial uses an Adafruit 4524 coupler and a 24-pin Type A ribbon. Check the build guide before buying parts. The gallery includes an AI illustration and CAD renders.',
+    },
+    creator: robotechyCreator,
+    licence: robotechyLicence,
+    downloads: [
+      { label: 'Download STL files', url: '/downloads/cases/robotechy-p1-piglet.zip' },
+      { label: 'Piglet build guide', url: `${robotechyRepo}/tree/main/Piglet` },
+      { label: 'Source on GitHub', url: robotechyRepo },
+      { label: 'Ask about printed cases', url: 'https://www.robotechy.com/' },
+    ],
+  },
+  {
+    name: 'ROBOTECHY Daddy',
+    landscape: true,
+    imageAlts: [
+      'Daddy display side with the Waveshare screen and yellow forehead bolt',
+      'AI illustration of Daddy on a desk with a pink USB-C tail',
+      'Daddy speaker side with a lightning bolt in the grille',
+      'Exploded view of Daddy showing the two shells, display, speaker and fixings',
+    ],
+    family: 'ROBOTECHY',
+    anchor: 'p3-robotechy-daddy',
+    tag: 'ESP32-P4 4.3 inch',
+    description: 'Daddy has a wide 4.3-inch screen on one side and a lightning-bolt speaker grille on the other. The 207 mm body opens along the centre seam. The USB-C cable curls into a tail and unplugs for travel.',
+    images: [
+      '/images/cases/robotechy-p3-daddy-display.jpg',
+      '/images/cases/robotechy-p3-daddy-scene.webp',
+      '/images/cases/robotechy-p3-daddy-speaker.jpg',
+      '/images/cases/robotechy-p3-daddy-exploded.jpg',
+    ],
+    specs: {
+      board: 'Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3',
+      displaySize: '4.3 inch',
+      material: 'PLA',
+      printing: 'Print one half per MK3S+ plate with the centre seam on the bed. Allow about 522 g of PLA for both halves and the two USB-C socket trays.',
+      notes: 'The ZIP includes plain eyes and an optional camera mount. See GitHub for the LED eye and two-colour versions. The gallery shows an AI illustration and CAD renders with optional features.',
+    },
+    creator: robotechyCreator,
+    licence: robotechyLicence,
+    downloads: [
+      { label: 'Download STL files', url: '/downloads/cases/robotechy-p3-daddy.zip' },
+      { label: 'Daddy build guide', url: `${robotechyRepo}/blob/main/BUILD.md` },
+      { label: 'Source on GitHub', url: robotechyRepo },
+      { label: 'Ask about printed cases', url: 'https://www.robotechy.com/' },
+    ],
+  },
   {
     name: 'Genesis Piggy',
     anchor: 'p1-genesis-piggy',
@@ -49,11 +123,18 @@ export const cases = [
     anchor: 'p1-zapstand',
     tag: 'ESP32-S3 2 inch',
     description: "The 'ZapStand' desk edition sits at a comfortable viewing angle on your desk or counter, keeping the screen easy to see and easy to tap. Its party trick is the swappable badge: printed inserts drop into a pocket on the front and can be changed in seconds - print your name, your favourite project's logo, or whatever you fancy, and show it off alongside your Piggy.",
+    // Four of the designs, until a chip is picked: then that design's own pictures (editions, below)
     images: [
       '/images/cases/zapstand-lcd-01.png',
-      '/images/cases/zapstand-lcd-02.png',
-      '/images/cases/zapstand-lcd-03.png',
-      '/images/cases/zapstand-lcd-04.png',
+      '/images/cases/zapstand-piggy-01.jpg',
+      '/images/cases/zapstand-kitty-01.jpg',
+      '/images/cases/zapstand-bunny-01.jpg',
+    ],
+    imageAlts: [
+      'P1 ZapStand Classic, a pink desk stand with a PIGGY badge',
+      'P1 ZapStand Piggy, a pink pig holding the screen and a PIGGY badge',
+      'P1 ZapStand Kitty, an orange cat holding the screen and a PIGGY badge',
+      'P1 ZapStand Bunny, a grey rabbit holding the screen and a PIGGY badge',
     ],
     specs: {
       board: 'Waveshare ESP32-S3 2inch Touch Display',
@@ -71,25 +152,30 @@ export const cases = [
     },
     creator: { name: 'Jake', url: 'https://njump.me/npub1a8us7vr738n7cvdxh0gdtnt5qzrk4qe3qklhmsrs45llq2k48agqjkrvn3' },
     licence: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
-    // One download per stand: a zip with the stand (a plain 3MF for any slicer), its README, its
+    // One download per stand: a zip with the stand (plain 3MFs for any slicer, one per colour), its README, its
     // assembly sheet (PDF) and the SATOSHI and Lightning Piggy badges, made by the badge maker
-    // project (make-stand-files.py).
+    // project.
     downloads: [
-      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Classic.zip', edition: 'classic' },
-      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Piggy.zip', edition: 'piggy' },
-      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Kitty.zip', edition: 'kitty' },
-      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Bunny.zip', edition: 'bunny' },
-      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Lion.zip', edition: 'lion' },
-      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Dino.zip', edition: 'dino' },
-      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Penguin.zip', edition: 'penguin' },
-      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Chicken.zip', edition: 'chicken' },
+      { label: 'Download Classic + badges', url: '/downloads/cases/P1 ZapStand_Classic.zip', edition: 'classic' },
+      { label: 'Download Piggy + badges', url: '/downloads/cases/P1 ZapStand_Piggy.zip', edition: 'piggy' },
+      { label: 'Download Kitty + badges', url: '/downloads/cases/P1 ZapStand_Kitty.zip', edition: 'kitty' },
+      { label: 'Download Bunny + badges', url: '/downloads/cases/P1 ZapStand_Bunny.zip', edition: 'bunny' },
+      { label: 'Download Lion + badges', url: '/downloads/cases/P1 ZapStand_Lion.zip', edition: 'lion' },
+      { label: 'Download Dino + badges', url: '/downloads/cases/P1 ZapStand_Dino.zip', edition: 'dino' },
+      { label: 'Download Penguin + badges', url: '/downloads/cases/P1 ZapStand_Penguin.zip', edition: 'penguin' },
+      { label: 'Download Chicken + badges', url: '/downloads/cases/P1 ZapStand_Chicken.zip', edition: 'chicken' },
     ],
     // The same stand, board and badge slot in eight designs, as chips under the description: each
-    // switches the pictures (an animal's are images/cases/zapstand-<id>-01..04.jpg, rendered by the
-    // badge maker), the stand's download and the badge maker's stand. ?zapstand=<id> opens the
-    // card on an edition.
+    // switches the pictures (its images, or else images/cases/zapstand-<id>-01..04.jpg, rendered by
+    // the badge maker), the stand's download and the badge maker's stand. ?zapstand=<id> opens the
+    // card on an edition; the Market has a card for each, linked that way.
     editions: [
-      { id: 'classic', name: 'Classic', files: true },
+      { id: 'classic', name: 'Classic', files: true, images: [
+        '/images/cases/zapstand-lcd-01.png',
+        '/images/cases/zapstand-lcd-02.png',
+        '/images/cases/zapstand-lcd-03.png',
+        '/images/cases/zapstand-lcd-04.png',
+      ] },
       { id: 'piggy', name: 'Piggy', files: true },
       { id: 'kitty', name: 'Kitty', files: true },
       { id: 'bunny', name: 'Bunny', files: true },
@@ -139,7 +225,19 @@ export const cases = [
     anchor: 'zapbox-35',
     tag: 'ESP32-S3 3.5 inch',
     description: "The 'ZapBox!' for the Waveshare 3.5-inch touch display: the same single-part, four-screw pocket box scaled up for the larger screen, giving MicroPythonOS more room for the wallet display and QR codes while staying compact enough to travel.",
-    images: [],
+    // Renders of the print file with the display's real size and the app's own screen (sample payments)
+    images: [
+      '/images/cases/zapbox-35-01.jpg',
+      '/images/cases/zapbox-35-02.jpg',
+      '/images/cases/zapbox-35-03.jpg',
+      '/images/cases/zapbox-35-04.jpg',
+    ],
+    imageAlts: [
+      'Render of the P2 ZapBox! in pink, its 3.5-inch screen showing a balance, payments and a QR code',
+      'Render of the back of the P2 ZapBox!, with the camera opening, four screws and two yellow lightning bolts',
+      'Render of the P2 ZapBox! from the side, showing the three buttons and the USB-C port',
+      'Render of the P2 ZapBox! taken apart: the display, the button strip and the case',
+    ],
     specs: {
       board: 'Waveshare ESP32-S3 3.5inch Touch Display',
       displaySize: '3.5 inch',
@@ -351,13 +449,28 @@ export const cases = [
 ];
 
 // Generation is derived from the board: Classic = T5 e-paper, P1 = S3 2 inch,
-// P2 = S3 3.5 inch. It prefixes each title and is the top filter row.
-export const GENERATION = { 'ESP32-T5 2.13 inch': 'Classic', 'ESP32-S3 2 inch': 'P1', 'ESP32-S3 3.5 inch': 'P2' };
+// P2 = S3 3.5 inch, P3 = P4 4.3 inch. It prefixes each title and is the top filter row.
+export const GENERATION = { 'ESP32-T5 2.13 inch': 'Classic', 'ESP32-S3 2 inch': 'P1', 'ESP32-S3 3.5 inch': 'P2', 'ESP32-P4 4.3 inch': 'P3' };
 export const generationOf = (c) => GENERATION[c.tag] || 'Other';
 export const titleOf = (c) => `${generationOf(c)} ${c.name}`;
 // Headings used to get their anchor from the title text at runtime. Adding the
 // generation prefix would change those slugs, so cards without a pinned anchor
 // keep the slug of their plain name (e.g. #robotechy keeps working).
 export const slugOf = (t) => t.toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-{2,}/g, '-').replace(/^-+|-+$/g, '');
-// The heading's id on the Cases page, and so the card's link from the Market.
+// The heading's id on the Cases page, for links to a case.
 export const anchorOf = (c) => c.anchor || slugOf(c.name);
+// The whole card's id: the Market links here, so a visitor lands on the pictures, above the heading.
+export const cardIdOf = (c) => `${anchorOf(c)}-card`;
+
+// A card's editions (the ZapStand's designs): an edition's title and its pictures.
+export const editionTitleOf = (c, e) => `${titleOf(c)} · ${e.name}`;
+export const editionImagesOf = (e): string[] => e.images ?? [1, 2, 3, 4].map((n) => `/images/cases/zapstand-${e.id}-0${n}.jpg`);
+
+// The Market's cards: one per case, or one per edition on a case with editions, each linking to
+// its entry on the Cases page (opened on that edition).
+export const shelfCards = cases.flatMap((c) => c.editions
+  ? c.editions.map((e) => ({
+      c, edition: e.id, title: editionTitleOf(c, e), picture: editionImagesOf(e)[0], alt: undefined,
+      href: `/build/cases/?zapstand=${e.id}#${cardIdOf(c)}`,
+    }))
+  : [{ c, edition: undefined, title: titleOf(c), picture: c.images[0], alt: c.imageAlts?.[0], href: `/build/cases/#${cardIdOf(c)}` }]);

@@ -123,11 +123,18 @@ export const cases = [
     anchor: 'p1-zapstand',
     tag: 'ESP32-S3 2 inch',
     description: "The 'ZapStand' desk edition sits at a comfortable viewing angle on your desk or counter, keeping the screen easy to see and easy to tap. Its party trick is the swappable badge: printed inserts drop into a pocket on the front and can be changed in seconds - print your name, your favourite project's logo, or whatever you fancy, and show it off alongside your Piggy.",
+    // Four of the designs, until a chip is picked: then that design's own pictures (editions, below)
     images: [
       '/images/cases/zapstand-lcd-01.png',
-      '/images/cases/zapstand-lcd-02.png',
-      '/images/cases/zapstand-lcd-03.png',
-      '/images/cases/zapstand-lcd-04.png',
+      '/images/cases/zapstand-piggy-01.jpg',
+      '/images/cases/zapstand-kitty-01.jpg',
+      '/images/cases/zapstand-bunny-01.jpg',
+    ],
+    imageAlts: [
+      'P1 ZapStand Classic, a pink desk stand with a PIGGY badge',
+      'P1 ZapStand Piggy, a pink pig holding the screen and a PIGGY badge',
+      'P1 ZapStand Kitty, an orange cat holding the screen and a PIGGY badge',
+      'P1 ZapStand Bunny, a grey rabbit holding the screen and a PIGGY badge',
     ],
     specs: {
       board: 'Waveshare ESP32-S3 2inch Touch Display',
@@ -149,21 +156,26 @@ export const cases = [
     // assembly sheet (PDF) and the SATOSHI and Lightning Piggy badges, made by the badge maker
     // project.
     downloads: [
-      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Classic.zip', edition: 'classic' },
-      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Piggy.zip', edition: 'piggy' },
-      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Kitty.zip', edition: 'kitty' },
-      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Bunny.zip', edition: 'bunny' },
-      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Lion.zip', edition: 'lion' },
-      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Dino.zip', edition: 'dino' },
-      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Penguin.zip', edition: 'penguin' },
-      { label: 'Download Stand + badges', url: '/downloads/cases/P1 ZapStand_Chicken.zip', edition: 'chicken' },
+      { label: 'Download Classic + badges', url: '/downloads/cases/P1 ZapStand_Classic.zip', edition: 'classic' },
+      { label: 'Download Piggy + badges', url: '/downloads/cases/P1 ZapStand_Piggy.zip', edition: 'piggy' },
+      { label: 'Download Kitty + badges', url: '/downloads/cases/P1 ZapStand_Kitty.zip', edition: 'kitty' },
+      { label: 'Download Bunny + badges', url: '/downloads/cases/P1 ZapStand_Bunny.zip', edition: 'bunny' },
+      { label: 'Download Lion + badges', url: '/downloads/cases/P1 ZapStand_Lion.zip', edition: 'lion' },
+      { label: 'Download Dino + badges', url: '/downloads/cases/P1 ZapStand_Dino.zip', edition: 'dino' },
+      { label: 'Download Penguin + badges', url: '/downloads/cases/P1 ZapStand_Penguin.zip', edition: 'penguin' },
+      { label: 'Download Chicken + badges', url: '/downloads/cases/P1 ZapStand_Chicken.zip', edition: 'chicken' },
     ],
     // The same stand, board and badge slot in eight designs, as chips under the description: each
-    // switches the pictures (an animal's are images/cases/zapstand-<id>-01..04.jpg, rendered by the
-    // badge maker), the stand's download and the badge maker's stand. ?zapstand=<id> opens the
-    // card on an edition.
+    // switches the pictures (its images, or else images/cases/zapstand-<id>-01..04.jpg, rendered by
+    // the badge maker), the stand's download and the badge maker's stand. ?zapstand=<id> opens the
+    // card on an edition; the Market has a card for each, linked that way.
     editions: [
-      { id: 'classic', name: 'Classic', files: true },
+      { id: 'classic', name: 'Classic', files: true, images: [
+        '/images/cases/zapstand-lcd-01.png',
+        '/images/cases/zapstand-lcd-02.png',
+        '/images/cases/zapstand-lcd-03.png',
+        '/images/cases/zapstand-lcd-04.png',
+      ] },
       { id: 'piggy', name: 'Piggy', files: true },
       { id: 'kitty', name: 'Kitty', files: true },
       { id: 'bunny', name: 'Bunny', files: true },
@@ -433,5 +445,20 @@ export const titleOf = (c) => `${generationOf(c)} ${c.name}`;
 // generation prefix would change those slugs, so cards without a pinned anchor
 // keep the slug of their plain name (e.g. #robotechy keeps working).
 export const slugOf = (t) => t.toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-{2,}/g, '-').replace(/^-+|-+$/g, '');
-// The heading's id on the Cases page, and so the card's link from the Market.
+// The heading's id on the Cases page, for links to a case.
 export const anchorOf = (c) => c.anchor || slugOf(c.name);
+// The whole card's id: the Market links here, so a visitor lands on the pictures, above the heading.
+export const cardIdOf = (c) => `${anchorOf(c)}-card`;
+
+// A card's editions (the ZapStand's designs): an edition's title and its pictures.
+export const editionTitleOf = (c, e) => `${titleOf(c)} · ${e.name}`;
+export const editionImagesOf = (e): string[] => e.images ?? [1, 2, 3, 4].map((n) => `/images/cases/zapstand-${e.id}-0${n}.jpg`);
+
+// The Market's cards: one per case, or one per edition on a case with editions, each linking to
+// its entry on the Cases page (opened on that edition).
+export const shelfCards = cases.flatMap((c) => c.editions
+  ? c.editions.map((e) => ({
+      c, edition: e.id, title: editionTitleOf(c, e), picture: editionImagesOf(e)[0], alt: undefined,
+      href: `/build/cases/?zapstand=${e.id}#${cardIdOf(c)}`,
+    }))
+  : [{ c, edition: undefined, title: titleOf(c), picture: c.images[0], alt: c.imageAlts?.[0], href: `/build/cases/#${cardIdOf(c)}` }]);

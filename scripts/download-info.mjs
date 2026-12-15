@@ -14,7 +14,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { cases, titleOf, anchorOf } from '../src/data/cases.ts';
+import { cases, titleOf, anchorOf, editionTitleOf } from '../src/data/cases.ts';
 
 const PAID = '/downloads/cases/';
 const DIR = path.join('netlify', 'private', 'downloads', 'cases');
@@ -52,7 +52,7 @@ for (const c of cases) {
     // an edition is titled as the Cases page titles it: "P1 ZapStand · Lion"
     const edition = d.edition && (c.editions || []).find((e) => e.id === d.edition);
     const entry = {
-      title: edition ? `${titleOf(c)} · ${edition.name}` : titleOf(c),
+      title: edition ? editionTitleOf(c, edition) : titleOf(c),
       page: `${SITE}/build/cases/#${anchorOf(c)}`,
       creator: c.creator?.name || null,
       licence: c.licence?.name ? { name: c.licence.name, url: c.licence.url || null } : null,

@@ -83,7 +83,7 @@ const hasPrerender = views.length > 0;
   </div>
   <div
     id="market-vendors"
-    class={`${hasPrerender ? '' : 'hidden '}${showProducts ? 'space-y-8' : 'grid gap-6 sm:grid-cols-2'}`}
+    class={`${hasPrerender ? '' : 'hidden '}${showProducts ? 'space-y-8' : 'grid grid-cols-1 gap-6 sm:grid-cols-2'}`}
     set:html={prerenderHtml}
   />
   <div id="market-empty" class="text-center py-10 hidden">

@@ -15,14 +15,20 @@ const isDark = variant === 'dark';
       <input type="text" name="website" tabindex="-1" autocomplete="off" />
     </label>
   </div>
-  <div class="flex flex-col sm:flex-row gap-2">
+  <!--
+    The row wraps by its own width, not the viewport's: in a narrow column (such as the
+    footer) the button drops below the input instead of running off the page. The input
+    grows far faster than the button, so side by side the button keeps its natural width;
+    on a line of its own the button fills it.
+  -->
+  <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2">
     <input
       type="email"
       name="email"
       placeholder="Enter your email"
       required
       class:list={[
-        'flex-1 px-4 py-2.5 rounded-lg text-sm focus:outline-none focus:ring-2 transition-colors',
+        'min-w-0 flex-1 sm:flex-[999_1_12rem] px-4 py-2.5 rounded-lg text-sm focus:outline-none focus:ring-2 transition-colors',
         isDark
           ? 'bg-white/10 border border-white/20 text-white placeholder-gray-400 focus:ring-white/30 focus:border-white/40'
           : 'bg-white border border-gray-300 text-gray-900 placeholder-gray-500 focus:ring-pink/30 focus:border-pink'
@@ -31,7 +37,7 @@ const isDark = variant === 'dark';
     <button
       type="submit"
       class:list={[
-        'px-5 py-2.5 rounded-lg text-sm font-semibold transition-all focus:outline-none focus:ring-2 disabled:opacity-50 disabled:cursor-not-allowed',
+        'sm:flex-[1_0_auto] px-5 py-2.5 rounded-lg text-sm font-semibold transition-all focus:outline-none focus:ring-2 disabled:opacity-50 disabled:cursor-not-allowed',
         isDark
           ? 'bg-white text-gray-900 hover:bg-gray-100 focus:ring-white/50'
           : 'bg-pink text-white hover:bg-pink-dark focus:ring-pink/50'

@@ -953,7 +953,7 @@ async function afterPayment() {
         let email = "";
         try { email = sessionStorage.getItem("zapstand-badge-email") || ""; sessionStorage.removeItem("zapstand-badge-email"); } catch (e) { /* no thank-you line */ }
         const name = await saveBundle(s, bytes);
-        say(`Thank you! ${name} is saved` + (email ? `, and a receipt with a link to the stand is on its way to ${email}.` : "."));
+        say(`Thank you! ${name} is saved` + (email ? `, and a receipt with a link to the stand is on its way to ${email}. If you don’t see it, check your spam folder.` : "."));
         again.hidden = false;
         again.onclick = () => saveBundle(s, bytes).catch((e) => toast(e.message || String(e)));
       } catch (e) {

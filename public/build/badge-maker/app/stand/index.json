@@ -15,6 +15,7 @@
    "file": "P1 ZapStand_Classic.zip",
    "size": 364939,
    "pieces": 3,
+   "plates": 1,
    "sheet": "P1 ZapStand_Classic_Assembly.pdf",
    "min": 3.0
   }
@@ -33,8 +34,9 @@
   },
   "support": {
    "file": "P1 ZapStand_Piggy.zip",
-   "size": 3447993,
+   "size": 3462636,
    "pieces": 28,
+   "plates": 5,
    "sheet": "P1 ZapStand_Piggy_Assembly.pdf",
    "min": 3.0
   }
@@ -53,8 +55,9 @@
   },
   "support": {
    "file": "P1 ZapStand_Kitty.zip",
-   "size": 3256976,
+   "size": 3271714,
    "pieces": 26,
+   "plates": 5,
    "sheet": "P1 ZapStand_Kitty_Assembly.pdf",
    "min": 3.0
   }
@@ -73,8 +76,9 @@
   },
   "support": {
    "file": "P1 ZapStand_Bunny.zip",
-   "size": 3680402,
+   "size": 3695173,
    "pieces": 28,
+   "plates": 5,
    "sheet": "P1 ZapStand_Bunny_Assembly.pdf",
    "min": 3.0
   }
@@ -93,8 +97,9 @@
   },
   "support": {
    "file": "P1 ZapStand_Lion.zip",
-   "size": 4392721,
+   "size": 4400812,
    "pieces": 26,
+   "plates": 5,
    "sheet": "P1 ZapStand_Lion_Assembly.pdf",
    "min": 3.0
   }
@@ -113,8 +118,9 @@
   },
   "support": {
    "file": "P1 ZapStand_Dino.zip",
-   "size": 3569978,
+   "size": 3586335,
    "pieces": 28,
+   "plates": 5,
    "sheet": "P1 ZapStand_Dino_Assembly.pdf",
    "min": 3.0
   }
@@ -133,8 +139,9 @@
   },
   "support": {
    "file": "P1 ZapStand_Penguin.zip",
-   "size": 3022213,
+   "size": 3036662,
    "pieces": 24,
+   "plates": 6,
    "sheet": "P1 ZapStand_Penguin_Assembly.pdf",
    "min": 3.0
   }
@@ -153,8 +160,9 @@
   },
   "support": {
    "file": "P1 ZapStand_Chicken.zip",
-   "size": 3371889,
+   "size": 3385478,
    "pieces": 29,
+   "plates": 5,
    "sheet": "P1 ZapStand_Chicken_Assembly.pdf",
    "min": 3.0
   }

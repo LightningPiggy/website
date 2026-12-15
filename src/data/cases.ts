@@ -152,7 +152,7 @@ export const cases = [
     },
     creator: { name: 'Jake', url: 'https://njump.me/npub1a8us7vr738n7cvdxh0gdtnt5qzrk4qe3qklhmsrs45llq2k48agqjkrvn3' },
     licence: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
-    // One download per stand: a zip with the stand (a plain 3MF for any slicer), its README, its
+    // One download per stand: a zip with the stand (plain 3MFs for any slicer, one per colour), its README, its
     // assembly sheet (PDF) and the SATOSHI and Lightning Piggy badges, made by the badge maker
     // project.
     downloads: [

@@ -420,7 +420,7 @@ function stepStand(d) {
   pickStand(stands[(i + d + stands.length) % stands.length].id);
 }
 
-// The chosen stand's own print files: its pieces as a plain .3mf, with a README on printing them and its assembly sheet --
+// The chosen stand's own print files: its pieces as plain .3mf files, one per colour, with a README on printing them and its assembly sheet --
 // or, where a page offers them (on lightningpiggy.com, the Cases page), a link to that page.
 function standFilesUI() {
   const s = standEntry(), box = $("#stand-files");
@@ -432,7 +432,7 @@ function standFilesUI() {
   $("#stand-files-title").textContent = `ZapStand ${s.title}`;
   if (files) {
     const mb = files.size / 1e6;
-    info.textContent = `${files.pieces} pieces to print, ${mb < 1 ? "under 1" : mb.toFixed(0)} MB with the badges, ${files.sheet ? "a README on settings and colours, and an assembly sheet" : "and a README on settings and colours"}.`;
+    info.textContent = `${files.pieces} pieces to print${files.plates > 1 ? ` on ${files.plates} plates, one per colour` : ""}, ${mb < 1 ? "under 1" : mb.toFixed(0)} MB with the badges, ${files.sheet ? "a README on settings and colours, and an assembly sheet" : "and a README on settings and colours"}.`;
   } else {
     info.textContent = "Its print files aren’t up yet.";
   }
@@ -875,7 +875,7 @@ function downloadUI() {
       ? "your badge as a plain .3mf, each colour its own part named with its filament number (pick each part’s filament in your slicer and print with 0.2 mm layers), and as STL files, one per colour"
       : "your badge as a .3mf project for the printer you chose, each colour on its own filament: open it, check its settings and filaments, then slice and print";
   const files = s.support || s.download;
-  hint.textContent = `The ZapStand ${s.title} as a plain .3mf for any slicer, with a README on printing it, ${files && files.sheet ? "an assembly sheet, " : ""}and ${badge}, all in one zip.`
+  hint.textContent = `The ZapStand ${s.title} as ${files && files.plates > 1 ? "plain .3mf files for any slicer, one per colour," : "a plain .3mf for any slicer,"} with a README on printing it, ${files && files.sheet ? "an assembly sheet, " : ""}and ${badge}, all in one zip.`
     + (site ? ` A thank-you of $${s.support.min || 3} or more supports Lightning Piggy and unlocks the download.` : "");
 }
 

@@ -107,7 +107,7 @@
   },
   {
    "name": "cheek_L",
-   "colour": "#E8708F",
+   "colour": "#D9547A",
    "main": false,
    "points": 794,
    "positions": 405856,
@@ -117,7 +117,7 @@
   },
   {
    "name": "cheek_R",
-   "colour": "#E8708F",
+   "colour": "#D9547A",
    "main": false,
    "points": 792,
    "positions": 420160,
@@ -127,7 +127,7 @@
   },
   {
    "name": "nostril_L",
-   "colour": "#B83A5E",
+   "colour": "#D9547A",
    "main": false,
    "points": 980,
    "positions": 434460,
@@ -137,7 +137,7 @@
   },
   {
    "name": "nostril_R",
-   "colour": "#B83A5E",
+   "colour": "#D9547A",
    "main": false,
    "points": 980,
    "positions": 452076,

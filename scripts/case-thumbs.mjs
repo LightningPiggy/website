@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Writes a small WebP of each case's first picture, next to the original, for the cards on the
- * Market's cases shelf (/market/#cases): <picture>-720.webp, 720 pixels wide (about twice the
- * size a card shows it).
+ * Writes a small WebP of each case's first picture (on a case with editions, of each edition's),
+ * next to the original, for the cards on the Market's cases shelf (/market/#cases):
+ * <picture>-720.webp, 720 pixels wide (about twice the size a card shows it).
  *
  * Usage (from the repo root): node scripts/case-thumbs.mjs [--force]
  *
@@ -14,14 +14,13 @@
  */
 import sharp from 'sharp';
 import fs from 'node:fs';
-import { cases } from '../src/data/cases.ts';
+import { shelfCards } from '../src/data/cases.ts';
 import { thumbOf } from '../src/lib/caseThumbs.ts';
 
 const force = process.argv.includes('--force');
 
-for (const c of cases) {
-  const first = c.images[0];
-  if (!first) { console.log(`no picture: ${c.name}`); continue; }
+for (const { title, picture: first } of shelfCards) {
+  if (!first) { console.log(`no picture: ${title}`); continue; }
   const src = 'public' + first;
   const out = 'public' + thumbOf(first);
   if (!force && fs.existsSync(out)) { console.log(`skip ${out} (exists)`); continue; }

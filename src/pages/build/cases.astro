@@ -441,7 +441,7 @@ const soldAs = (c, edition) => {
         if (status === 'settled') {
           let email = ''; try { email = sessionStorage.getItem('dl-email') || ''; sessionStorage.removeItem('dl-email'); } catch {}
           txt.textContent = email
-            ? `Thank you! Your download of ${dl} is ready, and a receipt with the link is on its way to ${email}.`
+            ? `Thank you! Your download of ${dl} is ready, and a receipt with the link is on its way to ${email}. If you don't see it, check your spam folder.`
             : `Thank you! Your download of ${dl} is ready.`;
           // One payment covers every format: offer each one, and start the one they chose.
           const all = formats.length ? formats : [dl];

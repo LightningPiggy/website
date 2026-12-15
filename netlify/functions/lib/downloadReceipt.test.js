@@ -105,7 +105,7 @@ test('the build script describes every paid download, and nothing else', () => {
 });
 
 // Sends the receipts for fileId through btcpay-webhook with Resend stubbed, and returns the
-// buyer's email. Uses the download-info.json the build writes, as the deployed function does.
+// buyer's email as Resend gets it. Uses the download-info.json the build writes, as the deployed function does.
 async function buyerReceipt(fileId) {
   buildInfo();
   for (const m of ['./download-info.json', './downloadReceipt', '../btcpay-webhook']) delete require.cache[require.resolve(m)];
@@ -126,11 +126,15 @@ async function buyerReceipt(fileId) {
   }
   const buyer = sent.find((m) => m.to[0] === 'buyer@example.com');
   assert.ok(buyer, 'the buyer gets a receipt');
-  return buyer.html;
+  return buyer;
 }
 
 test('the receipt email names the design, its licence and its files', async () => {
-  const html = await buyerReceipt('robotechy-p1-piglet.zip');
+  const { html, subject, from, reply_to } = await buyerReceipt('robotechy-p1-piglet.zip');
+  assert.equal(subject, 'Thank you for supporting Lightning Piggy: P1 ROBOTECHY Piglet');
+  assert.ok(html.includes('Thank you for supporting Lightning Piggy'), 'the heading is the start of the subject');
+  assert.equal(from, 'Lightning Piggy <receipts@mail.lightningpiggy.com>');
+  assert.equal(reply_to, 'oink@lightningpiggy.com');
   assert.doesNotMatch(html, /CC BY-SA|plain 3MF that any slicer opens|badges for its slot/);
   assert.match(html, /Download P1 ROBOTECHY Piglet \(ZIP\)/);
   assert.match(html, />MIT<\/a> licence/);
@@ -141,7 +145,7 @@ test('the receipt email names the design, its licence and its files', async () =
 });
 
 test('an old file name gets its design\'s receipt, with no second link to the same file', async () => {
-  const html = await buyerReceipt('lightningpiggy-v2-zapstand.3mf');
+  const { html } = await buyerReceipt('lightningpiggy-v2-zapstand.3mf');
   assert.match(html, /Download P1 ZapStand · Classic \(ZIP\)/);
   assert.match(html, />CC BY-SA 4\.0<\/a> licence/);
   assert.doesNotMatch(html, /Also included/);

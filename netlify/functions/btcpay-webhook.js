@@ -35,6 +35,9 @@ function modelFormats(fileId) {
 const BTCPAY_URL = 'https://btcpay.lightningpiggy.com';
 const NOTIFICATION_EMAIL = 'oink@lightningpiggy.com';
 const FROM_EMAIL = 'Lightning Piggy <donations@mail.lightningpiggy.com>';
+// Receipts have an address of their own, not the newsletter's: bounces and spam reports on a
+// newsletter would otherwise count against the sender of every receipt.
+const RECEIPT_FROM = 'Lightning Piggy <receipts@mail.lightningpiggy.com>';
 
 const GITHUB_REPO = 'LightningPiggy/website';
 const SUPPORTERS_PATH = 'src/data/supporters.json';
@@ -159,7 +162,7 @@ async function sendDownloadReceipt(amount, currency, metadata, invoiceId) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + apiKey },
         // mail.lightningpiggy.com has no MX, so replies ("Just reply to this email") need reply_to.
-        body: JSON.stringify({ from: 'Lightning Piggy <newsletter@mail.lightningpiggy.com>', reply_to: 'oink@lightningpiggy.com', to: [to], subject, html }),
+        body: JSON.stringify({ from: RECEIPT_FROM, reply_to: 'oink@lightningpiggy.com', to: [to], subject, html }),
       });
       if (!res.ok) {
         let reason = '';
@@ -230,7 +233,8 @@ async function sendDownloadReceipt(amount, currency, metadata, invoiceId) {
       '</td></tr></table>',
       '</body></html>',
     ].join('\n');
-    await send('buyer', buyer, 'Thank you - your Lightning Piggy model file', html);
+    // The subject starts with the email's own heading, so searching for either finds it.
+    await send('buyer', buyer, 'Thank you for supporting Lightning Piggy: ' + details.title, html);
   }
   await send('owner', 'oink@lightningpiggy.com', 'Model download: ' + fileId + ' (' + '$' + amount + ' ' + currency + ')',
     '<p>' + escapeHtml(fileId) + (otherFormats.length ? ' (+ ' + otherFormats.map((f) => escapeHtml(fmtLabel(f))).join(', ') + ')' : '') + ' - ' + paid + (buyer ? ' - ' + escapeHtml(buyer) : ' - no email given') + '<br>Invoice ' + escapeHtml(invoiceId) + '</p>');

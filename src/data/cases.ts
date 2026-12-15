@@ -225,7 +225,19 @@ export const cases = [
     anchor: 'zapbox-35',
     tag: 'ESP32-S3 3.5 inch',
     description: "The 'ZapBox!' for the Waveshare 3.5-inch touch display: the same single-part, four-screw pocket box scaled up for the larger screen, giving MicroPythonOS more room for the wallet display and QR codes while staying compact enough to travel.",
-    images: [],
+    // Renders of the print file with the display's real size and the app's own screen (sample payments)
+    images: [
+      '/images/cases/zapbox-35-01.jpg',
+      '/images/cases/zapbox-35-02.jpg',
+      '/images/cases/zapbox-35-03.jpg',
+      '/images/cases/zapbox-35-04.jpg',
+    ],
+    imageAlts: [
+      'Render of the P2 ZapBox! in pink, its 3.5-inch screen showing a balance, payments and a QR code',
+      'Render of the back of the P2 ZapBox!, with the camera opening, four screws and two yellow lightning bolts',
+      'Render of the P2 ZapBox! from the side, showing the three buttons and the USB-C port',
+      'Render of the P2 ZapBox! taken apart: the display, the button strip and the case',
+    ],
     specs: {
       board: 'Waveshare ESP32-S3 3.5inch Touch Display',
       displaySize: '3.5 inch',

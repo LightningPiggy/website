@@ -11,7 +11,9 @@
     en: {
       title: "Lightning Piggy Quests", tagline: "Colour, puzzle and learn with the Lightning heroes. Every quest you finish earns a lightning bolt!",
       nym: "My nym", nymPh: "PinkPanther21", all: "All quests", next: "Next quest", prev: "Previous quest",
-      foot: "Nothing you do here leaves this browser: no accounts, no tracking. Your nym, bolts and drawings are saved only on this device.", privacy: "Privacy policy",
+      foot: "Nothing you do here leaves this browser: no accounts, no tracking. Your nym, bolts and drawings are saved only on this device.", privacy: "Privacy policy", clearAll: "Clear everything on this device",
+      clearAsk: "This deletes your nym, bolts, answers and drawings from this device, for good. Clear everything?",
+      clearYes: "Yes, clear it all", clearNo: "No, keep it",
       groups: {story: "The story", puzzles: "Puzzles", maths: "Sats maths", bitcoin: "Bitcoin & privacy", create: "Create & save"},
       bolts: (n, t) => `${n} of ${t} bolts`, right: "Yes, that's right!", tryAgain: "Not quite. Try again!", again: "Play again", check: "Check", reset: "Start over",
       certT: "Smart Saver Certificate", certBy: "Awarded to the Lightning Hero known as", certNo: "a mysterious hero with no nym",
@@ -22,7 +24,9 @@
     da: {
       title: "Lightning Piggy-opgaver", tagline: "Farvelæg, løs og lær med Lightning-heltene. Hver opgave, du klarer, giver et lyn!",
       nym: "Mit nym", nymPh: "LyserødPanter21", all: "Alle opgaver", next: "Næste opgave", prev: "Forrige opgave",
-      foot: "Intet af det, du laver her, forlader din browser: ingen konti, ingen sporing. Dit nym, dine lyn og tegninger gemmes kun på denne enhed.", privacy: "Privatlivspolitik",
+      foot: "Intet af det, du laver her, forlader din browser: ingen konti, ingen sporing. Dit nym, dine lyn og tegninger gemmes kun på denne enhed.", privacy: "Privatlivspolitik", clearAll: "Slet alt på denne enhed",
+      clearAsk: "Dette sletter dit nym, dine lyn, svar og tegninger fra denne enhed for altid. Vil du slette alt?",
+      clearYes: "Ja, slet alt", clearNo: "Nej, behold det",
       groups: {story: "Historien", puzzles: "Gåder", maths: "Sats-matematik", bitcoin: "Bitcoin og privatliv", create: "Skab og spar"},
       bolts: (n, t) => `${n} af ${t} lyn`, right: "Ja, det er rigtigt!", tryAgain: "Ikke helt. Prøv igen!", again: "Spil igen", check: "Tjek", reset: "Start forfra",
       certT: "Klog Sparer-diplom", certBy: "Gives til Lightning-helten kendt som", certNo: "en mystisk helt uden nym",
@@ -34,7 +38,9 @@
   LPQ.TEXT.de = {
       title: "Lightning Piggy-Abenteuer", tagline: "Ausmalen, rätseln und lernen mit den Lightning-Helden. Für jedes Abenteuer, das du schaffst, bekommst du einen Blitz!",
       nym: "Mein Nym", nymPh: "PinkerPanther21", all: "Alle Abenteuer", next: "Nächstes Abenteuer", prev: "Voriges Abenteuer",
-      foot: "Nichts, was du hier machst, verlässt deinen Browser: keine Konten, kein Tracking. Dein Nym, deine Blitze und Bilder werden nur auf diesem Gerät gespeichert.", privacy: "Datenschutzerklärung",
+      foot: "Nichts, was du hier machst, verlässt deinen Browser: keine Konten, kein Tracking. Dein Nym, deine Blitze und Bilder werden nur auf diesem Gerät gespeichert.", privacy: "Datenschutzerklärung", clearAll: "Alles auf diesem Gerät löschen",
+      clearAsk: "Damit werden dein Nym, deine Blitze, Antworten und Bilder für immer von diesem Gerät gelöscht. Alles löschen?",
+      clearYes: "Ja, alles löschen", clearNo: "Nein, behalten",
       groups: {story: "Die Geschichte", puzzles: "Rätsel", maths: "Sats-Mathe", bitcoin: "Bitcoin und Privatsphäre", create: "Gestalten und sparen"},
       bolts: (n, t) => `${n} von ${t} Blitzen`, right: "Ja, richtig!", tryAgain: "Nicht ganz. Versuch es noch mal!", again: "Noch mal spielen", check: "Prüfen", reset: "Von vorn",
       certT: "Kluger-Sparer-Urkunde", certBy: "Verliehen an den Lightning-Helden mit dem Nym", certNo: "ein geheimnisvoller Held ohne Nym",
@@ -45,7 +51,9 @@
   LPQ.TEXT.es = {
       title: "Misiones de Lightning Piggy", tagline: "Colorea, resuelve y aprende con los héroes Lightning. ¡Cada misión que completas te da un rayo!",
       nym: "Mi nym", nymPh: "PanteraRosa21", all: "Todas las misiones", next: "Siguiente misión", prev: "Misión anterior",
-      foot: "Nada de lo que haces aquí sale de tu navegador: sin cuentas y sin rastreo. Tu nym, tus rayos y tus dibujos se guardan solo en este dispositivo.", privacy: "Política de privacidad",
+      foot: "Nada de lo que haces aquí sale de tu navegador: sin cuentas y sin rastreo. Tu nym, tus rayos y tus dibujos se guardan solo en este dispositivo.", privacy: "Política de privacidad", clearAll: "Borrar todo de este dispositivo",
+      clearAsk: "Esto borra para siempre tu nym, tus rayos, tus respuestas y tus dibujos de este dispositivo. ¿Borrar todo?",
+      clearYes: "Sí, borrarlo todo", clearNo: "No, conservarlo",
       groups: {story: "La historia", puzzles: "Pasatiempos", maths: "Matemáticas con sats", bitcoin: "Bitcoin y privacidad", create: "Crea y ahorra"},
       bolts: (n, t) => `${n} de ${t} rayos`, right: "¡Sí, correcto!", tryAgain: "Casi. ¡Inténtalo otra vez!", again: "Jugar otra vez", check: "Comprobar", reset: "Empezar de nuevo",
       certT: "Diploma de Ahorrador Listo", certBy: "Otorgado al héroe Lightning conocido como", certNo: "un héroe misterioso sin nym",
@@ -88,7 +96,15 @@
   /* ---------- storage (one viewer's browser only) */
   const store = LPQ.store = {
     get(k, d) { try { const v = root.localStorage && root.localStorage.getItem("lpq-" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { root.localStorage && root.localStorage.setItem("lpq-" + k, JSON.stringify(v)); } catch (e) { /* storage may be blocked */ } }
+    set(k, v) { try { root.localStorage && root.localStorage.setItem("lpq-" + k, JSON.stringify(v)); } catch (e) { /* storage may be blocked */ } },
+    // everything the quests keep (all of it starts "lpq-"), for a shared computer
+    clear() {
+      try {
+        const ls = root.localStorage; if (!ls) return;
+        const keys = []; for (let i = 0; i < ls.length; i++) { const k = ls.key(i); if (k && k.startsWith("lpq-")) keys.push(k); }
+        keys.forEach(k => ls.removeItem(k));
+      } catch (e) { /* storage may be blocked */ }
+    }
   };
 
   /* ---------- state */
@@ -187,7 +203,8 @@
       const G = LPQ.TEXT[S.lang], [n, t] = LPQ.boltCount();
       doc.documentElement.lang = S.lang;
       $("#title").textContent = G.title; $("#tagline").textContent = G.tagline; $("#nymLabel").textContent = G.nym;
-      $("#nym").placeholder = G.nymPh; $("#foot").textContent = G.foot; $("#privacy").textContent = G.privacy;
+      $("#nym").placeholder = G.nymPh; $("#foot").textContent = G.foot; $("#privacy").textContent = G.privacy; $("#clearall").textContent = G.clearAll;
+      $("#clearq").textContent = G.clearAsk; $("#clearyes").textContent = G.clearYes; $("#clearno").textContent = G.clearNo;
       LPQ.LANGS.forEach(l => $("#lang-" + l).setAttribute("aria-pressed", S.lang === l));
       $("#boltcount").innerHTML = `${LPQ.boltSvg(true)}<span>${esc(G.bolts(n, t))}</span>`;
     }
@@ -257,6 +274,16 @@
       if (q && q.key && q.key(e, LPQ.ctx(q.id)) === true) LPQ.render();
     });
     LPQ.LANGS.forEach(l => $("#lang-" + l).addEventListener("click", () => { S.lang = l; store.set("lang", l); LPQ.render(); }));
+    // Clear everything, asked on the page (not a dialog, which some in-app browsers block): the storage, then the page
+    // again from the start, so nothing held in memory (a colouring) comes back
+    const fresh = () => root.location.replace(root.location.pathname + root.location.search), ask = $("#clearask");
+    $("#clearall").addEventListener("click", () => { ask.hidden = false; $("#clearno").focus(); });
+    $("#clearno").addEventListener("click", () => { ask.hidden = true; $("#clearall").focus(); });
+    $("#clearyes").addEventListener("click", () => { store.clear(); fresh(); });
+    // everything was cleared in another tab: start again here too, or this tab's progress would be saved back
+    root.addEventListener("storage", e => {
+      if (e.storageArea === root.localStorage && (e.key === null || (e.key.startsWith("lpq-") && e.newValue === null))) fresh();
+    });
     const start = d => {
       if (d && d.lang) { S.lang = d.lang; if (d.view && (d.view === "home" || LPQ.byId[d.view])) S.view = d.view; S.states = d.states || {}; }
       $("#nym").value = S.nym; LPQ.render();

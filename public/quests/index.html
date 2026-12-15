@@ -115,8 +115,10 @@ main{background:var(--soft);padding:28px 0 44px;min-height:60vh}
 .cert h2{color:var(--pink);font-size:clamp(32px,5vw,50px)}
 .nymbig{font-family:"Luckiest Guy",sans-serif;font-size:clamp(28px,4vw,40px);color:var(--purple);margin:10px 0}
 .cert img{height:100px;width:auto;margin:6px}
-footer{padding-block:20px 28px;font-size:15px;color:var(--muted)}
+footer.wrap{padding-block:20px 28px;font-size:15px;color:var(--muted)}
 footer a{color:var(--purple)}
+footer .linkbtn{background:none;border:0;padding:0;color:var(--purple);text-decoration:underline;font:inherit}
+#clearask:not([hidden]){display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px;color:var(--ink);font-weight:700}
 .noscript{padding:24px;font-weight:700}
 @media(max-width:860px){.panel{grid-template-columns:minmax(0,1fr)}.side{display:flex;align-items:center;gap:12px;text-align:left;order:-1;position:static}.side img{width:64px}.side p{margin:0;flex:1}.sidebolt .boltsvg{width:28px;height:36px}}
 @media(max-width:600px){.brand img{height:58px}.who input{width:100%}.who{width:100%}.qgrid{grid-template-columns:minmax(0,1fr)}.qcard{min-height:68px}}
@@ -136,7 +138,8 @@ footer a{color:var(--purple)}
   </div>
 </header>
 <main><div class="wrap" id="view"><noscript><p class="noscript">These quests need JavaScript.</p></noscript></div></main>
-<footer class="wrap"><span id="foot">Nothing you do here leaves this browser: no accounts, no tracking.</span> <a id="privacy" href="https://lightningpiggy.com/privacy/">Privacy policy</a> · <a href="https://lightningpiggy.com">lightningpiggy.com</a></footer>
+<footer class="wrap"><span id="foot">Nothing you do here leaves this browser: no accounts, no tracking.</span> <button type="button" id="clearall" class="linkbtn">Clear everything on this device</button> · <a id="privacy" href="https://lightningpiggy.com/privacy/">Privacy policy</a> · <a href="https://lightningpiggy.com">lightningpiggy.com</a>
+<div id="clearask" role="group" aria-labelledby="clearq" hidden><span id="clearq">This deletes your nym, bolts, answers and drawings from this device, for good. Clear everything?</span> <button type="button" id="clearyes" class="btn small">Yes, clear it all</button> <button type="button" id="clearno" class="btn small go">No, keep it</button></div></footer>
 <script src="core.js"></script>
 <!-- QUESTS:START (one script per quest, in any order; the map groups them) -->
 <script src="quests/story.js"></script>

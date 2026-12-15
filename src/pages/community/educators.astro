@@ -7,6 +7,7 @@ const activities = [
     // the intro video takes the photo's place; the four languages share one download button
     video: '/videos/lightning-piggy-activity-book.mp4',
     poster: '/videos/lightning-piggy-activity-book-poster.jpg',
+    captions: '/videos/lightning-piggy-activity-book.vtt',
     duration: '10–40 minutes a page',
     difficulty: 'Easy',
     venue: 'Classrooms, after-school clubs, workshops, and family fun at home.',
@@ -121,7 +122,7 @@ const difficultyColor = (d: string) => {
         {activities.map((activity, i) => (
           <div class="bg-white rounded-2xl border border-gray-200 hover:shadow-lg transition-shadow">
             {activity.video ? (
-              <video src={activity.video} poster={activity.poster} controls preload="none" playsinline class="w-full aspect-video bg-gray-900 rounded-t-2xl" aria-label={`${activity.title}: intro video`}></video>
+              <video src={activity.video} poster={activity.poster} controls preload="none" playsinline class="w-full aspect-video bg-gray-900 rounded-t-2xl" aria-label={`${activity.title}: intro video`}>{activity.captions && <track kind="captions" src={activity.captions} srclang="en" label="English" />}</video>
             ) : activity.image && (
               <img src={activity.image} alt={activity.title} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" class="w-full h-48 md:h-56 object-cover rounded-t-2xl" />
             )}

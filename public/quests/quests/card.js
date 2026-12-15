@@ -57,7 +57,7 @@
         idea: "Give me a nym idea", useNym: "Use my nym",
         colours: ["Pink", "Gold", "Purple", "Blue", "Green", "Orange", "Silver", "Red"],
         animals: ["Panther", "Piggy", "Owl", "Whale", "Bee", "Cat", "Llama", "Lion", "Penguin", "Squirrel"],
-        bgHead: "Card colour", bgNames: ["Sunny", "Ocean", "Night", "Candy", "White"],
+        bgHead: "Card colour", bgNames: ["Sunny", "Ocean", "Night", "Candyfloss", "White"],
         rules: "Designer rules: put your character on the RIGHT, so the balance on the left is easy to read. Use bold black outlines, big eyes and lots of colourful paint splatters!",
         padLabel: "Draw your wallet card here",
         padNote: "Each card colour has its own drawing. Clear starts again on a clean card.",

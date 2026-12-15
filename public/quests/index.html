@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lightning Piggy Quests</title>
-<meta name="description" content="Colour, puzzle and learn with the Lightning Piggy heroes: 31 free quests about saving, sats and Bitcoin for children aged 6 to 14, in English, Danish, German and Spanish. No accounts; progress stays on your device.">
-<meta name="claude:search" content="Online activity book for children with the Lightning Piggy heroes: colouring, mazes, sudoku, crossword, word search, secret codes, sats maths, a treasure map, privacy and Bitcoin quests, drawing and a savings tracker. Bright pink and gold quest map in English, Danish, German and Spanish where each finished quest earns a lightning bolt and a certificate. Progress stays in the browser.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<meta name="description" content="Colour, puzzle and learn with the Lightning Piggy heroes: 31 free quests about saving, sats and Bitcoin for smart savers aged 6 to 14, in English, Danish, German and Spanish. No accounts; progress stays on your device.">
 <style>
 /* the fonts are served with the page (fonts/), not fetched from a font service: nothing leaves the site */
 @font-face{font-family:"Luckiest Guy";src:url(fonts/LuckiestGuy-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
@@ -13,12 +15,6 @@
 @font-face{font-family:Andika;src:url(fonts/Andika-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
 </style>
 <style>
-/* VOICE occasion: a children's activity book come alive, bright and friendly, every answer explained like a good teacher
-   IDEA the Lightning Piggy activity book: a quest map of hero cards, bolts to collect, a certificate at the end
-   PICTURE on the map, the hero cards; inside a quest, the live exercise itself, large, with its hero beside it
-   COLOUR Lightning Piggy pink #FF2D95, purple #9B40FF, gold #FFD700 on white; deep plum at night
-   TYPE Luckiest Guy (the book's titles) + Andika (the book's body text, made for early readers)
-   LAYOUT pink header band with nym and bolts; map = groups of card grids; quest = panel with exercise left, hero right; stacks on phones */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1a1020);--panel:light-dark(#fff,#24162c);--soft:light-dark(#f4ebff,#2f1f3a);--gold-soft:light-dark(#fff6cc,#3a3016);--pink-soft:light-dark(#ffe6f3,#3a1830);--ink:light-dark(#1e1630,#f6eefc);--muted:light-dark(#5d5470,#c4b8d0);--line:light-dark(#1e1630,#a99bb8);--pink:#ff2d95;--purple:light-dark(#8a2be2,#b98cff);--gold:#ffd700;--good:light-dark(#1b8a3a,#6fdc8c);--good-bg:light-dark(#e3f7e8,#173322);--bad:light-dark(#c62828,#ff8a80);--bad-bg:light-dark(#fde7e7,#3a1a1a)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -140,7 +136,7 @@ footer a{color:var(--purple)}
   </div>
 </header>
 <main><div class="wrap" id="view"><noscript><p class="noscript">These quests need JavaScript.</p></noscript></div></main>
-<footer class="wrap"><span id="foot">Nothing you do here leaves this browser: no accounts, no tracking.</span> <a href="https://lightningpiggy.com">lightningpiggy.com</a></footer>
+<footer class="wrap"><span id="foot">Nothing you do here leaves this browser: no accounts, no tracking.</span> <a id="privacy" href="https://lightningpiggy.com/privacy/">Privacy policy</a> · <a href="https://lightningpiggy.com">lightningpiggy.com</a></footer>
 <script src="core.js"></script>
 <!-- QUESTS:START (one script per quest, in any order; the map groups them) -->
 <script src="quests/story.js"></script>

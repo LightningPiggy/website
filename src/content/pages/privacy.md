@@ -3,12 +3,12 @@ title: "Privacy Policy"
 slug: "privacy"
 description: "What personal data Lightning Piggy collects, publishes and shares, why, and the choices and rights you have."
 pubDate: 2026-06-26
-updatedDate: 2026-12-12
+updatedDate: 2026-12-15
 ---
 
-**Last updated: 12 December 2026**
+**Last updated: 15 December 2026**
 
-**What changed on 12 December 2026:** we added [Lightning Piggy Quests](/quests/), online activities for children. They need no account, nothing a child types or makes there is sent to us, and the page counts no visits. A child's nym, finished quests, chosen language, drawings and answers stay in their browser's local storage (see 6).
+**What changed on 15 December 2026:** we added [Lightning Piggy Quests](/quests/), online activities about saving, sats and Bitcoin. They need no account, nothing you type or make there is sent to us, and the page counts no visits. Your nym, finished quests, chosen language, answers and drawings stay in your browser's local storage (see 3i and 6).
 
 **What changed on 10 December 2026:** we now run our visitor statistics ourselves, with Umami on a server we manage in France, instead of using Umami Cloud in the United States. Invoice numbers, download keys, tokens and email addresses are taken out of page addresses before a visit is counted, and statistics are deleted after 13 months (see 2b, 6, 7, 8 and 9).
 
@@ -161,7 +161,7 @@ If you zap a hider or a player, your browser contacts **their** Lightning addres
 
 ### i) Tools that run in your browser
 
-Our QR code generators, Wi-Fi QR tool, serial monitor, firmware installer and ZapStand Badge Maker run entirely in your browser. What you type into them (including wallet connection strings and Wi-Fi passwords), the logos you add to a badge and what your Device sends back over USB are **not sent to us**. The firmware installer sends Wi-Fi details only to your Device, over its USB connection. The badge maker keeps your design in your browser between visits (see 6). Only its **Support & download** button contacts our server and our BTCPay Server, as described in 3d.
+Our QR code generators, Wi-Fi QR tool, serial monitor, firmware installer, ZapStand Badge Maker and Lightning Piggy Quests run entirely in your browser. What you type into them (including wallet connection strings and Wi-Fi passwords), the logos you add to a badge, what you draw and answer in the quests and what your Device sends back over USB are **not sent to us**. The firmware installer sends Wi-Fi details only to your Device, over its USB connection. The badge maker keeps your design in your browser between visits, and the quests keep your nym, finished quests, chosen language, answers and drawings there (see 6). Only the badge maker's **Support & download** button contacts our server and our BTCPay Server, as described in 3d.
 
 ### j) Emails and messages you send us
 
@@ -187,7 +187,7 @@ The Website's own pages (on lightningpiggy.com itself) do not set cookies. They 
 
 - **Session storage** holds your email address while you buy a case design download (see 3d), on the Cases page or in the badge maker (`zapstand-badge-email`). It is cleared once your payment is confirmed (in the badge maker, once your zip is saved), or when you close the tab.
 - **Local storage** in the ZapStand Badge Maker keeps your badge design (`zapstand-badge-v1`: its name, font, colours and stand, and any logo you added, up to about 400 KB) so that it is still there when you come back, and your choice of light or dark mode (`zapstand-badge-theme`, only if you change it). It never leaves your browser and stays until you clear this site's data in your browser settings.
-- **Local storage** in Lightning Piggy Quests (/quests/) keeps what a child does there, so it is still there when they come back: the nym they type (`lpq-nym`), which quests they have finished (`lpq-done`), the language they chose (`lpq-lang`), and each quest's own progress, answers and drawings (other keys starting `lpq-`). It never leaves the browser, and stays until you clear this site's data in your browser settings. The quests page doesn't load our Umami script.
+- **Local storage** in Lightning Piggy Quests (/quests/) keeps your progress, so that it is still there when you come back: the nym you type (`lpq-nym`), which quests you have finished (`lpq-done`), the language you chose (`lpq-lang`), and each quest's own progress, answers and drawings (other keys starting `lpq-`). It never leaves your browser and stays until you clear this site's data in your browser settings. The quests page doesn't load our Umami script.
 - Our Umami script checks local storage for a setting, `umami.disabled`, that switches the statistics off in your browser. It does not store anything there itself.
 
 Our BTCPay Server (btcpay.lightningpiggy.com), which also loads inside our point-of-sale and shop pages, may use cookies and local storage that it needs for checkout and for your shopping cart.

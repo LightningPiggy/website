@@ -11,7 +11,7 @@
     en: {
       title: "Lightning Piggy Quests", tagline: "Colour, puzzle and learn with the Lightning heroes. Every quest you finish earns a lightning bolt!",
       nym: "My nym", nymPh: "PinkPanther21", all: "All quests", next: "Next quest", prev: "Previous quest",
-      foot: "Nothing you do here leaves this browser: no accounts, no tracking. Your nym, bolts and drawings are saved only on this device.",
+      foot: "Nothing you do here leaves this browser: no accounts, no tracking. Your nym, bolts and drawings are saved only on this device.", privacy: "Privacy policy",
       groups: {story: "The story", puzzles: "Puzzles", maths: "Sats maths", bitcoin: "Bitcoin & privacy", create: "Create & save"},
       bolts: (n, t) => `${n} of ${t} bolts`, right: "Yes, that's right!", tryAgain: "Not quite. Try again!", again: "Play again", check: "Check", reset: "Start over",
       certT: "Smart Saver Certificate", certBy: "Awarded to the Lightning Hero known as", certNo: "a mysterious hero with no nym",
@@ -22,7 +22,7 @@
     da: {
       title: "Lightning Piggy-opgaver", tagline: "Farvelæg, løs og lær med Lightning-heltene. Hver opgave, du klarer, giver et lyn!",
       nym: "Mit nym", nymPh: "LyserødPanter21", all: "Alle opgaver", next: "Næste opgave", prev: "Forrige opgave",
-      foot: "Intet af det, du laver her, forlader din browser: ingen konti, ingen sporing. Dit nym, dine lyn og tegninger gemmes kun på denne enhed.",
+      foot: "Intet af det, du laver her, forlader din browser: ingen konti, ingen sporing. Dit nym, dine lyn og tegninger gemmes kun på denne enhed.", privacy: "Privatlivspolitik",
       groups: {story: "Historien", puzzles: "Gåder", maths: "Sats-matematik", bitcoin: "Bitcoin og privatliv", create: "Skab og spar"},
       bolts: (n, t) => `${n} af ${t} lyn`, right: "Ja, det er rigtigt!", tryAgain: "Ikke helt. Prøv igen!", again: "Spil igen", check: "Tjek", reset: "Start forfra",
       certT: "Klog Sparer-diplom", certBy: "Gives til Lightning-helten kendt som", certNo: "en mystisk helt uden nym",
@@ -34,7 +34,7 @@
   LPQ.TEXT.de = {
       title: "Lightning Piggy-Abenteuer", tagline: "Ausmalen, rätseln und lernen mit den Lightning-Helden. Für jedes Abenteuer, das du schaffst, bekommst du einen Blitz!",
       nym: "Mein Nym", nymPh: "PinkerPanther21", all: "Alle Abenteuer", next: "Nächstes Abenteuer", prev: "Voriges Abenteuer",
-      foot: "Nichts, was du hier machst, verlässt deinen Browser: keine Konten, kein Tracking. Dein Nym, deine Blitze und Bilder werden nur auf diesem Gerät gespeichert.",
+      foot: "Nichts, was du hier machst, verlässt deinen Browser: keine Konten, kein Tracking. Dein Nym, deine Blitze und Bilder werden nur auf diesem Gerät gespeichert.", privacy: "Datenschutzerklärung",
       groups: {story: "Die Geschichte", puzzles: "Rätsel", maths: "Sats-Mathe", bitcoin: "Bitcoin und Privatsphäre", create: "Gestalten und sparen"},
       bolts: (n, t) => `${n} von ${t} Blitzen`, right: "Ja, richtig!", tryAgain: "Nicht ganz. Versuch es noch mal!", again: "Noch mal spielen", check: "Prüfen", reset: "Von vorn",
       certT: "Kluger-Sparer-Urkunde", certBy: "Verliehen an den Lightning-Helden mit dem Nym", certNo: "ein geheimnisvoller Held ohne Nym",
@@ -45,7 +45,7 @@
   LPQ.TEXT.es = {
       title: "Misiones de Lightning Piggy", tagline: "Colorea, resuelve y aprende con los héroes Lightning. ¡Cada misión que completas te da un rayo!",
       nym: "Mi nym", nymPh: "PanteraRosa21", all: "Todas las misiones", next: "Siguiente misión", prev: "Misión anterior",
-      foot: "Nada de lo que haces aquí sale de tu navegador: sin cuentas y sin rastreo. Tu nym, tus rayos y tus dibujos se guardan solo en este dispositivo.",
+      foot: "Nada de lo que haces aquí sale de tu navegador: sin cuentas y sin rastreo. Tu nym, tus rayos y tus dibujos se guardan solo en este dispositivo.", privacy: "Política de privacidad",
       groups: {story: "La historia", puzzles: "Pasatiempos", maths: "Matemáticas con sats", bitcoin: "Bitcoin y privacidad", create: "Crea y ahorra"},
       bolts: (n, t) => `${n} de ${t} rayos`, right: "¡Sí, correcto!", tryAgain: "Casi. ¡Inténtalo otra vez!", again: "Jugar otra vez", check: "Comprobar", reset: "Empezar de nuevo",
       certT: "Diploma de Ahorrador Listo", certBy: "Otorgado al héroe Lightning conocido como", certNo: "un héroe misterioso sin nym",
@@ -180,8 +180,6 @@
     if (Array.isArray(S.done)) S.done = {}; /* progress saved by the first prototype */
     const fromHash = () => { const h = root.location.hash.slice(1); return LPQ.byId[h] ? h : "home"; };
     S.view = fromHash();
-    const hot = root.claude && root.claude.hot;
-    if (hot && hot.snapshot) hot.snapshot(() => ({lang: S.lang, view: S.view, states: S.states}));
     const css = LPQ.quests.filter(q => q.css).map(q => q.css).join("\n");
     if (css) { const st = doc.createElement("style"); st.textContent = css; doc.head.appendChild(st); }
 
@@ -189,7 +187,7 @@
       const G = LPQ.TEXT[S.lang], [n, t] = LPQ.boltCount();
       doc.documentElement.lang = S.lang;
       $("#title").textContent = G.title; $("#tagline").textContent = G.tagline; $("#nymLabel").textContent = G.nym;
-      $("#nym").placeholder = G.nymPh; $("#foot").textContent = G.foot;
+      $("#nym").placeholder = G.nymPh; $("#foot").textContent = G.foot; $("#privacy").textContent = G.privacy;
       LPQ.LANGS.forEach(l => $("#lang-" + l).setAttribute("aria-pressed", S.lang === l));
       $("#boltcount").innerHTML = `${LPQ.boltSvg(true)}<span>${esc(G.bolts(n, t))}</span>`;
     }
@@ -263,6 +261,6 @@
       if (d && d.lang) { S.lang = d.lang; if (d.view && (d.view === "home" || LPQ.byId[d.view])) S.view = d.view; S.states = d.states || {}; }
       $("#nym").value = S.nym; LPQ.render();
     };
-    if (hot && hot.ready) hot.ready(start); else start(hot && hot.data || {});
+    start({});
   };
 })(typeof window !== "undefined" ? window : globalThis);

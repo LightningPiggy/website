@@ -57,7 +57,7 @@ import LightningPaused from '../../components/ui/LightningPaused.astro';
         {sections.map((section) => (
           <a
             href={section.href}
-            class="group flex items-start gap-6 p-6 bg-white rounded-2xl border border-gray-200 hover:border-pink hover:shadow-lg transition-all"
+            class="group flex items-start gap-4 min-[360px]:gap-6 p-4 min-[360px]:p-6 bg-white rounded-2xl border border-gray-200 hover:border-pink hover:shadow-lg transition-all"
           >
             <div class="w-14 h-14 bg-pink-light/50 rounded-xl flex items-center justify-center text-pink flex-shrink-0 group-hover:bg-pink-light transition-colors">
               <Fragment set:html={section.icon} />
@@ -68,7 +68,7 @@ import LightningPaused from '../../components/ui/LightningPaused.astro';
               </h2>
               <p class="text-gray-600 mt-1">{section.description}</p>
             </div>
-            <svg class="w-6 h-6 text-gray-400 group-hover:text-pink transition-colors flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg class="hidden min-[360px]:block w-6 h-6 text-gray-400 group-hover:text-pink transition-colors flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
             </svg>
           </a>

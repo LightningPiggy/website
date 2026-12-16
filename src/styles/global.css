@@ -23,6 +23,11 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.2;
 }
 
+/* A long link or code in running text wraps instead of widening the page on phones */
+.prose {
+  overflow-wrap: break-word;
+}
+
 /* Links in prose content (exclude not-prose containers) */
 .prose a:where(:not(.not-prose *)) {
   color: #EC008C;
@@ -151,6 +156,14 @@ h1, h2, h3, h4, h5, h6 {
 
 :where(.prose) td:first-child:where(:not(.not-prose *)) {
   white-space: nowrap;
+}
+
+/* On the narrowest phones there is no room to keep the first column on one line */
+@media (max-width: 359px) {
+  :where(.prose) td:first-child:where(:not(.not-prose *)) {
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
 }
 
 :where(.prose) pre:where(:not(.not-prose *)) {

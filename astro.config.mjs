@@ -60,7 +60,7 @@ export default defineConfig({
     // Not in the sitemap: the newsletter confirm pages (only reached from
     // emails), /treasure/ (one client-rendered shell for every treasure) and
     // /pos/ (the team's till). All three are noindex too.
-    sitemap({ filter: (page) => !/\/(newsletter-confirm(ed)?|treasure|pos)\/?$/.test(page) }),
+    sitemap({ customPages: ['https://lightningpiggy.com/quests/'], filter: (page) => !/\/(newsletter-confirm(ed)?|treasure|pos)\/?$/.test(page) }),
     tailwind(),
     treasureDevRewrite(),
     launchAgentPortGuard(),

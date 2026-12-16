@@ -34,7 +34,7 @@
       let gap = Infinity;
       for (const b of placed) gap = Math.min(gap, Math.max(Math.abs(x - b[0]) - hw - b[2], Math.abs(y - b[1]) - hh - b[3]));
       for (const p of pts) gap = Math.min(gap, Math.max(Math.abs(x - p[0]) - hw, Math.abs(y - p[1]) - hh) - dotR);
-      for (let k = 0; k < n; k++) {   // the line the child will draw
+      for (let k = 0; k < n; k++) {   // the line the player will draw
         const a = pts[k], b = pts[(k + 1) % n], m = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 8);
         for (let t = 0; t <= m; t++) {
           const px = a[0] + (b[0] - a[0]) * t / m, py = a[1] + (b[1] - a[1]) * t / m;

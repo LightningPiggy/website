@@ -1,6 +1,20 @@
 /* Word Search (book pages "Word Search: Easy" and "Word Search: Brain-Buster"). New grid every time. */
 (function () {
   const ALL8 = [[1, 0], [0, 1], [1, 1], [-1, 0], [0, -1], [1, -1], [-1, -1], [-1, 1]];
+  // Rude and offensive words, in the four languages, that the letters of a grid must never spell, in any direction.
+  // Written in ROT13 (A is N, B is O...), so the words themselves aren't in the page. The printed book uses the same list.
+  const NEVER = ("ABAPR AHGGR AHQR ANMV ARTEB ARTRE AVT CBBC CBEA CBYYN CEVPX CHFFL CHGB CHGN CNGGRE CNRQB CNXV CRAQRWB " +
+    "CRAR CRAVF CREXRE CRQB CVAPUR CVF CVWN CVX CVZZRY ENCR EØI FCNFG FCNM FCVP FINAF FNH FPUJHPU FPURVF " +
+    "FPUYNZCR FRZRA FUVG FVQN FXVQ FYHG FYNT GHEQ GJNG GRGN GVG IBGMR IRETN JNAX JVPUF MBEEN NAHF NEFPU NEFR " +
+    "NFF OBBO OBYYR ONFGNEQ OVGPU PBAB PBBA PBPX PBWBA PENC PHAG PHYB PHZ PNOEBA PNPN PNTN PUBPUB PUVATN " +
+    "PUVAX QLXR QNZA QVPX SBGMR SBYYN SHPX SHX SNT SVFFR SVPX TBBX TRVY UBER UBZB UHER URVY UVGYRE WBQR XANYQ " +
+    "XARC XHFFR XNANXR XNPX XVXR XVYY XXX YBEG YHQRE ZBATB ZHFPUV ZHSS ZNEVPN ZNZBA ZVREQN")
+    .replace(/[A-Z]/g, c => String.fromCharCode((c.charCodeAt(0) - 52) % 26 + 65)).split(" ");
+  const spells = (g, w) => {
+    for (let y = 0; y < g.length; y++) for (let x = 0; x < g.length; x++) if (g[y][x] === w[0])
+      for (const [dx, dy] of ALL8) if ([...w].every((ch, i) => (g[y + dy * i] || [])[x + dx * i] === ch)) return true;
+    return false;
+  };
   function makeWS(words, n, dirs, filler, seed) {
     for (let attempt = 0; attempt < 80; attempt++) {
       const r = LPQ.rng(seed + attempt * 7919), g = Array.from({length: n}, () => Array(n).fill("")), placed = {};
@@ -19,6 +33,7 @@
       }
       if (!ok) continue;
       for (const row of g) for (let i = 0; i < n; i++) if (!row[i]) row[i] = filler[Math.floor(r() * filler.length)];
+      if (NEVER.some(w => spells(g, w))) continue;
       const count = w => { let c = 0; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) for (const [dx, dy] of ALL8) { if ([...w].every((ch, i) => (g[y + dy * i] || [])[x + dx * i] === ch)) c++; } return w === [...w].reverse().join("") ? c / 2 : c; };
       if (words.every(w => count(w) === 1)) return {g: g.map(r => r.join("")), placed, n};
     }
@@ -105,6 +120,7 @@
           if (!s.found.includes(w) && ((x === ax && y === ay && ex === bx && ey === by) || (x === bx && y === by && ex === ax && ey === ay))) s.found.push(w);
       } else return false;
     },
-    makeWS
+    makeWS,
+    never: NEVER
   });
 })();

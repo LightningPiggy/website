@@ -4,7 +4,7 @@
    Nothing here touches the DOM until LPQ.boot() runs, so quests can be tested in Node. */
 (function (root) {
   "use strict";
-  const LPQ = root.LPQ = {quests: [], byId: {}};
+  const LPQ = root.LPQ = {quests: [], byId: Object.create(null)};
 
   /* ---------- shared text */
   LPQ.TEXT = {
@@ -166,7 +166,7 @@
       const bg = pad.dataset.bg;
       const paintBg = () => { g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height); if (bg) { const im = new Image(); im.onload = () => g.drawImage(im, 0, 0, cv.width, cv.height); im.src = bg; } };
       const saved = store.get(key, null);
-      if (saved) { const im = new Image(); im.onload = () => g.drawImage(im, 0, 0); im.src = saved; } else paintBg();
+      if (typeof saved === "string" && saved.startsWith("data:image/")) { const im = new Image(); im.onload = () => g.drawImage(im, 0, 0); im.src = saved; } else paintBg();
       const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
       const persist = () => { try { store.set(key, cv.toDataURL("image/png")); } catch (e) { /* too big or blocked */ } };
       cv.addEventListener("pointerdown", e => { drawing = true; cv.setPointerCapture(e.pointerId); history.push(g.getImageData(0, 0, cv.width, cv.height)); if (history.length > 20) history.shift(); last = pos(e); dot(last); });
@@ -193,7 +193,8 @@
     S.lang = store.get("lang", LPQ.LANGS.includes(nav) ? nav : "en");
     if (!LPQ.LANGS.includes(S.lang)) S.lang = "en";
     S.nym = store.get("nym", ""); S.done = store.get("done", {});
-    if (Array.isArray(S.done)) S.done = {}; /* progress saved by the first prototype */
+    if (typeof S.nym !== "string") S.nym = "";
+    if (!S.done || typeof S.done !== "object" || Array.isArray(S.done)) S.done = {}; /* a list: saved by the first prototype */
     const fromHash = () => { const h = root.location.hash.slice(1); return LPQ.byId[h] ? h : "home"; };
     S.view = fromHash();
     const css = LPQ.quests.filter(q => q.css).map(q => q.css).join("\n");
@@ -232,7 +233,7 @@
       try { body = q.render(ctx); } catch (e) { body = `<p class="feedback bad">Error: ${esc(e.message)}</p>`; root.console.error(e); }
       const nx = all[(i + 1) % all.length], pv = all[(i - 1 + all.length) % all.length];
       return `<nav class="qnav"><a class="btn small" href="#home">← ${esc(G.all)}</a><span class="qnav-r"><a class="btn small" href="#${pv.id}" aria-label="${esc(G.prev)}">←</a><a class="btn small go" href="#${nx.id}">${esc(G.next)} →</a></span></nav>
-        <section class="panel" data-quest="${id}" aria-label="${esc((q.text[S.lang] || q.text.en).title)}"><div class="qmain">${body}</div>
+        <section class="panel" data-quest="${id}" tabindex="-1" aria-label="${esc((q.text[S.lang] || q.text.en).title)}"><div class="qmain">${body}</div>
         <aside class="side">${LPQ.heroImg(q.hero)}<p>${esc((q.text[S.lang] || q.text.en).side || "")}</p>${q.bolt ? `<div class="sidebolt${S.done[id] ? " on" : ""}">${LPQ.boltSvg(!!S.done[id])}</div>` : ""}</aside></section>`;
     }
     LPQ.render = () => {
@@ -248,6 +249,23 @@
       root.scrollTo(0, keepY);
     };
     LPQ.onAward = () => header();
+    // Rendering replaces the control that had the keyboard's focus. keepFocus(el) is called before it, and what it
+    // returns after it: that gives the focus to the same control again (by its id, or else by its data-* values and
+    // its place among equals), or else to the quest, unless the quest has put it somewhere itself.
+    const keepFocus = el => {
+      if (!el || !el.contains(doc.activeElement)) return () => {};
+      const key = e => JSON.stringify(Object.entries(e.dataset).sort());
+      const all = () => [...doc.querySelectorAll(".panel[data-quest] [data-act]")];
+      const id = el.id, k = key(el), act = el.dataset.act, n = all().filter(e => key(e) === k).indexOf(el);
+      const m = all().filter(e => e.dataset.act === act).indexOf(el);
+      return () => {
+        if (doc.activeElement !== doc.body) return;
+        const t = (id && doc.getElementById(id)) || all().filter(e => key(e) === k)[n] || all().filter(e => e.dataset.act === act)[m];
+        if (t) t.focus({preventScroll: true});
+        const p = doc.querySelector(".panel[data-quest]");
+        if (p && doc.activeElement === doc.body) p.focus({preventScroll: true});
+      };
+    };
     const go = view => { S.view = view; LPQ.render(); root.scrollTo(0, view === "home" ? 0 : Math.min(root.scrollY, ($("#view").offsetTop || 0) - 8)); };
     root.addEventListener("hashchange", () => go(fromHash()));
     doc.addEventListener("click", e => {
@@ -257,10 +275,12 @@
       if (!el || !panel) return;
       const q = LPQ.byId[panel.dataset.quest];
       if (!q.click) return;
+      const again = keepFocus(el);
       const r = q.click(el.dataset.act, el, LPQ.ctx(q.id));
       if (r !== false) LPQ.render();
       const f = el.dataset.focus || (r !== false && doc.querySelector(".panel [data-autofocus]") ? "[data-autofocus]" : null);
       if (f) { const t = doc.querySelector(".panel " + f); if (t) t.focus(); }
+      again();
     });
     doc.addEventListener("input", e => {
       if (e.target.id === "nym") { S.nym = e.target.value; store.set("nym", S.nym); const nb = doc.querySelector(".nymbig"); if (nb) nb.textContent = S.nym.trim() || LPQ.TEXT[S.lang].certNo; return; }
@@ -271,7 +291,9 @@
     doc.addEventListener("keydown", e => {
       const panel = e.target.closest && e.target.closest(".panel[data-quest]");
       const q = panel ? LPQ.byId[panel.dataset.quest] : S.view !== "home" ? LPQ.byId[S.view] : null;
-      if (q && q.key && q.key(e, LPQ.ctx(q.id)) === true) LPQ.render();
+      if (!q || !q.key) return;
+      const again = keepFocus(panel && e.target.closest("[data-act]"));
+      if (q.key(e, LPQ.ctx(q.id)) === true) { LPQ.render(); again(); }
     });
     LPQ.LANGS.forEach(l => $("#lang-" + l).addEventListener("click", () => { S.lang = l; store.set("lang", l); LPQ.render(); }));
     // Clear everything, asked on the page (not a dialog, which some in-app browsers block): the storage, then the page

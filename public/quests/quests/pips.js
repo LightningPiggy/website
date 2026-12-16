@@ -183,7 +183,7 @@
           ["c", "c) Ein Bitcoin-Wort ist wie 11 Münzwürfe. Wie viele Würfe sind 11 Wörter?", "11 x 11 = 121 Würfe. Das ergibt eine so riesige Zahl, dass niemand sie je erraten kann."]],
         mOk: "Ja, genau richtig!", mNo: "Noch nicht ganz. Probier weiter!",
         bit: "Echte Bitcoin-Seed-Wörter kommen aus einer Liste mit 2.048 Wörtern. Eins auszusuchen ist wie 11 Münzwürfe statt 4!",
-        fact: "Schon gewusst? Ein gut gemischtes Kartenspiel liegt fast sicher in einer Reihenfolge, die es noch nie gab! Riesige Zufallszahlen schützen Bitcoin-Schlüssel.",
+        fact: "Schon gewusst? Gut gemischte Karten liegen fast sicher in einer ganz neuen Reihenfolge! Riesige Zufallszahlen schützen Bitcoin-Schlüssel.",
         words: ["FERKEL", "BLITZ", "GELD", "EULE", "MOND", "ZAP", "EICHEL", "STURM", "LOCH", "KARTE", "KATZE", "HASE", "BAUM", "TOR", "STERN", "NUSS"]
       },
       es: {

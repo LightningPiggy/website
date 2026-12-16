@@ -1,6 +1,6 @@
 /* Who Finds the Block? (book page "Who Finds the Block?", a Bitcoin dice race)
    You and three heroes are miners. Every roll of two dice is one try; the first miner whose total is at or
-   under the target finds the block (ties: only the tied miners keep rolling until one wins alone). Between blocks the child sets the
+   under the target finds the block (ties: only the tied miners keep rolling until one wins alone). Between blocks the player sets the
    difficulty with the steady-pace rule, and after 5 blocks answers 3 questions. The bolt comes from
    finishing the race and answering the questions, never from winning a roll. */
 (function () {

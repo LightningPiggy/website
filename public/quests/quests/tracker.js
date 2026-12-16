@@ -1,6 +1,6 @@
 /* My Sats Savings Tracker (the book's "My Sats Savings Tracker" page, and the chore list
    from "Sats Maths: Chores for Sats").
-   The child picks a goal, colours in a jar of 20 coins as they save, and ticks chores that add sats.
+   The player picks a goal, colours in a jar of 20 coins as they save, and ticks chores that add sats.
    Pretend sats only: no wallet, no money. Everything is kept in this browser with ctx.save. */
 (function () {
   const STEPS = 20;

@@ -230,7 +230,7 @@
     status(p, s) {
       const keys = Object.keys(p.sol);
       const full = keys.every(k => s.typed[k] === p.sol[k]);
-      // the bolt needs the child to have typed at least half of the letters (not only pressed "Show a letter")
+      // the bolt needs the player to have typed at least half of the letters (not only pressed "Show a letter")
       return {wrong: keys.filter(k => s.typed[k] && s.typed[k] !== p.sol[k]).length, full, earned: full && s.revealed.length * 2 <= keys.length};
     },
     render(ctx) {

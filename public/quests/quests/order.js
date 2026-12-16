@@ -4,7 +4,7 @@
   const ORDER_SHOWN = [6, 1, 8, 3, 5, 2];
   const RIGHT = ORDER_SHOWN.slice().sort((a, b) => a - b);          // the story's own order
   const PIC = {1: "piggy", 2: "piggy", 3: "hodlnaut", 5: "craig", 6: "rabbit", 8: "torogoz"};
-  // the numbers a child writes in the book's boxes, top-left to bottom-right (as the book's answers give them)
+  // the numbers a reader writes in the book's boxes, top-left to bottom-right (as the book's answers give them)
   const bookAnswer = () => ORDER_SHOWN.map(si => RIGHT.indexOf(si) + 1);
   // the shuffled pile for a seed; seed 0 is the book's own layout. Never already in order.
   function deal(seed) {

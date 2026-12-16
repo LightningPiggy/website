@@ -208,7 +208,7 @@
       if (e.key === "Enter" && t && t.dataset && KINDS.includes(t.dataset.k) && t.tagName === "INPUT") {
         e.preventDefault();
         this.click("check", t, ctx);
-        ctx.s.focus = "#cf-" + t.dataset.k; // keep the cursor in the box the child was typing in
+        ctx.s.focus = "#cf-" + t.dataset.k; // keep the cursor in the box the player was typing in
         return true;
       }
     },

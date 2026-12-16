@@ -160,7 +160,7 @@
       }
     },
     // matched[i]: part i (L.parts order) is matched; sel: {k: "p"|"j", i}; miss: last wrong pair [part, row]
-    // nums[k]: the number (1-4) the child gave the box with L.flow[k], 0 = none yet.
+    // nums[k]: the number (1-4) the player gave the box with L.flow[k], 0 = none yet.
     // A tap gives the lowest free number; taking one back never changes the other boxes' numbers.
     init: () => ({matched: [false, false, false, false, false, false, false], sel: null, miss: null, last: null,
       nums: [0, 0, 0, 0], bad: [], checked: false, flowOk: false, needMsg: false}),
@@ -188,7 +188,7 @@
       const nums = s.nums.filter(Boolean).length;
       const steps = FLOW_SHOWN.map(k => {
         const n = s.nums[k], placed = n > 0;
-        // bad: boxes found wrong at the last check that the child has not changed yet (they stay red)
+        // bad: boxes found wrong at the last check that the player has not changed yet (they stay red)
         const cls = s.checked && placed ? (n === k + 1 ? " ok" : " no") : s.bad.includes(k) ? " no" : "";
         return `<button class="wk-b wk-step${placed ? " on" : ""}${cls}" data-act="step" data-k="${k}"${s.flowOk ? " aria-disabled=\"true\"" : ""}>
           <span class="wk-num">${placed ? n : ""}</span><span class="wk-txt">${esc(L.flow[k])}</span></button>`;

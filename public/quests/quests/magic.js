@@ -17,7 +17,7 @@
   // Read a typed number: 2016, 2,016, 2.016, 2 016; decimals 12.5 or 12,5. NaN if it is not a number.
   const parse = v => {
     let s = String(v == null ? "" : v).trim();
-    // a child may type the unit too: "6 blocks", "144 blokke", "144 Blöcke", "21.000.000 bitcoins, ¡ni uno más!"
+    // the unit may be typed too: "6 blocks", "144 blokke", "144 Blöcke", "21.000.000 bitcoins, ¡ni uno más!"
     if (/^\d[\d.,\s]*[a-zæøåäöüßñáéíóú][a-zæøåäöüßñáéíóú¡!,.\s]*$/i.test(s)) s = s.replace(/[\s.,]*[a-zæøåäöüßñáéíóú][a-zæøåäöüßñáéíóú¡!,.\s]*$/i, "");
     s = s.replace(/[\s ]/g, "");
     s = s.replace(/[.,!]+$/, "");   // "6." or "144!"
@@ -125,7 +125,7 @@
         notNumber: "Hmm, das sieht nicht wie eine Zahl aus. Nimm Ziffern, zum Beispiel 42.",
         progress: (n, m) => `${n} von ${m} Zauberzahlen gefunden`,
         allDone: "Du hast alle Zauberzahlen von Bitcoin gefunden!", allWhy: "Niemand bestimmt über sie: kein König, keine Bank, kein Präsident. Sie gelten für alle gleich.",
-        fact: "Schon gewusst? Ein gut gemischtes Kartenspiel liegt fast sicher in einer Reihenfolge, die es noch nie gab! Riesige Zufallszahlen schützen Bitcoin-Schlüssel."
+        fact: "Schon gewusst? Gut gemischte Karten liegen fast sicher in einer ganz neuen Reihenfolge! Riesige Zufallszahlen schützen Bitcoin-Schlüssel."
       },
       es: {
         title: "Números mágicos", sub: "Los números listos de Bitcoin", side: "Lightning Llama es tranquila y paciente, igual que el latido constante de Bitcoin. ¡Vamos a calcular juntos sus números mágicos!",

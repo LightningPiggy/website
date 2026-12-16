@@ -1,5 +1,5 @@
 /* Spot the Scam! (book page "Spot the Scam!"): Craig sends tricky messages in a phone chat.
-   The child taps Safe or Scam, picks the rule a scam breaks, and retries the ones that went wrong.
+   The player taps Safe or Scam, picks the rule a scam breaks, and retries the ones that went wrong.
    Every message: [sender nym, note ("" for none), message, scam 1/0, rule 1-5 (0 if safe), why]. */
 (function () {
   const RULE_COLOURS = ["#ff2d95", "#9b40ff", "#ff9f1c", "#2ea8ff", "#4caf50"];

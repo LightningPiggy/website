@@ -199,7 +199,7 @@
         for (const [g, keys] of GROUPS) {
           body += `<h3 class="sub">${esc(L.groups[g])}</h3><div class="mt-grid">${keys.map(k =>
             `<button class="mt-card${s.open === k ? " on" : ""}" data-act="open" data-k="${k}" aria-pressed="${s.open === k}">${ctx.img(`img/hero/${k}.webp`, "")}<span>${esc(names[k])}</span></button>`).join("")}</div>`;
-          // The big card opens right under its own group, so a child on a phone sees it next to where they tapped.
+          // The big card opens right under its own group, so on a phone it shows next to where it was tapped.
           if (keys.includes(s.open)) {
             const k = s.open;
             body += `<div class="mt-big" role="region" aria-label="${esc(names[k])}" tabindex="-1" data-autofocus>${ctx.img(`img/hero/${k}.webp`, names[k])}<div><h3>${esc(names[k])}</h3><p>${esc(L.facts[k])}</p><button class="btn small mt-close" data-act="close" data-focus='[data-act="open"][data-k="${k}"]'>${esc(L.close)}</button></div></div>`;

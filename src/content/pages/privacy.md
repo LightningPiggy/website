@@ -3,14 +3,14 @@ title: "Privacy Policy"
 slug: "privacy"
 description: "What personal data Lightning Piggy collects, publishes and shares, why, and the choices and rights you have."
 pubDate: 2026-06-26
-updatedDate: 2026-12-15
+updatedDate: 2026-12-16
 ---
 
-**Last updated: 15 December 2026**
+**Last updated: 16 December 2026**
+
+**What changed on 16 December 2026:** we added [Lightning Piggy Quests](/quests/), online activities about saving, sats and Bitcoin. They need no account, nothing you type or make there is sent to us, and the page counts no visits. Your nym, finished quests, chosen language, answers and drawings stay in your browser's local storage (see 3i and 6).
 
 **What changed on 15 December 2026:** our <oink@lightningpiggy.com> mailbox moved from Namecheap Private Email to Purelymail, a company based in the United States. We close the old mailbox once its emails have been copied across (see 3j, 7, 8 and 9).
-
-**What changed on 15 December 2026:** we added [Lightning Piggy Quests](/quests/), online activities about saving, sats and Bitcoin. They need no account, nothing you type or make there is sent to us, and the page counts no visits. Your nym, finished quests, chosen language, answers and drawings stay in your browser's local storage (see 3i and 6).
 
 **What changed on 10 December 2026:** we now run our visitor statistics ourselves, with Umami on a server we manage in France, instead of using Umami Cloud in the United States. Invoice numbers, download keys, tokens and email addresses are taken out of page addresses before a visit is counted, and statistics are deleted after 13 months (see 2b, 6, 7, 8 and 9).
 

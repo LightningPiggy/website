@@ -27,7 +27,7 @@
   const gradCss = g => `background:linear-gradient(135deg,${g[0]},${g[1]})`;
 
   LPQ.register({
-    id: "card", group: "create", hero: "toby", bolt: false,
+    id: "card", group: "create", hero: "penguin", bolt: false,
     css: `.cwpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:10px;margin:8px 0 6px}
 .cwpick button{display:flex;flex-direction:column;align-items:stretch;gap:6px;border:3px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);padding:6px;min-height:44px;font-weight:700;font-size:15px;line-height:1.2;text-align:center}
 .cwpick button[aria-pressed="true"]{border-color:var(--pink);outline:3px solid var(--pink);background:var(--pink-soft)}
@@ -47,11 +47,11 @@
 .cwname{max-width:420px}`,
     text: {
       en: {
-        title: "Wallet Card", sub: "Design your own wallet card", side: "Toby is ready for an adventure! He thinks every wallet deserves a card as bold as its owner.",
+        title: "Wallet Card", sub: "Design your own wallet card", side: "Lightning Penguin is ready for an adventure! He thinks every wallet deserves a card as bold as its owner.",
         h: "Design a Wallet Card",
-        lead: "In the Lightning Piggy phone app, every wallet gets its own card design, like the Bee, the Whale and the Wise Owl. Now it's your turn to be the designer!",
+        lead: "In the Lightning Piggy phone app, every wallet gets its own card design, like the Bee, the Whale and the Owl. Now it's your turn to be the designer!",
         s1: "1. Pick a card", s2: "2. Give your card a name", s3: "3. Your card",
-        names: ["The Bee", "The Whale", "The Wise Owl", "The Cat"], own: "Draw my own",
+        names: ["The Bee", "The Whale", "The Owl", "The Cat"], own: "Draw my own",
         nameLabel: "Card name", namePh: "My Wallet",
         nymTip: "A nym is a made-up name for the internet: no real name needed! Nym idea: colour + animal + lucky number, like PinkPanther21.",
         idea: "Give me a nym idea", useNym: "Use my nym",
@@ -72,11 +72,11 @@
         safe: "Showing your card design to friends is fine. But the card is not the key to your sats! A wallet's secret words (the seed phrase) never go on a card, in a drawing, or anywhere online. Keep them safe with a grown-up you trust."
       },
       da: {
-        title: "Tegnebogskort", sub: "Design dit eget tegnebogskort", side: "Toby er klar til eventyr! Han synes, at hver tegnebog fortjener et kort, der er lige så sejt som ejeren.",
+        title: "Tegnebogskort", sub: "Design dit eget tegnebogskort", side: "Lightning Penguin er klar til eventyr! Han synes, at hver tegnebog fortjener et kort, der er lige så sejt som ejeren.",
         h: "Design et tegnebogskort",
-        lead: "I Lightning Piggy-appen får hver tegnebog sit eget kortdesign, fx Bien, Hvalen og Den Kloge Ugle. Nu er det din tur til at være designer!",
+        lead: "I Lightning Piggy-appen får hver tegnebog sit eget kortdesign, fx Bien, Hvalen og Uglen. Nu er det din tur til at være designer!",
         s1: "1. Vælg et kort", s2: "2. Giv dit kort et navn", s3: "3. Dit kort",
-        names: ["Bien", "Hvalen", "Den Kloge Ugle", "Katten"], own: "Tegn mit eget",
+        names: ["Bien", "Hvalen", "Uglen", "Katten"], own: "Tegn mit eget",
         nameLabel: "Kortets navn", namePh: "Min tegnebog",
         nymTip: "Et nym er et opdigtet navn til internettet: intet rigtigt navn nødvendigt! Nym-idé: farve + dyr + lykketal, fx LyserødPanter21.",
         idea: "Giv mig en nym-idé", useNym: "Brug mit nym",
@@ -97,11 +97,11 @@
         safe: "Det er helt fint at vise dine venner dit kortdesign. Men kortet er ikke nøglen til dine sats! En tegnebogs hemmelige ord (seed-frasen) kommer aldrig på et kort, på en tegning eller på nettet. Pas godt på dem sammen med en voksen, du stoler på."
       },
       de: {
-        title: "Wallet-Karte", sub: "Gestalte deine eigene Wallet-Karte", side: "Toby ist bereit für ein Abenteuer! Er findet, jede Wallet verdient eine Karte, die so mutig ist wie ihr Besitzer.",
+        title: "Wallet-Karte", sub: "Gestalte deine eigene Wallet-Karte", side: "Lightning Penguin ist bereit für ein Abenteuer! Er findet, jede Wallet verdient eine Karte, die so mutig ist wie ihr Besitzer.",
         h: "Gestalte eine Wallet-Karte",
-        lead: "In der Lightning Piggy-App hat jede Wallet ihr eigenes Kartendesign, zum Beispiel die Biene, den Wal und die Weise Eule. Jetzt bist du der Designer!",
+        lead: "In der Lightning Piggy-App hat jede Wallet ihr eigenes Kartendesign, zum Beispiel die Biene, den Wal und die Eule. Jetzt bist du der Designer!",
         s1: "1. Wähle eine Karte", s2: "2. Gib deiner Karte einen Namen", s3: "3. Deine Karte",
-        names: ["Die Biene", "Der Wal", "Die Weise Eule", "Die Katze"], own: "Selbst malen",
+        names: ["Die Biene", "Der Wal", "Die Eule", "Die Katze"], own: "Selbst malen",
         nameLabel: "Name der Karte", namePh: "Meine Wallet",
         nymTip: "Ein Nym ist ein erfundener Name fürs Internet, kein echter Name! Nym-Idee: Farbe + Tier + Glückszahl, z. B. PinkPanther21.",
         idea: "Gib mir eine Nym-Idee", useNym: "Meinen Nym verwenden",
@@ -122,11 +122,11 @@
         safe: "Du darfst deinen Freunden dein Kartendesign gern zeigen. Aber die Karte ist nicht der Schlüssel zu deinen Sats! Die geheimen Wörter einer Wallet (die Seed-Phrase) kommen nie auf eine Karte, auf eine Zeichnung oder ins Internet. Bewahre sie zusammen mit einem Erwachsenen, dem du vertraust, sicher auf."
       },
       es: {
-        title: "Tarjeta de monedero", sub: "Diseña tu propia tarjeta de monedero", side: "¡Toby está listo para la aventura! Cree que cada monedero merece una tarjeta tan atrevida como su dueño.",
+        title: "Tarjeta de monedero", sub: "Diseña tu propia tarjeta de monedero", side: "¡Lightning Penguin está listo para la aventura! Cree que cada monedero merece una tarjeta tan atrevida como su dueño.",
         h: "Diseña una tarjeta de monedero",
-        lead: "En la app de Lightning Piggy, cada monedero tiene su propia tarjeta, como la Abeja, la Ballena y el Búho Sabio. ¡Ahora te toca a ti ser el diseñador!",
+        lead: "En la app de Lightning Piggy, cada monedero tiene su propia tarjeta, como la Abeja, la Ballena y el Búho. ¡Ahora te toca a ti ser el diseñador!",
         s1: "1. Elige una tarjeta", s2: "2. Ponle un nombre a tu tarjeta", s3: "3. Tu tarjeta",
-        names: ["La Abeja", "La Ballena", "El Búho Sabio", "El Gato"], own: "Dibujar la mía",
+        names: ["La Abeja", "La Ballena", "El Búho", "El Gato"], own: "Dibujar la mía",
         nameLabel: "Nombre de la tarjeta", namePh: "Mi monedero",
         nymTip: "Un nym es un nombre inventado para internet, ¡no tu nombre real! Idea de nym: color + animal + número de la suerte, como PanteraRosa21.",
         idea: "Dame una idea de nym", useNym: "Usar mi nym",

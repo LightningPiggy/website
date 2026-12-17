@@ -62,7 +62,7 @@
 
   const T = {
     en: {
-      title: "Piggy's Secret Seal", sub: "Real or fake? Check the seals", side: "Ubel Owl checks every seal very closely. Can you spot the copycats?",
+      title: "Piggy's Secret Seal", sub: "Real or fake? Check the seals", side: "Lightning Dog checks every seal very closely. Can you spot the copycats?",
       h: "Piggy's Secret Seal",
       lead: "Lightning Piggy has a secret stamp that only he owns. He never shows it and never shares it, just like a private key. But everyone has seen his seal print, just like a public key, so anyone can check a letter. Tricksters try to copy it!",
       pub: "Piggy's public seal print", onLetter: "Seal on this letter", ariaDots: "dots on spots", boltOk: "bolt the normal way", boltFlip: "bolt mirrored", q: "Did Piggy really send this letter?",
@@ -81,12 +81,12 @@
       letters: ["Dear Hodlnaut, thank you for the lightning headlight!", "Dear Satoshi, I loved your secret code puzzle!",
         "Dear White Rabbit, thank you for the map!", "Dear Torogoz, see you at sunrise for our flight home!",
         "Dear Hal, shall we write some code together on Saturday?", "Dear Lightning Squirrel, how many acorns have you saved?",
-        "Dear Lightning Llama, slow and steady saving wins!", "Dear Kiki, I saved 21 sats this week!"],
+        "Dear Lightning Llama, slow and steady saving wins!", "Dear Lightning Lion, I saved 21 sats this week!"],
       changed: [["Dear Torogoz, please send ", "10", "1,000", " sats to Craig."],
         ["Dear McPiggy, meet me at the ", "park", "ant nest", " at noon!"]],
       p2h: "Seal your own letter", p2lead: "Pick the words, then press your secret stamp on the letter.",
       signTpl: "Dear {a}, I will share {b} acorns with you!",
-      signA: ["Hodlnaut", "Kiki", "Toby", "Rufus"], signB: ["2", "5", "10", "100"],
+      signA: ["Hodlnaut", "Satoshi", "Torogoz", "Hal"], signB: ["2", "5", "10", "100"],
       wordA: "Who gets it?", wordB: "How many acorns?", seal: "Seal it with my secret stamp", yourSeal: "Your seal",
       craig: "Now pretend to be Craig the trickster: change one word in your sealed letter.",
       predictQ: "Craig changed a word. Will the seal still fit?", yes: "Yes, it still fits", no: "No, the check fails",
@@ -99,7 +99,7 @@
       newSeal: "Seal a new letter"
     },
     da: {
-      title: "Piggys hemmelige segl", sub: "Ægte eller falsk? Tjek seglene", side: "Ubel Owl tjekker hvert segl meget nøje. Kan du finde kopisterne?",
+      title: "Piggys hemmelige segl", sub: "Ægte eller falsk? Tjek seglene", side: "Lightning Dog tjekker hvert segl meget nøje. Kan du finde kopisterne?",
       h: "Piggys hemmelige segl",
       lead: "Lightning Piggy har et hemmeligt stempel, som kun han ejer. Han viser det aldrig og deler det aldrig, ligesom en privat nøgle. Men alle har set hans seglaftryk, ligesom en offentlig nøgle, så alle kan tjekke et brev. Snydere prøver at kopiere det!",
       pub: "Piggys offentlige seglaftryk", onLetter: "Seglet på dette brev", ariaDots: "prikker på pladserne", boltOk: "lynet vender rigtigt", boltFlip: "lynet er spejlvendt", q: "Har Piggy virkelig sendt dette brev?",
@@ -118,12 +118,12 @@
       letters: ["Kære Hodlnaut! Tak for lyn-pandelampen!", "Kære Satoshi! Jeg elskede din hemmelige kodegåde!",
         "Kære Hvide Kanin! Tak for kortet!", "Kære Torogoz! Vi ses ved solopgang til vores flyvetur hjem!",
         "Kære Hal! Skal vi skrive noget kode sammen på lørdag?", "Kære Lightning Squirrel! Hvor mange agern har du sparet?",
-        "Kære Lightning Llama! Langsom og stabil opsparing vinder!", "Kære Kiki! Jeg sparede 21 sats i denne uge!"],
+        "Kære Lightning Llama! Langsom og stabil opsparing vinder!", "Kære Lightning Lion! Jeg sparede 21 sats i denne uge!"],
       changed: [["Kære Torogoz! Send venligst ", "10", "1.000", " sats til Craig."],
         ["Kære McPiggy! Mød mig ved ", "parken", "myreboet", " klokken tolv!"]],
       p2h: "Forsegl dit eget brev", p2lead: "Vælg ordene, og tryk så dit hemmelige stempel på brevet.",
       signTpl: "Kære {a}! Jeg deler {b} agern med dig!",
-      signA: ["Hodlnaut", "Kiki", "Toby", "Rufus"], signB: ["2", "5", "10", "100"],
+      signA: ["Hodlnaut", "Satoshi", "Torogoz", "Hal"], signB: ["2", "5", "10", "100"],
       wordA: "Hvem får det?", wordB: "Hvor mange agern?", seal: "Forsegl med mit hemmelige stempel", yourSeal: "Dit segl",
       craig: "Lad nu som om, du er snyderen Craig: ændr ét ord i dit forseglede brev.",
       predictQ: "Craig har ændret et ord. Passer seglet stadig?", yes: "Ja, det passer stadig", no: "Nej, tjekket går galt",
@@ -136,7 +136,7 @@
       newSeal: "Forsegl et nyt brev"
     },
     de: {
-      title: "Piggys geheimes Siegel", sub: "Echt oder gefälscht? Prüf die Siegel", side: "Ubel Owl schaut sich jedes Siegel ganz genau an. Findest du die Fälschungen?",
+      title: "Piggys geheimes Siegel", sub: "Echt oder gefälscht? Prüf die Siegel", side: "Lightning Dog schaut sich jedes Siegel ganz genau an. Findest du die Fälschungen?",
       h: "Piggys geheimes Siegel",
       lead: "Lightning Piggy hat einen geheimen Stempel, den nur er besitzt. Er zeigt ihn nie und gibt ihn nie her, genau wie einen privaten Schlüssel. Aber alle kennen seinen Siegelabdruck, genau wie einen öffentlichen Schlüssel. So kann jeder einen Brief prüfen. Schwindler versuchen, das Siegel nachzumachen!",
       pub: "Piggys öffentlicher Abdruck", onLetter: "Siegel auf diesem Brief", ariaDots: "Punkte auf den Plätzen", boltOk: "Blitz richtig herum", boltFlip: "Blitz spiegelverkehrt", q: "Hat Piggy diesen Brief wirklich geschickt?",
@@ -155,12 +155,12 @@
       letters: ["Hallo Hodlnaut, danke für die Blitz-Stirnlampe!", "Hallo Satoshi, dein Geheimcode-Rätsel war toll!",
         "Hallo Weißes Kaninchen, danke für die Karte!", "Hallo Torogoz, wir sehen uns bei Sonnenaufgang zum Heimflug!",
         "Hallo Hal, wollen wir am Samstag zusammen Code schreiben?", "Hallo Lightning Squirrel, wie viele Eicheln hast du gespart?",
-        "Hallo Lightning Llama, langsam und stetig sparen gewinnt!", "Hallo Kiki, ich habe diese Woche 21 Sats gespart!"],
+        "Hallo Lightning Llama, langsam und stetig sparen gewinnt!", "Hallo Lightning Lion, ich habe diese Woche 21 Sats gespart!"],
       changed: [["Hallo Torogoz, bitte schick Craig ", "10", "1.000", " Sats."],
         ["Hallo McPiggy, triff mich um zwölf ", "im Park", "am Ameisennest", "!"]],
       p2h: "Siegel deinen eigenen Brief", p2lead: "Wähl die Wörter aus und drück dann deinen geheimen Stempel auf den Brief.",
       signTpl: "Hallo {a}, ich teile {b} Eicheln mit dir!",
-      signA: ["Hodlnaut", "Kiki", "Toby", "Rufus"], signB: ["2", "5", "10", "100"],
+      signA: ["Hodlnaut", "Satoshi", "Torogoz", "Hal"], signB: ["2", "5", "10", "100"],
       wordA: "Wer bekommt sie?", wordB: "Wie viele Eicheln?", seal: "Mit meinem geheimen Stempel siegeln", yourSeal: "Dein Siegel",
       craig: "Jetzt spielst du Craig, den Schwindler: Ändere ein Wort in deinem gesiegelten Brief.",
       predictQ: "Craig hat ein Wort geändert. Passt das Siegel noch?", yes: "Ja, es passt noch", no: "Nein, die Prüfung geht schief",
@@ -173,7 +173,7 @@
       newSeal: "Neuen Brief siegeln"
     },
     es: {
-      title: "El sello secreto de Piggy", sub: "¿Auténtica o falsa? Comprueba los sellos", side: "Ubel Owl revisa cada sello con mucho cuidado. ¿Encuentras las copias?",
+      title: "El sello secreto de Piggy", sub: "¿Auténtica o falsa? Comprueba los sellos", side: "Lightning Dog revisa cada sello con mucho cuidado. ¿Encuentras las copias?",
       h: "El sello secreto de Piggy",
       lead: "Lightning Piggy tiene un sello secreto que solo es suyo. Nunca lo enseña y nunca lo comparte, igual que una clave privada. Pero todo el mundo ha visto la huella de su sello, igual que una clave pública, así que cualquiera puede comprobar una carta. ¡Los tramposos intentan copiarla!",
       pub: "La huella pública de Piggy", onLetter: "El sello de esta carta", ariaDots: "puntos en las posiciones", boltOk: "rayo en su sentido normal", boltFlip: "rayo al revés", q: "¿De verdad envió Piggy esta carta?",
@@ -192,12 +192,12 @@
       letters: ["Hola, Hodlnaut: ¡gracias por la linterna frontal de rayo!", "Hola, Satoshi: ¡me encantó tu acertijo de código secreto!",
         "Hola, Conejo Blanco: ¡gracias por el mapa!", "Hola, Torogoz: ¡nos vemos al amanecer para volar a casa!",
         "Hola, Hal: ¿escribimos código juntos el sábado?", "Hola, Lightning Squirrel: ¿cuántas bellotas has ahorrado?",
-        "Hola, Lightning Llama: ¡ahorrar despacio y sin parar es lo que gana!", "Hola, Kiki: ¡esta semana he ahorrado 21 sats!"],
+        "Hola, Lightning Llama: ¡ahorrar despacio y sin parar es lo que gana!", "Hola, Lightning Lion: ¡esta semana he ahorrado 21 sats!"],
       changed: [["Hola, Torogoz: por favor, envía ", "10", "1.000", " sats a Craig."],
         ["Hola, McPiggy: nos vemos ", "en el parque", "en el hormiguero", " a mediodía."]],
       p2h: "Sella tu propia carta", p2lead: "Elige las palabras y luego pon tu sello secreto en la carta.",
       signTpl: "Hola, {a}: ¡compartiré {b} bellotas contigo!",
-      signA: ["Hodlnaut", "Kiki", "Toby", "Rufus"], signB: ["2", "5", "10", "100"],
+      signA: ["Hodlnaut", "Satoshi", "Torogoz", "Hal"], signB: ["2", "5", "10", "100"],
       wordA: "¿Para quién?", wordB: "¿Cuántas bellotas?", seal: "Sellar con mi sello secreto", yourSeal: "Tu sello",
       craig: "Ahora haz de Craig el tramposo: cambia una palabra de tu carta sellada.",
       predictQ: "Craig cambió una palabra. ¿Sigue encajando el sello?", yes: "Sí, sigue encajando", no: "No, la comprobación falla",
@@ -215,7 +215,7 @@
     secret: 1 + Math.floor(LPQ.rng(seed * 104729 + 3)() * 4094)});
 
   LPQ.register({
-    id: "seal", group: "bitcoin", hero: "ubel", bolt: true,
+    id: "seal", group: "bitcoin", hero: "dog", bolt: true,
     css: `.sl-pair{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:flex-start;margin:6px 0 12px}
 .sl-pair figure{margin:0;text-align:center;font-size:14px;font-weight:700;color:var(--purple);max-width:140px}
 .sl-pair figure figcaption{margin-top:4px}

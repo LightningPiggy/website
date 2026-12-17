@@ -3,7 +3,7 @@
    Each hero's colouring is kept in this browser only (ctx.save as a PNG data URL). */
 (function () {
   const KEYS = ["piggy", "hodlnaut", "schifty", "craig", "rabbit", "satoshi", "hal", "torogoz", "chicken", "dino", "dog", "badger",
-    "lion", "llama", "penguin", "squirrel", "kiki", "rufus", "toby", "ubel", "mcpiggy", "love"];
+    "lion", "llama", "penguin", "squirrel", "mcpiggy", "love"];
   const SIZES = [8, 18, 34];
   const UNDO_MAX = 20;
 
@@ -87,7 +87,7 @@
     schifty: "Schifty the golden monkey wanted to swap Piggy's light for a lump of rock. Piggy politely said: \"No, thank you!\"",
     craig: "Craig the rat sent Piggy the wrong way, towards the killer ants. You can still give him friendly colours!",
     rabbit: "The orange-eyed white rabbit knows every tunnel of the rabbit hole. She gave Piggy a map!",
-    satoshi: "Satoshi the wise owl writes code in the Chamber of Answers. Bitcoin's creator used the nym Satoshi Nakamoto, and to this day nobody knows who they really are!",
+    satoshi: "Satoshi the owl writes code in the Chamber of Answers. Bitcoin's creator used the nym Satoshi Nakamoto, and to this day nobody knows who they really are!",
     hal: "Hal the panther is a cypherpunk: someone who writes code to keep people private and free.",
     torogoz: "Torogoz is a real bird too! It's the national bird of El Salvador, and it led Piggy out to a new, free world.",
     chicken: "Cluck! The chicken is a hero of the Lightning Family.",
@@ -98,10 +98,6 @@
     llama: "Lightning Llama is calm and patient. Saving a little bit every week really adds up!",
     penguin: "Lightning Penguin was one of the very first heroes you could choose to show on a Lightning Piggy screen.",
     squirrel: "Squirrels save nuts for winter. That's saving!",
-    kiki: "Kiki is a friend from Ubel Owl Studios.",
-    rufus: "Rufus is Kiki's pal from Ubel Owl Studios.",
-    toby: "Toby is ready for an adventure!",
-    ubel: "Ubel Owl gives the studio its name.",
     mcpiggy: "McPiggy is Lightning Piggy in his work cap.",
     love: "Thank you for colouring, puzzling and learning with the Lightning heroes. We love you!"
   };
@@ -122,10 +118,6 @@
     llama: "Lightning Llama er rolig og tålmodig. At spare lidt op hver uge bliver til meget!",
     penguin: "Lightning Penguin var en af de allerførste helte, man kunne vælge at vise på skærmen på en Lightning Piggy.",
     squirrel: "Egern sparer nødder til vinteren. Det er at spare op!",
-    kiki: "Kiki er en ven fra Ubel Owl Studios.",
-    rufus: "Rufus er Kikis kammerat fra Ubel Owl Studios.",
-    toby: "Toby er klar til eventyr!",
-    ubel: "Ubel Owl har givet studiet sit navn.",
     mcpiggy: "McPiggy er Lightning Piggy med arbejdskasket på.",
     love: "Tak, fordi du farvelagde, løste opgaver og lærte sammen med Lightning-heltene. Vi elsker dig!"
   };
@@ -136,7 +128,7 @@
     schifty: "Der goldene Affe Schifty wollte Piggys Lampe gegen einen Steinklumpen tauschen. Piggy sagte höflich: „Nein, danke!“",
     craig: "Die Ratte Craig schickte Piggy in die falsche Richtung: zu den Killerameisen. Du kannst ihm trotzdem freundliche Farben geben!",
     rabbit: "Das Weiße Kaninchen mit den orangen Augen kennt jeden Tunnel im Kaninchenbau. Es gab Piggy eine Karte!",
-    satoshi: "Die weise Eule Satoshi schreibt Code in der Kammer der Antworten. Der Erfinder von Bitcoin nannte sich Satoshi Nakamoto, und bis heute weiß niemand, wer das wirklich ist!",
+    satoshi: "Die Eule Satoshi schreibt Code in der Kammer der Antworten. Der Erfinder von Bitcoin nannte sich Satoshi Nakamoto, und bis heute weiß niemand, wer das wirklich ist!",
     hal: "Der Panther Hal ist ein Cypherpunk: jemand, der Code schreibt, damit Menschen privat und frei bleiben.",
     torogoz: "Den Torogoz gibt es wirklich! Er ist der Nationalvogel von El Salvador und führte Piggy hinaus in eine neue, freie Welt.",
     chicken: "Gack! Das Huhn ist ein Held der Lightning-Familie.",
@@ -147,10 +139,6 @@
     llama: "Lightning Llama ist ruhig und geduldig. Wer jede Woche ein bisschen spart, hat bald eine Menge!",
     penguin: "Lightning Penguin war einer der allerersten Helden, die man auf dem Bildschirm eines Lightning Piggy zeigen konnte.",
     squirrel: "Eichhörnchen sammeln Nüsse für den Winter. Das ist Sparen!",
-    kiki: "Kiki ist eine Freundin von Ubel Owl Studios.",
-    rufus: "Rufus ist Kikis Kumpel von Ubel Owl Studios.",
-    toby: "Toby ist bereit für ein Abenteuer!",
-    ubel: "Ubel Owl hat dem Studio seinen Namen gegeben.",
     mcpiggy: "McPiggy ist Lightning Piggy mit Arbeitsmütze.",
     love: "Danke, dass du mit den Lightning-Helden gemalt, gerätselt und gelernt hast. Wir haben dich lieb!"
   };
@@ -160,7 +148,7 @@
     schifty: "El mono dorado Schifty quería cambiarle la luz a Piggy por una piedra. Piggy dijo con educación: «¡No, gracias!»",
     craig: "La rata Craig mandó a Piggy por el camino equivocado, hacia las hormigas asesinas. ¡Aun así puedes darle colores bonitos!",
     rabbit: "El Conejo Blanco, de ojos naranjas, conoce todos los túneles de la madriguera. ¡Le dio un mapa a Piggy!",
-    satoshi: "El sabio búho Satoshi escribe código en la Cámara de las Respuestas. El creador de Bitcoin usaba el nym Satoshi Nakamoto, ¡y hasta hoy nadie sabe quién es en realidad!",
+    satoshi: "El búho Satoshi escribe código en la Cámara de las Respuestas. El creador de Bitcoin usaba el nym Satoshi Nakamoto, ¡y hasta hoy nadie sabe quién es en realidad!",
     hal: "La pantera Hal es cypherpunk: alguien que escribe código para que la gente tenga privacidad y libertad.",
     torogoz: "¡El torogoz también es un pájaro de verdad! Es el ave nacional de El Salvador, y guio a Piggy hacia un mundo nuevo y libre.",
     chicken: "¡Cloc, cloc! La gallina es una heroína de la familia Lightning.",
@@ -171,10 +159,6 @@
     llama: "Lightning Llama es tranquila y paciente. ¡Ahorrar un poquito cada semana suma mucho!",
     penguin: "Lightning Penguin fue uno de los primeros héroes que se podían elegir para la pantalla de un Lightning Piggy.",
     squirrel: "Las ardillas guardan nueces para el invierno. ¡Eso es ahorrar!",
-    kiki: "Kiki es una amiga de Ubel Owl Studios.",
-    rufus: "Rufus es el compañero de Kiki en Ubel Owl Studios.",
-    toby: "¡Toby está listo para una aventura!",
-    ubel: "Ubel Owl le da nombre al estudio.",
     mcpiggy: "McPiggy es Lightning Piggy con su gorra de trabajo.",
     love: "Gracias por colorear, resolver y aprender con los héroes Lightning. ¡Te queremos!"
   };

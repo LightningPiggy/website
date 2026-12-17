@@ -6,7 +6,7 @@
 (function () {
   const ITEMS = ["acorn", "kite", "carrot", "ball", "banana", "fish", "rock", "apple", "flower", "book"];
   const POOL = ["squirrel", "rabbit", "dino", "schifty", "penguin", "hodlnaut", "lion", "llama", "chicken", "dog",
-    "badger", "torogoz", "satoshi", "hal", "kiki", "toby"];
+    "badger", "torogoz", "satoshi", "hal"];
   // the book's market, in the book's order
   const BOOK = {
     start: "acorn", goal: "kite", sats: 50, price: 30,

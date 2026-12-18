@@ -126,7 +126,7 @@ export const cases = [
     name: 'ZapStand',
     anchor: 'p1-zapstand',
     tag: 'ESP32-S3 2 inch',
-    description: "The 'ZapStand' desk edition sits at a comfortable viewing angle on your desk or counter, keeping the screen easy to see and easy to tap. Its party trick is the swappable badge: printed inserts drop into a pocket on the front and can be changed in seconds - print your name, your favourite project's logo, or whatever you fancy, and show it off alongside your Piggy.",
+    description: "The 'ZapStand' desk edition sits at a comfortable viewing angle on your desk or counter, keeping the screen easy to see and easy to tap. Its party trick is the swappable badge: a printed insert presses into a slot on the front, where small tabs hold it, and pushes back out through a window underneath, so you can change it in seconds - print your name, your favourite project's logo, or whatever you fancy, and show it off alongside your Piggy.",
     // Four of the designs, until a chip is picked: then that design's own pictures (editions, below)
     images: [
       '/images/cases/zapstand-lcd-01.png',

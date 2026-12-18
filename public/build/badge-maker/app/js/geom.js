@@ -233,6 +233,33 @@ export function extrude(paths, z0, z1, mesh = { v: [], t: [] }) {
   return mesh;
 }
 
+// A solid through a stack of outlines: levels [{z, ring: [[x, y], ...]}] from the bottom up, every ring
+// counter-clockwise with the same number of points, each point joined to its own on the next level.
+// Outline only (no holes) -> a closed mesh like extrude()'s.
+export function loft(levels) {
+  const mesh = { v: [], t: [] }, n = levels[0].ring.length;
+  for (const { z, ring } of levels) for (const [x, y] of ring) mesh.v.push(x, y, z);
+  const cap = (k, up) => {
+    const flat = levels[k].ring.flat(), tris = mend(earcut(flat, [], 2), flat, [n]);
+    for (let i = 0; i < tris.length; i += 3) {
+      let [a, b, c] = [tris[i], tris[i + 1], tris[i + 2]];
+      const cross = (flat[2 * b] - flat[2 * a]) * (flat[2 * c + 1] - flat[2 * a + 1])
+        - (flat[2 * b + 1] - flat[2 * a + 1]) * (flat[2 * c] - flat[2 * a]);
+      if ((cross < 0) === up) [b, c] = [c, b];
+      mesh.t.push(k * n + a, k * n + b, k * n + c);
+    }
+  };
+  cap(0, false);
+  cap(levels.length - 1, true);
+  for (let k = 0; k + 1 < levels.length; k++) {
+    for (let i = 0; i < n; i++) {
+      const a = k * n + i, b = k * n + ((i + 1) % n);
+      mesh.t.push(a, b, b + n, a, b + n, a + n);
+    }
+  }
+  return mesh;
+}
+
 // Volume in mm3 of a closed mesh (signed tetrahedra from the origin).
 export function meshVolume(mesh) {
   const v = mesh.v, t = mesh.t;

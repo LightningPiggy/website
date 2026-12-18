@@ -181,9 +181,13 @@ export function buildProject(printer, badges, opt) {
   }
   const matrix = [];
   for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) matrix.push(a === b ? "0" : flushVolume(opt.colours[a], opt.colours[b]));
-  // one n x n block per nozzle group, as many as the printer's own four-filament project holds
-  const blocks = Math.max(1, Math.round((printer.settings.flush_volumes_matrix || []).length / 16));
-  d.flush_volumes_matrix = Array.from({ length: blocks }, () => matrix).flat();
+  // one n x n block per nozzle, and its multiplier: a nozzle without them purges nothing, and Bambu Studio
+  // warns that colours may mix (the printer file's own four-filament project may hold fewer)
+  const nozzles = Math.max(1, (d.nozzle_volume_type || []).length);
+  d.flush_volumes_matrix = Array.from({ length: nozzles }, () => matrix).flat();
+  for (const key of ["flush_multiplier", "flush_multiplier_fast"]) {
+    if (Array.isArray(d[key]) && d[key].length) d[key] = Array.from({ length: nozzles }, (_, i) => d[key][i] ?? d[key][0]);
+  }
   d.filament_colour = opt.colours.slice();
   d.filament_type = Array(n).fill("PLA");
   d.enable_prime_tower = n > 1 ? "1" : "0";

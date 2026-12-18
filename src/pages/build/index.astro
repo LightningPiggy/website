@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../../components/ui/Button.astro';
+import SafetyNote from '../../components/ui/SafetyNote.astro';
 
 const helpResources = [
   {
@@ -151,6 +152,7 @@ const helpResources = [
         <p class="text-gray-600 mb-6 max-w-2xl mx-auto">
           Browse community-designed enclosures or create your own. 3D printable, laser-cut, or DIY options available.
         </p>
+        <SafetyNote short class="mb-6 justify-center" />
         <Button href="/build/cases/" variant="outline">
           Browse Cases →
         </Button>

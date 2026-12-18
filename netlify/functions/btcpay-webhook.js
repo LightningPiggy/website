@@ -221,6 +221,7 @@ async function sendDownloadReceipt(amount, currency, metadata, invoiceId) {
       '          <li style="margin-bottom:8px;">' + details.licence + '</li>',
       '          <li style="margin-bottom:8px;">' + details.files + '</li>',
       '          <li style="margin-bottom:8px;">' + details.pageNote + '</li>',
+      '          <li style="margin-bottom:8px;"><strong style="color:#111827;">Choking hazard: small parts.</strong> Cases are built with screws, buttons and little printed pieces. Please keep them, and any spares, away from children under 4. Printers get hot and printed edges can be sharp, so take care as you make it.</li>',
       '        </ul>',
       '        <p style="margin:0 0 16px 0;">Once your piggy is built, we would love to see it. Post a photo on Nostr tagging <a href="https://njump.me/npub1y2qcaseaspuwvjtyk4suswdhgselydc42ttlt0t2kzhnykne7s5swvaffq" style="color:#EC008C;">@LightningPiggy</a> or email it to <a href="mailto:oink@lightningpiggy.com" style="color:#EC008C;">oink@lightningpiggy.com</a>, and it may appear on our <a href="https://lightningpiggy.com/community/wild" style="color:#EC008C;">In the Wild</a> page.</p>',
       '        <p style="margin:0 0 24px 0;">Questions, or something not working? Just reply to this email, or find us on <a href="https://t.me/LightningPiggy" style="color:#EC008C;">Telegram</a>.</p>',

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LightningPaused from '../../components/ui/LightningPaused.astro';
+import SafetyNote from '../../components/ui/SafetyNote.astro';
 import { cases, generationOf, titleOf, anchorOf, cardIdOf, editionTitleOf, editionImagesOf } from '../../data/cases';
 import type { HwLink } from '../../data/cases';
 import { downloadGroups, fmtOf, minSupportFor } from '../../lib/caseDownloads';
@@ -68,6 +69,7 @@ const soldAs = (c, edition) => {
           Browse community-designed cases or create your own. 3D printable STL files,
           laser-cut templates, and DIY inspiration included.
         </p>
+        <SafetyNote also={['printing', 'edges', 'battery']} class="mt-6" />
       </header>
 
       <div class="mb-8 space-y-3" id="case-facets">
@@ -220,6 +222,9 @@ const soldAs = (c, edition) => {
                   )}
                 </div>
 
+                {/* On every card too: the Market and shared links open the page at a card, past the warning at the top */}
+                <SafetyNote short also={c.safety} class="mb-4" />
+
                 {/* Download links */}
                 <div class="flex flex-wrap gap-2">
                   {downloadGroups(c.downloads).map((g, _i, groups) => g.kind === 'paid' ? (
@@ -301,6 +306,7 @@ const soldAs = (c, edition) => {
       isn't a licence, it's a thank-you</span><span id="dl-no-licence" class="hidden">Paying is a thank-you</span>
       that supports Lightning Piggy and unlocks the download here.
     </p>
+    <SafetyNote short class="mb-4" />
     <div class="flex flex-wrap gap-2 mb-3" id="dl-amounts">
       <button type="button" data-amount="3" class="dl-amt px-4 py-2 rounded-full text-sm font-medium bg-gray-100 text-gray-700 hover:bg-gray-200">$3</button>
       <button type="button" data-amount="5" class="dl-amt px-4 py-2 rounded-full text-sm font-medium bg-gray-900 text-white">$5</button>

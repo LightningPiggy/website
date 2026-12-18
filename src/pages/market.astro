@@ -6,6 +6,7 @@ import NostrShop from '../components/market/NostrShop.astro';
 import NostrMarket from '../components/market/NostrMarket.astro';
 import Nip05Form from '../components/market/Nip05Form.astro';
 import CaseShelf from '../components/market/CaseShelf.astro';
+import SafetyNote from '../components/ui/SafetyNote.astro';
 import vendorsData from '../data/vendors.json';
 
 const { vendors = [] } = vendorsData;
@@ -81,6 +82,7 @@ import { LIGHTNING_PAUSED } from '../lib/lightning';
             Give your piggy a home. Case designs by Lightning Piggy and the community, to download and
             print at home, each with print notes and the parts you need.
           </p>
+          <SafetyNote short class="mt-3" />
         </div>
         <a href="/build/cases/" class="shrink-0 font-semibold text-pink hover:underline">All cases, with print notes →</a>
       </div>

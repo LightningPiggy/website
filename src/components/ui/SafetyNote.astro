@@ -1,0 +1,78 @@
+---
+// The safety note for making a piggy and its case. It always has the choking hazard warning: screws,
+// buttons and small printed pieces. One place, so every page says the same.
+// - `short`: the one-line warning, for a case's card, a dialog or a list.
+// - `also`: more warnings under it, where they apply (ALSO below): a case's own come from `safety` in
+//   src/data/cases.ts.
+// The build guides (src/content/guides/), the Piggy Pips page, the download receipt
+// (netlify/functions/btcpay-webhook.js) and the ZapStand downloads (their own repository) have theirs
+// in their own words: change those too.
+import type { Safety } from '../../data/cases';
+
+interface Props {
+  short?: boolean;
+  also?: Safety[];
+  class?: string;
+}
+
+const ALSO: Record<Safety, { title: string; text: string }> = {
+  printing: {
+    title: 'Hot printers.',
+    text: 'The nozzle and bed can burn. Let them cool before you touch them, and keep the room aired.',
+  },
+  edges: {
+    title: 'Sharp edges and blades.',
+    text: 'Supports and printed edges can cut. Trim away from your hands, and leave knives to an adult.',
+  },
+  solder: {
+    title: 'Soldering irons burn.',
+    text: 'This one needs a soldering iron. An adult should do that part, in an aired room, and let the metal cool before anyone touches it.',
+  },
+  battery: {
+    title: 'Batteries can catch fire.',
+    text: 'Before you connect a lithium battery, check the wires: red goes to plus (+), black to minus (-). Never use one that is swollen, bent or punctured, and unplug it if it gets hot.',
+  },
+  laser: {
+    title: 'Laser cutters are for trained adults.',
+    text: 'Wear the right eye protection, keep the fumes extracted, use plywood sold as safe for laser cutting, and never leave the machine running on its own.',
+  },
+  scissors: {
+    title: 'Scissors and craft knives.',
+    text: 'An adult should do the craft knife cuts, and stay close while anyone uses scissors.',
+  },
+};
+
+const { short = false, also = [], class: className = '' } = Astro.props;
+const ICON = 'M12 9v4m0 4h.01M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20.2h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z';
+---
+
+{short ? (
+  <div role="note" class:list={['flex items-start gap-1.5 text-sm text-gray-700', className]}>
+    <svg class="mt-0.5 h-4 w-4 shrink-0 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={ICON} />
+    </svg>
+    <div class="space-y-1">
+      <p><strong class="font-semibold">Choking hazard: small parts.</strong> Keep away from children under 4.</p>
+      {also.map((k) => <p><strong class="font-semibold">{ALSO[k].title}</strong>{' '}{ALSO[k].text}</p>)}
+    </div>
+  </div>
+) : (
+  <div role="note" class:list={['flex gap-3 rounded-xl border border-yellow bg-yellow-light/60 px-4 py-3 text-left text-sm text-gray-800', className]}>
+    <svg class="mt-0.5 h-5 w-5 shrink-0 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={ICON} />
+    </svg>
+    <div>
+      <p class="font-semibold text-gray-900">Choking hazard: small parts</p>
+      <p class="mt-0.5">
+        Cases are built with small parts, such as screws, buttons and little printed pieces. Keep them, and the USB
+        cable, away from children under 4. Put loose and spare pieces away when you finish, and if a piece comes loose
+        later, keep the piggy out of their reach until it's fixed.
+      </p>
+      {also.length > 0 && (
+        <ul class="mt-2 space-y-1">
+          {also.map((k) => <li><strong class="font-semibold text-gray-900">{ALSO[k].title}</strong>{' '}{ALSO[k].text}</li>)}
+        </ul>
+      )}
+    </div>
+  </div>
+)}

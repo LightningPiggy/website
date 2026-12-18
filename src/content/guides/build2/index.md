@@ -54,7 +54,7 @@ If you already have the board, follow these steps:
 ![ESP32-S3-Touch-LCD-2 board with its Boot and Reset buttons, USB-C port, charger and power LEDs, and optional camera module](./waveshare-esp32-s3-touch-controls-wide.png)
 *The ESP32-S3-Touch-LCD-2 board*
 
-💡 **IMPORTANT:** Improper assembly and/or the use of improper or faulty batteries can present a fire hazard. We recommend using only high quality LiPo rechargeable batteries. **Before** connecting a battery, check the connector is wired the right way round: the red wire must go to the positive "+" terminal on the board and the black wire to the negative "-" terminal. Battery connectors are not all wired the same way.
+💡 **IMPORTANT:** Improper assembly and/or the use of improper or faulty batteries can present a fire hazard. We recommend using only high quality LiPo rechargeable batteries. **Before** connecting a battery, check the connector is wired the right way round: the red wire must go to the positive "+" terminal on the board and the black wire to the negative "-" terminal. Battery connectors are not all wired the same way. Never use a battery that is swollen, bent or punctured.
 
 ### 2. Create a Wallet
 
@@ -135,6 +135,12 @@ Once saved, your piggy connects to your wallet and shows your balance, recent pa
 ### 5. Make a Case and Assemble the Parts
 
 Time to get creative! Build your very own Lightning Piggy case out of any material you wish to use, and assemble the parts.
+
+> ⚠️ **CHOKING HAZARD:** Cases are built with small parts, such as screws, buttons and little printed pieces. Keep them, and the USB cable, away from children under 4. Put loose and spare pieces away when you finish, and if a piece comes loose later, keep the piggy out of their reach until it's fixed.
+>
+> **Hot printers:** The nozzle and bed can burn. Let them cool before you touch them, and keep the room aired.
+>
+> **Sharp edges and blades:** Supports and printed edges can cut. Trim away from your hands, and leave knives to an adult.
 
 💡 **IMPORTANT:** If you've added a battery, neither the battery nor the board should get hot while it charges (when USB is plugged in). If either does, unplug it and check the battery and its wiring.
 

@@ -10,8 +10,14 @@
 //             out flat, with the plate's texture; 1.2 mm of a colour hides what is behind it.
 //   raised -- face up: a plain badge with the logo and name standing 1.2 mm proud of it.
 // Both use 0.2 mm layers, so every colour starts and ends on a layer boundary.
+//
+// The slot is 0.2 mm bigger than the badge each way, so on its own a badge is loose in it. Eight small
+// tabs on the badge's edges, two a side, hold it: crush ribs that reach TABS.grip into the slot's
+// walls, give a little as the badge is pressed in and keep it centred. They are near the back, so they
+// stop short of the face and don't show, and slope at the back edge to lead the badge in. They are the
+// same on every badge, whatever its style and thickness, and wear on the badge, not on the stand.
 
-import { SCALE, union, diff, intersect, offset, tidy, area, bounds, map, roundedRect, thinParts, extrude, meshVolume } from "./geom.js";
+import { SCALE, union, diff, intersect, offset, tidy, area, bounds, map, roundedRect, thinParts, extrude, loft, meshVolume } from "./geom.js";
 import { textShape } from "./text.js";
 
 export const BADGE = {
@@ -26,7 +32,43 @@ export const BADGE = {
   thicknesses: [3.6, 4.6, 5.6],
 };
 
+export const TABS = {
+  long: [-15, 15], short: [-2.5, 2.5],   // their middles along the long and the short edges, mm
+  base: 1.8, tip: 1.0,              // a tab's width at the badge's edge and at its tip
+  clear: 0.1,                       // the gap round the badge in its slot (50.4 x 12.4 mm)
+  grip: 0.1,                        // how far a tab reaches past that, into the slot's wall
+  // height above the badge's back, and how far out the tab is there (of its full reach): all of it
+  // within the back of the thinnest flush badge (3.6 mm less the 1.2 mm face)
+  shape: [[0.2, 0], [0.7, 1], [2.1, 1], [2.4, 0]],
+};
+
 const S = SCALE;
+
+// The badge's outline in mm, counter-clockwise, with its tabs `reach` mm out (0: the plain outline, the
+// tabs' points on it, so that outlines of any reach match point for point)
+function tabbed(reach) {
+  const { w, h, r } = BADGE, [pts] = roundedRect(w, h, r), n = pts.length / 4;
+  const arc = (k) => pts.slice(k * n, (k + 1) * n).map((p) => [p.X / S, p.Y / S]);
+  const b = TABS.base / 2, t = TABS.tip / 2;
+  // a tab at `at` along an edge that runs in direction (dx, dy) and faces (nx, ny), `half` from the middle
+  const tab = (at, dx, dy, nx, ny, half) => [[-b, 0], [-t, reach], [t, reach], [b, 0]]
+    .map(([s, o]) => [(at + s) * dx + (half + o) * nx, (at + s) * dy + (half + o) * ny]);
+  return [
+    ...arc(0), ...TABS.long.flatMap((x) => tab(x, -1, 0, 0, 1, h / 2)),
+    ...arc(1), ...TABS.short.flatMap((y) => tab(y, 0, -1, -1, 0, w / 2)),
+    ...arc(2), ...TABS.long.flatMap((x) => tab(x, 1, 0, 0, -1, h / 2)),
+    ...arc(3), ...TABS.short.flatMap((y) => tab(y, 0, 1, 1, 0, w / 2)),
+  ];
+}
+
+// The plain part of a badge, with its tabs: `depth` mm of it from the back. Seen as it prints: back
+// down from z 0, or (up) back up with the back at z = top
+function body(depth, up = false, top = depth) {
+  const full = TABS.clear + TABS.grip;
+  const levels = [[0, 0], ...TABS.shape, [depth, 0]].filter(([z], i, all) => !i || z > all[i - 1][0] + 1e-9)
+    .map(([z, k]) => ({ z: up ? top - z : z, ring: tabbed(k * full) }));
+  return loft(up ? levels.reverse() : levels);
+}
 
 // The design -> {outline, colours: [{fil, paths, roles}], face, items, thin, place, notes}. Shapes in
 // Clipper units, mm * SCALE, centred on the badge, y up, seen from the front. Filaments are
@@ -197,13 +239,13 @@ export function parts(design, comp, slots, label = (f) => f) {
     // face down: mirror left-right so the face reads right way round from the front
     const flip = (p) => map(p, (x, y) => [-x, y]);
     out.push({ name: "Face", role: "badge", mesh: extrude(flip(comp.face), 0, BADGE.inlay), extruder: ex(design.badge) });
-    out.push({ name: "Back", role: "badge", mesh: extrude(flip(comp.outline), BADGE.inlay, T), extruder: ex(design.badge) });
+    out.push({ name: "Back", role: "badge", mesh: body(T - BADGE.inlay, true, T), extruder: ex(design.badge) });
     for (const c of comp.colours) {
       out.push({ name: partName(c, label), role: partRole(c), mesh: extrude(flip(c.paths), 0, BADGE.inlay), extruder: ex(c.fil) });
     }
     return { parts: out, top: T };
   }
-  out.push({ name: "Badge", role: "badge", mesh: extrude(comp.outline, 0, T), extruder: ex(design.badge) });
+  out.push({ name: "Badge", role: "badge", mesh: body(T), extruder: ex(design.badge) });
   for (const c of comp.colours) {
     out.push({ name: partName(c, label), role: partRole(c), mesh: extrude(c.paths, T, T + BADGE.relief), extruder: ex(c.fil) });
   }
@@ -219,11 +261,14 @@ function partName(c, label) {
 }
 
 // The volumes must add up: the colours of a flush face fill the face exactly, so the face
-// plus the colours is the whole outline's 1.2 mm.
+// plus the colours is the whole outline's 1.2 mm, and the tabs come on top.
 export function checkParts(design, built) {
   const total = built.parts.reduce((s, p) => s + meshVolume(p.mesh), 0);
   const plate = area(roundedRect(BADGE.w, BADGE.h, BADGE.r)) / (S * S);
-  const expect = design.style === "flush" ? plate * design.thickness : null;
+  const full = TABS.clear + TABS.grip, width = (z) => (TABS.base + TABS.tip) / 2 * full * z;
+  const tabs = 2 * (TABS.long.length + TABS.short.length) * TABS.shape.slice(1)
+    .reduce((s, [z, k], i) => s + width(z - TABS.shape[i][0]) * (k + TABS.shape[i][1]) / 2, 0);
+  const expect = design.style === "flush" ? plate * design.thickness + tabs : null;
   for (const p of built.parts) {
     if (!(meshVolume(p.mesh) > 0)) throw new Error(`The ${p.name} part came out empty or inside out.`);
   }

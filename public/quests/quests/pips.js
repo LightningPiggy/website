@@ -35,7 +35,7 @@
   const in100 = p => Math.round(p * 100);
 
   LPQ.register({
-    id: "pips", group: "bitcoin", hero: "kiki", bolt: true,
+    id: "pips", group: "bitcoin", hero: "chicken", bolt: true,
     css: `.pp-flipbtns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:10px 0}
 .pp-flipbtns .btn{min-height:60px;font-size:20px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:100%}
 .pp-flipbtns svg{width:30px;height:30px;flex:none}
@@ -70,7 +70,7 @@
 .pp-box2{border-top:2px dashed var(--line);margin-top:22px;padding-top:6px}`,
     text: {
       en: {
-        title: "Piggy Pips", sub: "Randomness lab: let the coin decide", side: "Kiki loves surprises. A Bitcoin key needs the best surprise of all: a number nobody can guess!",
+        title: "Piggy Pips", sub: "Randomness lab: let the coin decide", side: "Lightning Chicken loves surprises. A Bitcoin key needs the best surprise of all: a number nobody can guess!",
         h: "Piggy Pips: Randomness Lab",
         lead: "A Bitcoin key starts with a secret number that nobody can guess. At the Piggy Pips workshop, smart savers make one by drawing words from a bowl. Let's try with a coin!",
         why: "Why does randomness matter? A seed phrase (a wallet's secret words) must be picked by real chance. If a person chooses, they pick favourite words and patterns, and a clever thief can guess those. A coin has no favourites!",
@@ -109,7 +109,7 @@
         words: ["PIGGY", "BOLT", "COIN", "OWL", "MOON", "ZAP", "ACORN", "STORM", "HOLE", "MAP", "CAT", "RABBIT", "TREE", "KEY", "STAR", "NUT"]
       },
       da: {
-        title: "Piggy Pips", sub: "Tilfældighedslab: lad mønten bestemme", side: "Kiki elsker overraskelser. En Bitcoin-nøgle har brug for den bedste overraskelse af alle: et tal, som ingen kan gætte!",
+        title: "Piggy Pips", sub: "Tilfældighedslab: lad mønten bestemme", side: "Lightning Chicken elsker overraskelser. En Bitcoin-nøgle har brug for den bedste overraskelse af alle: et tal, som ingen kan gætte!",
         h: "Piggy Pips: Tilfældighedslab",
         lead: "En Bitcoin-nøgle starter med et hemmeligt tal, som ingen kan gætte. På Piggy Pips-workshoppen laver kloge sparere et ved at trække ord fra en skål. Lad os prøve med en mønt!",
         why: "Hvorfor er tilfældighed vigtig? En seed-frase (en tegnebogs hemmelige ord) skal vælges af ægte tilfældighed. Hvis et menneske vælger, tager det sine yndlingsord og mønstre, og en snu tyv kan gætte dem. En mønt har ingen favoritter!",
@@ -148,7 +148,7 @@
         words: ["GRIS", "LYN", "MØNT", "UGLE", "MÅNE", "ZAP", "AGERN", "STORM", "HUL", "KORT", "KAT", "KANIN", "TRÆ", "NØGLE", "SOL", "NØD"]
       },
       de: {
-        title: "Piggy Pips", sub: "Zufallslabor: Die Münze entscheidet", side: "Kiki liebt Überraschungen. Ein Bitcoin-Schlüssel braucht die beste Überraschung von allen: eine Zahl, die niemand erraten kann!",
+        title: "Piggy Pips", sub: "Zufallslabor: Die Münze entscheidet", side: "Lightning Chicken liebt Überraschungen. Ein Bitcoin-Schlüssel braucht die beste Überraschung von allen: eine Zahl, die niemand erraten kann!",
         h: "Piggy Pips: Zufallslabor",
         lead: "Ein Bitcoin-Schlüssel beginnt mit einer geheimen Zahl, die niemand erraten kann. Im Piggy-Pips-Workshop ziehen kluge Sparer dafür Wörter aus einer Schüssel. Probieren wir es mit einer Münze!",
         why: "Warum ist Zufall so wichtig? Eine Seed-Phrase (die Geheimwörter einer Wallet) muss vom echten Zufall ausgesucht werden. Wenn ein Mensch aussucht, nimmt er Lieblingswörter und Muster, und ein schlauer Dieb kann sie erraten. Eine Münze hat keine Lieblinge!",
@@ -187,7 +187,7 @@
         words: ["FERKEL", "BLITZ", "GELD", "EULE", "MOND", "ZAP", "EICHEL", "STURM", "LOCH", "KARTE", "KATZE", "HASE", "BAUM", "TOR", "STERN", "NUSS"]
       },
       es: {
-        title: "Piggy Pips", sub: "Laboratorio del azar: que decida la moneda", side: "A Kiki le encantan las sorpresas. Una clave de Bitcoin necesita la mejor sorpresa de todas: ¡un número que nadie puede adivinar!",
+        title: "Piggy Pips", sub: "Laboratorio del azar: que decida la moneda", side: "A Lightning Chicken le encantan las sorpresas. Una clave de Bitcoin necesita la mejor sorpresa de todas: ¡un número que nadie puede adivinar!",
         h: "Piggy Pips: laboratorio del azar",
         lead: "Una clave de Bitcoin empieza con un número secreto que nadie puede adivinar. En el taller Piggy Pips, los ahorradores listos crean uno sacando palabras de un cuenco. ¡Probemos con una moneda!",
         why: "¿Por qué importa el azar? Una frase semilla (las palabras secretas de un monedero) tiene que elegirla el azar de verdad. Si elige una persona, escoge sus palabras favoritas y sigue patrones, y un ladrón astuto puede adivinarlos. ¡Una moneda no tiene favoritos!",

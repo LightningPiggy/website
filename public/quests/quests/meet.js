@@ -1,15 +1,14 @@
 /* Meet the Heroes (book page "Meet the Lightning Heroes" + the facts on the hero colouring pages).
    A gallery of hero cards to read about, then a "Who is this?" game: 6 seeded rounds, 3 names each. */
 (function () {
-  // The book's three groups, in the book's order.
+  // The book's two groups, in the book's order.
   const GROUPS = [
     ["crew", ["piggy", "hodlnaut", "schifty", "craig", "rabbit", "satoshi", "hal", "torogoz"]],
-    ["family", ["chicken", "dino", "dog", "badger", "lion", "llama", "penguin", "squirrel"]],
-    ["friends", ["kiki", "rufus", "toby", "ubel", "mcpiggy", "love"]]
+    ["family", ["chicken", "dino", "dog", "badger", "lion", "llama", "penguin", "squirrel", "mcpiggy", "love"]]
   ];
   const KEYS = GROUPS.flatMap(g => g[1]);
-  // Heroes that look too alike to be fair wrong answers next to each other (three piggies, two owls).
-  const ALIKE = [["piggy", "mcpiggy", "love"], ["satoshi", "ubel"]];
+  // Heroes that look too alike to be fair wrong answers next to each other (three piggies).
+  const ALIKE = [["piggy", "mcpiggy", "love"]];
   const alike = (a, b) => ALIKE.some(g => g.includes(a) && g.includes(b));
   const ROUNDS = 6;
 
@@ -43,16 +42,16 @@
       en: {
         title: "Meet the Heroes", sub: "Who's who, and a guessing game", side: "Hodlnaut the space cat knows everyone in the rabbit hole. Come and say hello!",
         h: "Meet the Lightning Heroes", tabMeet: "Meet the heroes", tabGame: "Who is this?",
-        lead: "Every hero has a lightning bolt and a sign that says 21,000 sats. You can pick any of them to show on the screen of a real Lightning Piggy! (Kiki, Rufus, Toby and Ubel Owl come from our friends at Ubel Owl Studios.)",
+        lead: "Every hero has a lightning bolt and a sign that says 21,000 sats. You can pick any of them to show on the screen of a real Lightning Piggy!",
         tapHint: "Tap a hero to read about them.", close: "Close",
-        groups: {crew: "The Origin Story crew", family: "The Lightning Family", friends: "Friends of the Piggy"},
+        groups: {crew: "The Origin Story crew", family: "The Lightning Family"},
         facts: {
           piggy: "Lightning Piggy is a Bitcoin piggy bank. His screen shows how many sats you have saved!",
           hodlnaut: "Hodlnaut the space cat floats deep in the rabbit hole and gave Piggy a lightning-bolt headlight to find the way.",
           schifty: "Schifty the golden monkey wanted to swap Piggy's light for a lump of rock. Piggy politely said: \"No, thank you!\"",
-          craig: "Lost, hungry and scared, the piggy met a rat called Craig. Craig sent him the wrong way: straight towards a nest of killer ants! Uh-oh!",
+          craig: "Craig the rat sent Piggy the wrong way, towards the killer ants. You can still give him friendly colours!",
           rabbit: "The orange-eyed white rabbit knows every tunnel of the rabbit hole. She gave Piggy a map!",
-          satoshi: "Satoshi the wise owl writes code in the Chamber of Answers. Bitcoin's creator used the nym Satoshi Nakamoto, and to this day nobody knows who they really are!",
+          satoshi: "Satoshi the owl writes code in the Chamber of Answers. Bitcoin's creator used the nym Satoshi Nakamoto, and to this day nobody knows who they really are!",
           hal: "Hal the panther is a cypherpunk: someone who writes code to keep people private and free.",
           torogoz: "Torogoz is a real bird too! It's the national bird of El Salvador, and it led Piggy out to a new, free world.",
           chicken: "Cluck! The chicken is a hero of the Lightning Family.",
@@ -63,10 +62,6 @@
           llama: "Lightning Llama is calm and patient. Saving a little bit every week really adds up!",
           penguin: "Lightning Penguin was one of the very first heroes you could choose to show on a Lightning Piggy screen.",
           squirrel: "Squirrels save nuts for winter. That's saving!",
-          kiki: "Kiki is a friend from Ubel Owl Studios.",
-          rufus: "Rufus is Kiki's pal from Ubel Owl Studios.",
-          toby: "Toby is ready for an adventure!",
-          ubel: "Ubel Owl gives the studio its name.",
           mcpiggy: "McPiggy is Lightning Piggy in his work cap.",
           love: "Thank you for colouring, puzzling and learning with the Lightning heroes. We love you!"
         },
@@ -80,14 +75,14 @@
       da: {
         title: "Mød heltene", sub: "Hvem er hvem, og et gættespil", side: "Rumkatten Hodlnaut kender alle i kaninhullet. Kom og sig hej!",
         h: "Mød Lightning-heltene", tabMeet: "Mød heltene", tabGame: "Hvem er det?",
-        lead: "Alle helte har et lyn og et skilt, hvor der står 21.000 sats. Du kan vælge hvem som helst af dem til skærmen på en rigtig Lightning Piggy! (Kiki, Rufus, Toby og Ubel Owl kommer fra vores venner hos Ubel Owl Studios.)",
+        lead: "Alle helte har et lyn og et skilt, hvor der står 21.000 sats. Du kan vælge hvem som helst af dem til skærmen på en rigtig Lightning Piggy!",
         tapHint: "Tryk på en helt for at læse mere om den.", close: "Luk",
-        groups: {crew: "Holdet fra historien", family: "Lightning-familien", friends: "Grisens venner"},
+        groups: {crew: "Holdet fra historien", family: "Lightning-familien"},
         facts: {
           piggy: "Lightning Piggy er en Bitcoin-sparegris. Hans skærm viser, hvor mange sats du har sparet!",
           hodlnaut: "Rumkatten Hodlnaut svæver dybt nede i kaninhullet og gav Piggy en pandelampe formet som et lyn, så han kunne finde vej.",
           schifty: "Den gyldne abe Schifty ville bytte Piggys lys for en klump sten. Piggy sagde høfligt: \"Nej tak!\"",
-          craig: "Fortabt, sulten og bange mødte grisen en rotte ved navn Craig. Craig sendte ham den forkerte vej: lige mod en rede af dræbermyrer! Åh nej!",
+          craig: "Rotten Craig sendte Piggy den forkerte vej, mod dræbermyrerne. Du kan stadig give ham venlige farver!",
           rabbit: "Den hvide kanin med de orange øjne kender alle tunneler i kaninhullet. Hun gav Piggy et kort!",
           satoshi: "Uglen Satoshi skriver kode i Svarenes Kammer. Bitcoins skaber brugte nymmet Satoshi Nakamoto, og den dag i dag ved ingen, hvem det i virkeligheden er!",
           hal: "Panteren Hal er en cypherpunk: en, der skriver kode for at holde folk private og frie.",
@@ -100,10 +95,6 @@
           llama: "Lightning Llama er rolig og tålmodig. At spare lidt op hver uge bliver til meget!",
           penguin: "Lightning Penguin var en af de allerførste helte, man kunne vælge at vise på skærmen på en Lightning Piggy.",
           squirrel: "Egern sparer nødder til vinteren. Det er at spare op!",
-          kiki: "Kiki er en ven fra Ubel Owl Studios.",
-          rufus: "Rufus er Kikis kammerat fra Ubel Owl Studios.",
-          toby: "Toby er klar til eventyr!",
-          ubel: "Ubel Owl har givet studiet sit navn.",
           mcpiggy: "McPiggy er Lightning Piggy med arbejdskasket på.",
           love: "Tak, fordi du farvelagde, løste opgaver og lærte sammen med Lightning-heltene. Vi elsker dig!"
         },
@@ -117,16 +108,16 @@
       de: {
         title: "Triff die Helden", sub: "Wer ist wer? Und ein Ratespiel", side: "Die Weltraumkatze Hodlnaut kennt jeden im Kaninchenbau. Komm und sag Hallo!",
         h: "Die Lightning-Helden", tabMeet: "Triff die Helden", tabGame: "Wer ist das?",
-        lead: "Jeder Held hat einen Blitz und ein Schild mit 21.000 Sats. Du kannst jeden von ihnen auf dem Bildschirm eines echten Lightning Piggy zeigen! (Kiki, Rufus, Toby und Ubel Owl kommen von unseren Freunden bei Ubel Owl Studios.)",
+        lead: "Jeder Held hat einen Blitz und ein Schild mit 21.000 Sats. Du kannst jeden von ihnen auf dem Bildschirm eines echten Lightning Piggy zeigen!",
         tapHint: "Tippe auf einen Helden, um mehr über ihn zu lesen.", close: "Schließen",
-        groups: {crew: "Die Helden der Geschichte", family: "Die Lightning-Familie", friends: "Freunde von Piggy"},
+        groups: {crew: "Die Helden der Geschichte", family: "Die Lightning-Familie"},
         facts: {
           piggy: "Lightning Piggy ist ein Bitcoin-Sparschwein. Sein Bildschirm zeigt, wie viele Sats du gespart hast!",
           hodlnaut: "Die Weltraumkatze Hodlnaut schwebt tief im Kaninchenbau und schenkte Piggy eine Blitz-Stirnlampe, damit er den Weg findet.",
           schifty: "Der goldene Affe Schifty wollte Piggys Lampe gegen einen Steinklumpen tauschen. Piggy sagte höflich: „Nein, danke!“",
-          craig: "Verirrt, hungrig und ängstlich traf das Schweinchen eine Ratte namens Craig. Craig schickte ihn in die falsche Richtung: direkt zu einem Nest voller Killerameisen! Oh nein!",
+          craig: "Die Ratte Craig schickte Piggy in die falsche Richtung: zu den Killerameisen. Du kannst ihm trotzdem freundliche Farben geben!",
           rabbit: "Das Weiße Kaninchen mit den orangen Augen kennt jeden Tunnel im Kaninchenbau. Es gab Piggy eine Karte!",
-          satoshi: "Die weise Eule Satoshi schreibt Code in der Kammer der Antworten. Der Erfinder von Bitcoin nannte sich Satoshi Nakamoto, und bis heute weiß niemand, wer das wirklich ist!",
+          satoshi: "Die Eule Satoshi schreibt Code in der Kammer der Antworten. Der Erfinder von Bitcoin nannte sich Satoshi Nakamoto, und bis heute weiß niemand, wer das wirklich ist!",
           hal: "Der Panther Hal ist ein Cypherpunk: jemand, der Code schreibt, damit Menschen privat und frei bleiben.",
           torogoz: "Den Torogoz gibt es wirklich! Er ist der Nationalvogel von El Salvador und führte Piggy hinaus in eine neue, freie Welt.",
           chicken: "Gack! Das Huhn ist ein Held der Lightning-Familie.",
@@ -137,10 +128,6 @@
           llama: "Lightning Llama ist ruhig und geduldig. Wer jede Woche ein bisschen spart, hat bald eine Menge!",
           penguin: "Lightning Penguin war einer der allerersten Helden, die man auf dem Bildschirm eines Lightning Piggy zeigen konnte.",
           squirrel: "Eichhörnchen sammeln Nüsse für den Winter. Das ist Sparen!",
-          kiki: "Kiki ist eine Freundin von Ubel Owl Studios.",
-          rufus: "Rufus ist Kikis Kumpel von Ubel Owl Studios.",
-          toby: "Toby ist bereit für ein Abenteuer!",
-          ubel: "Ubel Owl hat dem Studio seinen Namen gegeben.",
           mcpiggy: "McPiggy ist Lightning Piggy mit Arbeitsmütze.",
           love: "Danke, dass du mit den Lightning-Helden gemalt, gerätselt und gelernt hast. Wir haben dich lieb!"
         },
@@ -154,16 +141,16 @@
       es: {
         title: "Conoce a los héroes", sub: "Quién es quién y un juego de adivinanzas", side: "El gato espacial Hodlnaut conoce a todos en la madriguera. ¡Ven a saludar!",
         h: "Conoce a los héroes Lightning", tabMeet: "Conoce a los héroes", tabGame: "¿Quién es?",
-        lead: "Cada héroe tiene un rayo y un cartel que dice 21.000 sats. ¡Puedes elegir a cualquiera para la pantalla de un Lightning Piggy de verdad! (Kiki, Rufus, Toby y Ubel Owl vienen de nuestros amigos de Ubel Owl Studios.)",
+        lead: "Cada héroe tiene un rayo y un cartel que dice 21.000 sats. ¡Puedes elegir a cualquiera para la pantalla de un Lightning Piggy de verdad!",
         tapHint: "Toca a un héroe para leer sobre él.", close: "Cerrar",
-        groups: {crew: "El equipo de la historia", family: "La familia Lightning", friends: "Amigos de Piggy"},
+        groups: {crew: "El equipo de la historia", family: "La familia Lightning"},
         facts: {
           piggy: "Lightning Piggy es una alcancía de Bitcoin. ¡Su pantalla muestra cuántos sats has ahorrado!",
           hodlnaut: "El gato espacial Hodlnaut flota en lo más hondo de la madriguera y le dio a Piggy una linterna con forma de rayo para encontrar el camino.",
           schifty: "El mono dorado Schifty quería cambiarle la luz a Piggy por una piedra. Piggy dijo con educación: «¡No, gracias!»",
-          craig: "Perdido, hambriento y asustado, el cerdito conoció a una rata llamada Craig. Craig lo mandó por el camino equivocado: ¡directo a un nido de hormigas asesinas! ¡Oh, no!",
+          craig: "La rata Craig mandó a Piggy por el camino equivocado, hacia las hormigas asesinas. ¡Aun así puedes darle colores bonitos!",
           rabbit: "El Conejo Blanco, de ojos naranjas, conoce todos los túneles de la madriguera. ¡Le dio un mapa a Piggy!",
-          satoshi: "El sabio búho Satoshi escribe código en la Cámara de las Respuestas. El creador de Bitcoin usaba el nym Satoshi Nakamoto, ¡y hasta hoy nadie sabe quién es en realidad!",
+          satoshi: "El búho Satoshi escribe código en la Cámara de las Respuestas. El creador de Bitcoin usaba el nym Satoshi Nakamoto, ¡y hasta hoy nadie sabe quién es en realidad!",
           hal: "La pantera Hal es cypherpunk: alguien que escribe código para que la gente tenga privacidad y libertad.",
           torogoz: "¡El torogoz también es un pájaro de verdad! Es el ave nacional de El Salvador, y guio a Piggy hacia un mundo nuevo y libre.",
           chicken: "¡Cloc, cloc! La gallina es una heroína de la familia Lightning.",
@@ -174,10 +161,6 @@
           llama: "Lightning Llama es tranquila y paciente. ¡Ahorrar un poquito cada semana suma mucho!",
           penguin: "Lightning Penguin fue uno de los primeros héroes que se podían elegir para la pantalla de un Lightning Piggy.",
           squirrel: "Las ardillas guardan nueces para el invierno. ¡Eso es ahorrar!",
-          kiki: "Kiki es una amiga de Ubel Owl Studios.",
-          rufus: "Rufus es el compañero de Kiki en Ubel Owl Studios.",
-          toby: "¡Toby está listo para una aventura!",
-          ubel: "Ubel Owl le da nombre al estudio.",
           mcpiggy: "McPiggy es Lightning Piggy con su gorra de trabajo.",
           love: "Gracias por colorear, resolver y aprender con los héroes Lightning. ¡Te queremos!"
         },

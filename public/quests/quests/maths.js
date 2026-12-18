@@ -22,7 +22,7 @@
   };
   // Spanish "1 vez", "3 veces"
   const esTimes = n => n === 1 ? "1 vez" : `${n} veces`;
-  const PRACTICE_HEROES = ["piggy", "penguin", "lion", "llama", "dino", "torogoz", "hodlnaut", "chicken", "dog", "badger", "squirrel", "satoshi", "kiki"];
+  const PRACTICE_HEROES = ["piggy", "penguin", "lion", "llama", "dino", "torogoz", "hodlnaut", "chicken", "dog", "badger", "squirrel", "satoshi", "hal"];
 
   // the right answers: numbers for typed questions, {choice} for the compare question
   function solve(q) {

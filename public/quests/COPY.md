@@ -4,7 +4,7 @@ A copy of the Lightning Piggy Quests for lightningpiggy.com. Don't edit the file
 their repository, which holds their sources, their tests and the book they come from, and make the copy again.
 
 - Repository: https://github.com/LightningPiggy/activity-book
-- Made from commit 5629e4c96d4b65220aa82a723f2dcf04aee014de: https://github.com/LightningPiggy/activity-book/tree/5629e4c96d4b65220aa82a723f2dcf04aee014de
+- Made from commit c864f396bfed6bb52df54dd5b9ec49fb048aa11f: https://github.com/LightningPiggy/activity-book/tree/c864f396bfed6bb52df54dd5b9ec49fb048aa11f
 
 Everything runs in the browser: there are no accounts, and the nym, bolts and drawings are kept in
 the browser's own storage (keys starting `lpq-`), on that device only. The page loads nothing from other

@@ -68,7 +68,7 @@
   LPQ.HERO_NAMES = {
     en: {piggy: "Lightning Piggy", hodlnaut: "Hodlnaut", schifty: "Schifty", craig: "Craig", rabbit: "The White Rabbit", satoshi: "Satoshi", hal: "Hal",
       torogoz: "Torogoz", chicken: "Lightning Chicken", dino: "Lightning Dino", dog: "Lightning Dog", badger: "Lightning Honey Badger", lion: "Lightning Lion",
-      llama: "Lightning Llama", penguin: "Lightning Penguin", squirrel: "Lightning Squirrel", kiki: "Kiki", rufus: "Rufus", toby: "Toby", ubel: "Ubel Owl",
+      llama: "Lightning Llama", penguin: "Lightning Penguin", squirrel: "Lightning Squirrel",
       mcpiggy: "McPiggy", love: "Lightning Piggy Love"},
     da: {}
   };

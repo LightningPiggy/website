@@ -151,7 +151,7 @@
         tooMany: "The grid is full, but most of the letters were hints.",
         tooManyWhy: "To earn the bolt, type at least half of the letters yourself. Tap New puzzle and have a go. You can do it!",
         words: ["PIGGY", "SATOSHI", "HAL", "TOROGOZ", "HODLNAUT", "RABBIT", "MAP", "SATS", "LIGHTNING", "WALLET", "SCHIFTY", "ANTS", "CODE", "NYM"],
-        clues: ["Our pink hero who saves sats", "The wise owl in the Chamber of Answers", "The panther who writes code with Satoshi",
+        clues: ["Our pink hero who saves sats", "The owl in the Chamber of Answers", "The panther who writes code with Satoshi",
           "Colourful songbird that leads Piggy to a new world", "Space cat who gives Piggy a lightning-bolt headlight",
           "Orange-eyed and white, it knows the hole very well", "What the rabbit gives Piggy to find the way", "Tiny pieces of a bitcoin",
           "It struck the truck during the big storm", "Where your bitcoin are kept safe", "Golden monkey who wanted to swap for a lump of rock",
@@ -171,7 +171,7 @@
         tooMany: "Krydsordet er fyldt ud, men de fleste bogstaver var hjælp.",
         tooManyWhy: "For at få lynet skal du selv skrive mindst halvdelen af bogstaverne. Tryk på Nyt krydsord, og prøv igen. Du kan godt!",
         words: ["PIGGY", "SATOSHI", "HAL", "TOROGOZ", "HODLNAUT", "KANIN", "KORT", "SATS", "LYNET", "TEGNEBOG", "SCHIFTY", "MYRER", "KODE", "NYM"],
-        clues: ["Vores lyserøde helt, der sparer op", "Den kloge ugle i Svarenes Kammer", "Panteren, der koder med Satoshi",
+        clues: ["Vores lyserøde helt, der sparer op", "Uglen i Svarenes Kammer", "Panteren, der koder med Satoshi",
           "Sangfuglen, der fører Piggy ud", "Rumkat med en lyn-pandelampe", "Hvid, med orange øjne", "Det giver kaninen Piggy",
           "Bittesmå stykker af en bitcoin", "Det slog ned i lastbilen", "Her opbevares dine bitcoin", "Gylden abe, der ville bytte",
           "Craig sendte Piggy mod dræber...", "Det skriver Satoshi og Hal", "Opdigtet navn til nettet"]
@@ -190,7 +190,7 @@
         tooMany: "Das Gitter ist voll, aber die meisten Buchstaben wurden dir gezeigt.",
         tooManyWhy: "Um den Blitz zu bekommen, schreib mindestens die Hälfte der Buchstaben selbst. Tippe auf „Neues Rätsel“ und probier es selbst. Du schaffst das!",
         words: ["PIGGY", "SATOSHI", "HAL", "TOROGOZ", "HODLNAUT", "KANINCHEN", "KARTE", "SATS", "BLITZ", "WALLET", "SCHIFTY", "AMEISEN", "CODE", "NYM"],
-        clues: ["Unser rosa Held, der Sats spart", "Die weise Eule in der Kammer", "Der Panther, der mit Satoshi codet",
+        clues: ["Unser rosa Held, der Sats spart", "Die Eule in der Kammer", "Der Panther, der mit Satoshi codet",
           "Singvogel, der Piggy hinausführt", "Weltraumkatze mit Blitz-Lampe", "Weiß, mit orangen Augen", "Das gibt das Kaninchen Piggy",
           "Winzige Stücke eines Bitcoins", "Er schlug in den Lastwagen ein", "Hier sind deine Bitcoin sicher", "Goldener Affe, der tauschen will",
           "Craig schickte Piggy zu den Killer...", "Den schreiben Satoshi und Hal", "Erfundener Name fürs Internet"]
@@ -209,7 +209,7 @@
         tooMany: "El crucigrama está lleno, pero la mayoría de las letras fueron ayudas.",
         tooManyWhy: "Para ganar el rayo, escribe tú al menos la mitad de las letras. Toca «Nuevo crucigrama» e inténtalo. ¡Tú puedes!",
         words: ["PIGGY", "SATOSHI", "HAL", "TOROGOZ", "HODLNAUT", "CONEJO", "MAPA", "SATS", "RAYO", "MONEDERO", "SCHIFTY", "HORMIGAS", "CODIGO", "NYM"],
-        clues: ["Nuestro héroe rosa que ahorra", "El búho sabio de la Cámara", "La pantera que programa",
+        clues: ["Nuestro héroe rosa que ahorra", "El búho de la Cámara", "La pantera que programa",
           "Pájaro que saca a Piggy del hoyo", "Gato espacial con linterna", "Blanco y de ojos naranjas", "Se lo da el conejo a Piggy",
           "Trocitos de un bitcoin", "Cayó sobre el camión", "Aquí guardas tus bitcoins", "Mono dorado que quiso un trueque",
           "Craig mandó a Piggy hacia las...", "Lo escriben Satoshi y Hal", "Nombre inventado para internet"]

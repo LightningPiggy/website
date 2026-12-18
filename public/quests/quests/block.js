@@ -1,7 +1,7 @@
 /* Build a Block (book page "Build a Block"): pick the 4 slips with the highest fees from the mempool,
    find the block Craig changed (its fingerprint no longer matches the next block's note), then the halving steps. */
 (function () {
-  const NAMES = ["Piggy", "Hodlnaut", "Schifty", "Satoshi", "Hal", "Torogoz", "Kiki", "Rufus", "Toby", "Dino"];
+  const NAMES = ["Piggy", "Hodlnaut", "Schifty", "Satoshi", "Hal", "Torogoz", "Lion", "Llama", "Penguin", "Dino"];
   const ROOM = 4;
   const LETTERS = "ABCDEFGH";
   const pickName = (r, not) => { let n; do { n = NAMES[Math.floor(r() * NAMES.length)]; } while (n === not); return n; };

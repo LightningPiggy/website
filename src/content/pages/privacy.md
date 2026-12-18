@@ -3,10 +3,12 @@ title: "Privacy Policy"
 slug: "privacy"
 description: "What personal data Lightning Piggy collects, publishes and shares, why, and the choices and rights you have."
 pubDate: 2026-06-26
-updatedDate: 2026-12-16
+updatedDate: 2026-12-18
 ---
 
-**Last updated: 16 December 2026**
+**Last updated: 18 December 2026**
+
+**What changed on 18 December 2026:** the [ZapStand Badge Maker](/build/badge-maker/) is free and no longer takes payments, so it never asks for your email address. Badges are made and saved in your browser, and the stands' print files are on the [Cases page](/build/cases/) (see 3d, 3i and 6).
 
 **What changed on 16 December 2026:** we added [Lightning Piggy Quests](/quests/), online activities about saving, sats and Bitcoin. They need no account, nothing you type or make there is sent to us, and the page counts no visits. Your nym, finished quests, chosen language, answers and drawings stay in your browser's local storage (see 3i and 6).
 
@@ -127,7 +129,7 @@ If you donate **$50 or more** and give your npub or X handle, we look up your pu
 
 ### d) Buying a case design download
 
-When you support a case design on the [Cases page](/build/cases/) or in the [ZapStand Badge Maker](/build/badge-maker/), we record the design, the amount and, if you give one, your **email address**. Giving an email address is optional: without one you still get your files straight after paying, but no receipt to download them again later. If you give one, it is stored with the payment on our BTCPay Server. We use it to send you a receipt with your download links (through Resend), to reply if you contact us about your purchase, and in the note we send ourselves about the purchase. It is not added to the newsletter. While you are paying, your browser keeps the address in its session storage, so that the page can confirm where your receipt is going. Paying from the badge maker sends us only the stand, the amount and your email address if you give one. Your badge design stays in your browser, which adds it to the zip after you have paid.
+When you support a case design on the [Cases page](/build/cases/), we record the design, the amount and, if you give one, your **email address**. Giving an email address is optional: without one you still get your files straight after paying, but no receipt to download them again later. If you give one, it is stored with the payment on our BTCPay Server. We use it to send you a receipt with your download links (through Resend), to reply if you contact us about your purchase, and in the note we send ourselves about the purchase. It is not added to the newsletter. While you are paying, your browser keeps the address in its session storage, so that the page can confirm where your receipt is going.
 
 **Your download links work like a key:** anyone who has one can download those files, so please keep them to yourself.
 
@@ -163,7 +165,7 @@ If you zap a hider or a player, your browser contacts **their** Lightning addres
 
 ### i) Tools that run in your browser
 
-Our QR code generators, Wi-Fi QR tool, serial monitor, firmware installer, ZapStand Badge Maker and Lightning Piggy Quests run entirely in your browser. What you type into them (including wallet connection strings and Wi-Fi passwords), the logos you add to a badge, what you draw and answer in the quests and what your Device sends back over USB are **not sent to us**. The firmware installer sends Wi-Fi details only to your Device, over its USB connection. The badge maker keeps your design in your browser between visits, and the quests keep your nym, finished quests, chosen language, answers and drawings there (see 6). Only the badge maker's **Support & download** button contacts our server and our BTCPay Server, as described in 3d.
+Our QR code generators, Wi-Fi QR tool, serial monitor, firmware installer, ZapStand Badge Maker and Lightning Piggy Quests run entirely in your browser. What you type into them (including wallet connection strings and Wi-Fi passwords), the logos you add to a badge, what you draw and answer in the quests and what your Device sends back over USB are **not sent to us**. The firmware installer sends Wi-Fi details only to your Device, over its USB connection. The badge maker keeps your design in your browser between visits, and the quests keep your nym, finished quests, chosen language, answers and drawings there (see 6).
 
 ### j) Emails and messages you send us
 
@@ -187,7 +189,7 @@ We never collect, and the Device and App never transmit to us, your **private ke
 
 The Website's own pages (on lightningpiggy.com itself) do not set cookies. They use your browser's storage only where a feature needs it:
 
-- **Session storage** holds your email address while you buy a case design download (see 3d), on the Cases page or in the badge maker (`zapstand-badge-email`). It is cleared once your payment is confirmed (in the badge maker, once your zip is saved), or when you close the tab.
+- **Session storage** holds your email address while you buy a case design download on the Cases page (see 3d). It is cleared once your payment is confirmed, or when you close the tab.
 - **Local storage** in the ZapStand Badge Maker keeps your badge design (`zapstand-badge-v1`: its name, font, colours and stand, and any logo you added, up to about 400 KB) so that it is still there when you come back, and your choice of light or dark mode (`zapstand-badge-theme`, only if you change it). It never leaves your browser and stays until you clear this site's data in your browser settings.
 - **Local storage** in Lightning Piggy Quests (/quests/) keeps your progress, so that it is still there when you come back: the nym you type (`lpq-nym`), which quests you have finished (`lpq-done`), the language you chose (`lpq-lang`), and each quest's own progress, answers and drawings (other keys starting `lpq-`). It never leaves your browser and stays until you press **Clear everything on this device** at the bottom of the quests page, or clear this site's data in your browser settings. The quests page doesn't load our Umami script.
 - Our Umami script checks local storage for a setting, `umami.disabled`, that switches the statistics off in your browser. It does not store anything there itself.

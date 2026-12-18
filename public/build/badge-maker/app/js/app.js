@@ -119,9 +119,8 @@ async function readFile(file) {
 let designs = [];
 
 // A ready-made badge whose owner hasn't said yes to it yet (no "approved" in its entry) is a
-// preview: it shows, and can be tried on the stands, but isn't handed out; the download then has the
-// SATOSHI and Lightning Piggy badges. Changing its name or colours doesn't change that; a logo of
-// one's own (uploaded) does. A ready-made badge since taken off the page ("hidden"), still on a
+// preview: it shows, and can be tried on the stands, but can't be downloaded yet. Changing its name
+// or colours doesn't change that; a logo of one's own (uploaded) does. A ready-made badge since taken off the page ("hidden"), still on a
 // visitor's screen, isn't handed out either. -> the badge waiting for its OK ({title, gone: true}
 // for one taken off), or null
 function waiting() {
@@ -168,10 +167,10 @@ function readymadeNote() {
   if (!note) return;
   const w = waiting();
   note.textContent = w && w.gone
-    ? `The ${w.title} badge isn't offered at the moment. Try it on the stands as you like; the download comes with the SATOSHI and Lightning Piggy badges.`
+    ? `The ${w.title} badge isn't offered at the moment. Try it on the stands as you like.`
     : w
-    ? `The ${w.title} badge is a preview, waiting for an OK from ${w.title}. Try it on the stands as you like; until then the download comes with the SATOSHI and Lightning Piggy badges.`
-    : "Badges marked Preview are waiting for an OK from their project. Try them on the stands as you like; they'll be in the download once the project says yes.";
+    ? `The ${w.title} badge is a preview, waiting for an OK from ${w.title}. Try it on the stands as you like; you can download it once they say yes.`
+    : "Badges marked Preview are waiting for an OK from their project. Try them on the stands as you like; you can download them once the project says yes.";
   note.hidden = !w && !designs.some((d) => !d.approved);
 }
 
@@ -242,7 +241,7 @@ async function render() {
     const slots = slotsUI(d, comp);
     xsectionUI(d, comp);
     notesUI(collectNotes(d, comp, slots));
-    $("#download").disabled = false;
+    downloadUI();
   } catch (e) {
     console.error(e);
     notesUI([{ level: "warn", text: e.message || String(e) }]);
@@ -392,7 +391,7 @@ function standPickUI() {
   const box = $("#stand-list"), many = stands.length > 1;
   $("#stand-pick").hidden = !many;
   $("#stand-prev").hidden = $("#stand-next").hidden = !many;
-  $("#stand-pick-hint").textContent = `${stands.length} stands, and your badge fits them all. Pick one to see your badge on it below, and to download it.`;
+  $("#stand-pick-hint").textContent = `${stands.length} stands, and your badge fits them all. Pick one to see your badge on it below.`;
   const now = standEntry();
   box.replaceChildren(...stands.map((s) => {
     const b = document.createElement("button");
@@ -420,30 +419,27 @@ function stepStand(d) {
   pickStand(stands[(i + d + stands.length) % stands.length].id);
 }
 
-// The chosen stand's own print files: its pieces as plain .3mf files, one per colour, with a README on printing them and its assembly sheet --
-// or, where a page offers them (on lightningpiggy.com, the Cases page), a link to that page.
+// The chosen stand's own print files: on lightningpiggy.com a link to the stand on the Cases page (s.page),
+// here the zip itself (s.download). The badge is a download of its own, below.
 function standFilesUI() {
   const s = standEntry(), box = $("#stand-files");
   box.hidden = !s;
   if (!s) return;
-  // the stand's files: s.download here (the badge maker's own), s.support on lightningpiggy.com
-  // (behind Support & download); either way they come with the badge, from the one button
-  const files = s.support || s.download, info = $("#stand-files-info");
-  $("#stand-files-title").textContent = `ZapStand ${s.title}`;
-  if (files) {
-    const mb = files.size / 1e6;
-    info.textContent = `${files.pieces} pieces to print${files.plates > 1 ? ` on ${files.plates} plates, one per colour` : ""}, ${mb < 1 ? "under 1" : mb.toFixed(0)} MB with the badges, ${files.sheet ? "a README on settings and colours, and an assembly sheet" : "and a README on settings and colours"}.`;
-  } else {
-    info.textContent = "Its print files aren’t up yet.";
-  }
-  downloadUI();
-  if (s.credit && files) {                     // the designer's credit, as the licence asks: by
-    const link = (href, text) => {                    // reference to the page that credits them
-      const l = document.createElement("a");
-      l.href = href; l.target = "_blank"; l.rel = "noopener"; l.textContent = text;
-      return l;
-    };
-    info.append(" By ", link(s.credit.source, "its designer"), ", ", link(s.credit.url, s.credit.licence), ".");
+  const files = s.files || s.download, info = $("#stand-files-info");
+  const link = (href, text, same) => {
+    const l = document.createElement("a");
+    l.href = href; l.textContent = text;
+    if (same) l.download = ""; else { l.target = "_blank"; l.rel = "noopener"; }
+    return l;
+  };
+  $("#stand-files-title").textContent = `Need the ZapStand ${s.title} itself?`;
+  if (!files) { info.textContent = "Its print files aren’t up yet."; return; }
+  info.replaceChildren(
+    s.page ? link(s.page, "Get its print files on the Cases page") : link(encodeURI(s.download.file), "Download its print files", true),
+    `: ${files.pieces} pieces${files.plates > 1 ? ` on ${files.plates} plates, one per colour` : ""}, with a README on settings and colours${files.sheet ? " and an assembly sheet" : ""}.`);
+  if (s.credit) {                                // the designer's credit, as the licence asks: by
+    info.append(" By ", link(s.credit.source, "its designer"), ", ",     // reference to the page that credits them
+      link(s.credit.url, s.credit.licence), ".");
   }
 }
 
@@ -731,12 +727,7 @@ function wire() {
   bed.addEventListener("dragleave", () => bed.classList.remove("dragging"));
   bed.addEventListener("drop", (e) => { e.preventDefault(); bed.classList.remove("dragging"); readFile(e.dataTransfer.files[0]); });
 
-  on("#controls", "submit", (e) => { e.preventDefault(); getStand(); });
-  on("#support-cancel", "click", () => $("#support").close());
-  on("#support-pay", "click", pay);
-  for (const b of document.querySelectorAll("#support-amounts [data-amount]"))
-    b.addEventListener("click", () => { $("#support-custom").value = ""; setSupportAmount(+b.dataset.amount); });
-  on("#support-custom", "input", (e) => { const v = +e.target.value; if (v > 0) setSupportAmount(v); });
+  on("#controls", "submit", (e) => { e.preventDefault(); getBadge(); });
   let rt = 0;
   window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => current && draw(current.comp, current.design), 80); });
 }
@@ -769,7 +760,7 @@ function saveFile(bytes, name, type) {
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
-// The badge, as files for the stand's zip: for a Bambu printer its project; for any other printer a
+// The badge, as files: for a Bambu printer its project; for any other printer a
 // plain .3mf and STL files (one per colour, in a folder). -> {files: {name: bytes}, order}
 async function badgeFiles() {
   const { design: d, comp } = current;
@@ -796,177 +787,41 @@ async function badgeFiles() {
   return { files, order };
 }
 
-// Is the badge the page's own SATOSHI, as it opens? Then the stand comes with the SATOSHI and
-// Lightning Piggy badges; any other badge (picked, changed or made) takes their place, unless it's a
-// ready-made badge still waiting for its owner's OK, or no longer offered (waiting()).
-let defaultSig = null;
-const designSig = (s) => JSON.stringify(DESIGN_KEYS.map((k) => (k === "logo" ? (s.logo ? [s.logo.svg, s.logo.use, +s.logo.height] : null) : s[k])));
-function isDefaultDesign() {
-  if (!defaultSig) {
-    const d = structuredClone(DEFAULTS);
-    d.logo.use = readLogo(d.logo.svg).regions.map((r) => (r.background ? null : nearest(r.hex)));
-    defaultSig = designSig(d);
-  }
-  return state.preset === "satoshi" && designSig(state) === defaultSig;
-}
-
-// The stand's zip with the badge: the visitor's own in place of the SATOSHI and Lightning Piggy
-// badges it comes with, unless they kept the page's own SATOSHI or picked a badge that's still a
-// preview or no longer offered (waiting()). -> {bytes, note}
-async function bundleZip(standBytes) {
-  const entries = fflate.unzipSync(new Uint8Array(standBytes));
+// The one button: the badge, free, made here in the browser. One file is saved as it is; for "Other
+// printer" the .3mf and its STL files come in one zip.
+async function getBadge() {
   const w = waiting();
-  let note = "and the SATOSHI and Lightning Piggy badges" + (w ? ` (${waitingWords(w)})` : "");
-  if (!isDefaultDesign() && !w) {
-    if (!current || !current.comp) throw new Error("Add a name or a logo to the badge first, or pick a ready-made badge.");
-    for (const n of Object.keys(entries)) if (/^P1 ZapStand_Badge_/.test(n)) delete entries[n];
-    const { files, order } = await badgeFiles();
-    Object.assign(entries, files);
-    note = `and your badge (filaments ${order})`;
-  }
-  const zip = {};
-  for (const [n, b] of Object.entries(entries)) zip[n] = [b, { level: /\.(3mf|zip|pdf)$/i.test(n) ? 0 : 6 }];
-  return { bytes: fflate.zipSync(zip), note };
-}
-
-async function saveBundle(s, standBytes) {
-  const { bytes, note } = await bundleZip(standBytes);
-  const name = `P1 ZapStand_${s.title}.zip`;
-  saveFile(bytes, name, "application/zip");
-  toast(`Saved ${name}: the ZapStand ${s.title} ${note}.`);
-  return name;
-}
-
-// The one button: the chosen stand with the badge, in one zip. On lightningpiggy.com (s.support)
-// after a thank-you payment; here, straight from the stand's own zip.
-async function getStand() {
-  const s = standEntry();
-  if (!s) return;
-  if (s.support) { openSupport(s); return; }
-  if (!s.download) { toast("This stand’s print files aren’t up yet."); return; }
+  if (w) { toast(`You can’t download this one yet: ${waitingWords(w)}.`); return; }
+  if (!current || !current.comp) { toast("Add a name or a logo to the badge first, or pick a ready-made badge."); return; }
   const btn = $("#download"), was = btn.textContent;
-  btn.disabled = true; btn.textContent = "Making the zip…";
+  btn.disabled = true; btn.textContent = "Making the badge…";
   try {
-    const r = await fetch(encodeURI(s.download.file));      // "P1 ZapStand_Piggy.zip": the space as %20
-    if (!r.ok) throw new Error(`Couldn’t load the stand’s files (${r.status}).`);
-    await saveBundle(s, await r.arrayBuffer());
+    const { files, order } = await badgeFiles();
+    const names = Object.keys(files);
+    let name = names[0];
+    if (names.length === 1) saveFile(files[name], name, "model/3mf");
+    else {
+      name = fileName(current.design, "zip");
+      saveFile(fflate.zipSync(Object.fromEntries(names.map((n) => [n, [files[n], { level: /\.3mf$/i.test(n) ? 0 : 6 }]]))), name, "application/zip");
+    }
+    toast(`Saved ${name} (filaments ${order}).`);
   } catch (e) {
     console.error(e);
     toast(e.message || String(e));
   } finally {
-    btn.textContent = was; btn.disabled = false;
+    btn.textContent = was; downloadUI();
   }
 }
 
 function downloadUI() {
-  const s = standEntry(), btn = $("#download"), hint = $("#download-hint");
+  const btn = $("#download"), w = waiting();
   if (!btn) return;
-  const site = !!(s && s.support);
-  btn.textContent = site ? "Support & download" : "Download the stand and badge";
-  if (!s) { hint.textContent = ""; return; }
-  const w = waiting();
-  const badge = isDefaultDesign()
-    ? `the SATOSHI and Lightning Piggy badges (${designs.some((x) => !x.approved)
-      ? "make your own, or pick a ready-made badge without the Preview tag, and it takes their place"
-      : "pick or make your own and it takes their place"})`
-    : w
-    ? `the SATOSHI and Lightning Piggy badges (${waitingWords(w)})`
-    : state.printer === OTHER
-      ? "your badge as a plain .3mf, each colour its own part named with its filament number (pick each part’s filament in your slicer and print with 0.2 mm layers), and as STL files, one per colour"
-      : "your badge as a .3mf project for the printer you chose, each colour on its own filament: open it, check its settings and filaments, then slice and print";
-  const files = s.support || s.download;
-  hint.textContent = `The ZapStand ${s.title} as ${files && files.plates > 1 ? "plain .3mf files for any slicer, one per colour," : "a plain .3mf for any slicer,"} with a README on printing it, ${files && files.sheet ? "an assembly sheet, " : ""}and ${badge}, all in one zip.`
-    + (site ? ` A thank-you of $${s.support.min || 3} or more supports Lightning Piggy and unlocks the download.` : "");
-}
-
-// ---------------------------------------------------------------- Support & download (lightningpiggy.com)
-
-let supportAmount = 5, supportMin = 3;
-
-function setSupportAmount(a) {
-  supportAmount = a;
-  for (const b of document.querySelectorAll("#support-amounts [data-amount]")) b.setAttribute("aria-pressed", String(+b.dataset.amount === a));
-}
-
-function openSupport(s) {
-  supportMin = s.support.min || 3;
-  const w = waiting();
-  $("#support-what").textContent = `The ZapStand ${s.title} and ${isDefaultDesign() || w ? "the SATOSHI and Lightning Piggy badges" : "your badge"}, in one zip`
-    + (w ? `: ${waitingWords(w)}.` : ".");
-  const custom = $("#support-custom");
-  custom.min = String(supportMin); custom.placeholder = `${supportMin} or more`; custom.value = "";
-  for (const b of document.querySelectorAll("#support-amounts [data-amount]")) b.hidden = +b.dataset.amount < supportMin;
-  setSupportAmount(Math.max(5, supportMin));
-  $("#support-min").textContent = `Minimum $${supportMin}. Choose more if you would like to.`;
-  $("#support-error").hidden = true;
-  $("#support-pay").disabled = false; $("#support-pay").textContent = "Pay with Bitcoin";
-  $("#support").showModal();
-}
-
-// BTCPay's checkout, then back to the badge maker on the same stand (create-download-invoice's
-// "back"), where afterPayment() takes over; the badge waits in the browser's storage meanwhile
-async function pay() {
-  const s = standEntry(), err = $("#support-error"), btn = $("#support-pay");
-  const email = $("#support-email").value.trim();
-  const fail = (t) => { err.textContent = t; err.hidden = false; };
-  if (!(supportAmount >= supportMin)) return fail(`The minimum for this stand is $${supportMin}.`);
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("That email address doesn’t look right.");
-  btn.disabled = true; btn.textContent = "Creating the invoice…";
-  try {
-    try { sessionStorage.setItem("zapstand-badge-email", email); } catch (e) { /* only for the thank-you */ }
-    save();
-    const r = await fetch("/.netlify/functions/create-download-invoice", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ file: s.support.file, amount: supportAmount, email: email || undefined, back: "badge-maker", stand: s.id }),
-    });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok || !d.checkoutLink) throw new Error(d.error || "Couldn’t create the invoice. Please try again.");
-    (window.top || window).location.href = d.checkoutLink;
-  } catch (e) {
-    fail(e.message);
-    btn.disabled = false; btn.textContent = "Pay with Bitcoin";
-  }
-}
-
-// Back from paying (?dl=<file>&invoice=<id>, passed on by the site's page): wait until the payment
-// is settled, then save the stand's zip with the badge. The receipt's link gets the stand with the
-// SATOSHI and Lightning Piggy badges; a badge of one's own is only in this download.
-async function afterPayment() {
-  const q = new URLSearchParams(location.search);
-  const file = q.get("dl"), inv = q.get("invoice");
-  if (!file || !inv) return;
-  const bar = $("#paystatus"), again = $("#paystatus-again");
-  const say = (t) => { $("#paystatus-text").textContent = t; bar.hidden = false; };
-  const s = stands.find((x) => x.support && x.support.file === file);
-  if (!s) { say("We couldn’t match that payment to a stand."); return; }
-  const url = `/.netlify/functions/download?invoice=${encodeURIComponent(inv)}&file=${encodeURIComponent(file)}`;
-  bar.scrollIntoView({ block: "nearest" });
-  for (let tries = 0; tries < 200; tries++) {
-    let status = "unknown";
-    try { status = (await (await fetch(url + "&check=1")).json()).status || "unknown"; } catch (e) { /* asked again below */ }
-    if (status === "settled") {
-      try {
-        say("Thank you! Making your zip…");
-        const r = await fetch(url);
-        if (!r.ok) throw new Error(`Couldn’t fetch the stand’s files (${r.status}). Try the link in your receipt.`);
-        const bytes = await r.arrayBuffer();
-        let email = "";
-        try { email = sessionStorage.getItem("zapstand-badge-email") || ""; sessionStorage.removeItem("zapstand-badge-email"); } catch (e) { /* no thank-you line */ }
-        const name = await saveBundle(s, bytes);
-        say(`Thank you! ${name} is saved` + (email ? `, and a receipt with a link to the stand is on its way to ${email}. If you don’t see it, check your spam folder.` : "."));
-        again.hidden = false;
-        again.onclick = () => saveBundle(s, bytes).catch((e) => toast(e.message || String(e)));
-      } catch (e) {
-        say(e.message || String(e));
-      }
-      return;
-    }
-    if (status === "processing") say("Payment seen: waiting for it to be confirmed…");
-    else if (status === "unpaid") say("Waiting for your payment…");
-    else if (status === "mismatch" || status === "unknown") { say("We couldn’t match that payment to this stand."); return; }
-    else { say(`The invoice is ${status}. Please try again.`); return; }
-    await new Promise((r) => setTimeout(r, 4000));
-  }
+  btn.disabled = !!w || !current || !current.comp;
+  $("#download-hint").textContent = w
+    ? `You can’t download this one yet: ${waitingWords(w)}. Pick a badge without the Preview tag, or make your own.`
+    : "Free, with nothing to sign up for. " + (state.printer === OTHER
+      ? "Your badge as a plain .3mf, each colour its own part named with its filament number (pick each part’s filament in your slicer and print with 0.2 mm layers), and as STL files, one per colour, in one zip."
+      : "Your badge as a .3mf project for the printer you chose, each colour on its own filament: open it, check its settings and filaments, then slice and print.");
 }
 
 let toastTimer = 0;
@@ -1029,6 +884,6 @@ async function start() {
   restoreLogo();
   readymadeUI();
   syncControls();
-  render().then(() => { startStand(); afterPayment(); });
+  render().then(startStand);
 }
 start();

@@ -39,13 +39,8 @@ exports.handler = async function (event) {
     buyerEmail = e;
   }
 
-  // Where BTCPay sends the buyer back: the cases page, or the badge maker (which then adds the
-  // buyer's own badge to the stand's zip), opened on the same stand.
-  let back = `${SITE}/build/cases/?dl=${encodeURIComponent(fileId)}&invoice={InvoiceId}`;
-  if (body.back === 'badge-maker') {
-    const stand = /^[a-z0-9-]{1,32}$/.test(String(body.stand || '')) ? `&stand=${body.stand}` : '';
-    back = `${SITE}/build/badge-maker/?dl=${encodeURIComponent(fileId)}&invoice={InvoiceId}${stand}`;
-  }
+  // Where BTCPay sends the buyer back: the cases page, which waits for the payment and hands over the file.
+  const back = `${SITE}/build/cases/?dl=${encodeURIComponent(fileId)}&invoice={InvoiceId}`;
 
   const orderId = 'dl-' + crypto.randomBytes(6).toString('hex');
   const payload = {

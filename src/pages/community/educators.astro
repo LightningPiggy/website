@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SafetyNote from '../../components/ui/SafetyNote.astro';
 
 const activities = [
   {
@@ -26,6 +27,7 @@ const activities = [
   },
   {
     title: 'Group Build Workshop',
+    safety: [],   // shows the choking hazard warning, and these others (SafetyNote.astro)
     image: '/images/educators/group-build-workshop.webp',
     duration: '1 hour',
     difficulty: 'Easy',
@@ -43,6 +45,7 @@ const activities = [
   },
   {
     title: 'Informal Open-Source Project Build Area',
+    safety: ['battery'],
     image: '/images/educators/informal-build-area.webp',
     duration: 'Flexible',
     difficulty: 'Easy',
@@ -72,6 +75,7 @@ const activities = [
   },
   {
     title: 'Piggy Build Challenge',
+    safety: ['scissors'],
     image: '/images/educators/piggy-build-challenge.webp',
     duration: '1–2 hours',
     difficulty: 'Medium',
@@ -177,6 +181,8 @@ const difficultyColor = (d: string) => {
                   </div>
                 </div>
               </div>
+
+              {activity.safety && <SafetyNote also={activity.safety as any} class="mt-5" />}
 
               {(activity.materials.length > 0 || activity.link) && (
                 <div class="mt-5 pt-5 border-t border-gray-100 flex flex-wrap gap-3">

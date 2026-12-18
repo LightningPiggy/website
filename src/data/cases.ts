@@ -8,6 +8,10 @@ export type Dl = { label: string; url: string; source?: string; edition?: string
 // An extra-hardware shop link: the page shows each visitor their own Amazon store first.
 export type HwLink = { url: string; source: string };
 
+// What a case needs care with, besides the small parts every case has and the hot printers, sharp edges and
+// batteries at the top of the Cases page: `safety` on a case shows these on its card (components/ui/SafetyNote.astro).
+export type Safety = 'printing' | 'edges' | 'solder' | 'battery' | 'laser' | 'scissors';
+
 const robotechyRepo = 'https://github.com/BenGWeeks/lightning-piggy-model';
 const robotechyCreator = { name: 'Ben Weeks and Lightning Piggy contributors', url: robotechyRepo };
 const robotechyLicence = { name: 'MIT', url: `${robotechyRepo}/blob/main/LICENSE` };
@@ -254,6 +258,7 @@ export const cases = [
   {
     name: 'ROBOTECHY',
     tag: 'ESP32-T5 2.13 inch',
+    safety: ['solder', 'battery'] as Safety[],
     description: "Free range, grass fed, and wholesome, this little piggy is the most beautiful we've ever seen. Designed, printed, assembled and sold by enterprising young bitcoiners with a little help from the family.",
     images: [
       '/images/cases/robotechy-01.jpeg',
@@ -377,6 +382,7 @@ export const cases = [
   {
     name: 'LightningPiggy Block Lamp',
     tag: 'ESP32-T5 2.13 inch',
+    safety: ['battery'] as Safety[],
     description: "Shining a light on sound money: This Minecraft-inspired savings lamp, a first of its kind, was ingeniously crafted by Silexperience and his son. The project was sparked by a curious question: \"Can bitcoin be in a piggy bank?\" This led to integrating a Lightning Piggy device inside a block shaped lamp.",
     images: [
       '/images/cases/blocklamp-01.jpg',
@@ -426,6 +432,7 @@ export const cases = [
   {
     name: 'LaserEngraved Piggy',
     tag: 'ESP32-T5 2.13 inch',
+    safety: ['laser'] as Safety[],
     description: 'A laser-cut plywood piggy designed and built with the help of two 11-year-old makers.',
     images: [
       '/images/cases/laserengraved-photo-01.jpeg',

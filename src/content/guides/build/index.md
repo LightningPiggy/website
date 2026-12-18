@@ -19,7 +19,7 @@ Making your very own Lightning Piggy is squealy easy. Here are the steps you nee
 </ol>
 </nav>
 
-💡 **IMPORTANT:** This is not a toy. It contains small parts which could be a choking and ingestion hazard. There are also sharp edges. It should not be handled by children under 4 years of age. Assembly and use of this product is at your own risk. We take no responsibility for any losses that may be incurred.
+> ⚠️ **IMPORTANT:** This is not a toy. It contains small parts which could be a choking and ingestion hazard. There are also sharp edges. It should not be handled by children under 4 years of age. Assembly and use of this product is at your own risk. We take no responsibility for any losses that may be incurred.
 
 ---
 
@@ -57,7 +57,7 @@ If you already have the board, follow these steps:
 
 **Micro USB data cable:** Any micro USB cable that carries data, not just power. You probably have one lying around.
 
-💡 **IMPORTANT:** Improper assembly and/or the use of improper/faulty batteries can present a fire hazard. We recommend using only high quality LiPo rechargeable batteries. **Before** connecting the battery, check the connector is correctly wired. The red wire needs to align with the positive "+" terminal, and the black wire needs to align with the negative "-" terminal. If the battery you have sourced has the polarity switched, it's possible to swap the wires by carefully lifting the plastic JST connector retainers.
+💡 **IMPORTANT:** Improper assembly and/or the use of improper/faulty batteries can present a fire hazard. We recommend using only high quality LiPo rechargeable batteries. **Before** connecting the battery, check the connector is correctly wired. The red wire needs to align with the positive "+" terminal, and the black wire needs to align with the negative "-" terminal. If the battery you have sourced has the polarity switched, it's possible to swap the wires by carefully lifting the plastic JST connector retainers. Never use a battery that is swollen, bent or punctured.
 
 ![Before connecting the battery check the connector is correctly wired](./IMG_3154-2.jpeg)
 *Before connecting the battery, check the connector is correctly wired.*
@@ -69,7 +69,7 @@ Here's an image showing your piggy's controls:
 ![Lightning Piggy Classic controls on the LILYGO T5 board: Wake-up, Reboot and Power](./T5-2.13-Buttons-1.jpeg)
 *Lightning Piggy's Controls*
 
-If you'd like to add a tilt switch, simply solder it between pins 32 and 3V3. Any standard tilt switches will work; for example, the SW-520D ball switch is a suitable option.
+If you'd like to add a tilt switch, simply solder it between pins 32 and 3V3. Any standard tilt switches will work; for example, the SW-520D ball switch is a suitable option. Soldering irons burn, so an adult should do that part, in an aired room and with the battery and USB unplugged.
 
 ### 2. Create a Wallet
 
@@ -197,6 +197,12 @@ The device should now connect to your Wi-Fi network and display your satoshi bal
 ### 5. Make a case and assemble the parts
 
 Time to get creative! Build your very own Lightning Piggy case out of any material you wish to use, and assemble the parts.
+
+> ⚠️ **CHOKING HAZARD:** Cases are built with small parts, such as screws, buttons and little printed pieces. Keep them, and the USB cable, away from children under 4. Put loose and spare pieces away when you finish, and if a piece comes loose later, keep the piggy out of their reach until it's fixed.
+>
+> **Hot printers:** The nozzle and bed can burn. Let them cool before you touch them, and keep the room aired.
+>
+> **Sharp edges and blades:** Supports and printed edges can cut. Trim away from your hands, and leave knives to an adult.
 
 💡 **IMPORTANT:** When installed correctly, the battery and/or board components should not get hot when it is being charged (i.e. the USB is connected to power and the battery is installed).
 

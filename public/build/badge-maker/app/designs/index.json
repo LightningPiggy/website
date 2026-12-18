@@ -253,5 +253,19 @@
   },
   "fit": true,
   "approved": true
+ },
+ {
+  "id": "bitcoin-runners",
+  "title": "Bitcoin Runners",
+  "svg": "designs/bitcoin-runners.svg",
+  "badge": "PLA Basic/Black",
+  "badgeHex": "#000000",
+  "style": "raised",
+  "thickness": 3.6,
+  "colours": {
+   "#E4BD68": "PLA Basic/Gold"
+  },
+  "fit": true,
+  "approved": true
  }
 ]

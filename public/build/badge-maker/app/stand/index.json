@@ -21,7 +21,7 @@
  {
   "id": "piggy",
   "title": "Piggy",
-  "version": 2,
+  "version": 3,
   "colour": "#F4A6B8",
   "file": "stand/piggy.json",
   "picture": "stand/piggy.png",
@@ -40,7 +40,7 @@
  {
   "id": "kitty",
   "title": "Kitty",
-  "version": 2,
+  "version": 3,
   "colour": "#F2A65A",
   "file": "stand/kitty.json",
   "picture": "stand/kitty.png",
@@ -59,7 +59,7 @@
  {
   "id": "bunny",
   "title": "Bunny",
-  "version": 2,
+  "version": 3,
   "colour": "#CFCFD6",
   "file": "stand/bunny.json",
   "picture": "stand/bunny.png",
@@ -78,7 +78,7 @@
  {
   "id": "lion",
   "title": "Lion",
-  "version": 2,
+  "version": 3,
   "colour": "#E8B04A",
   "file": "stand/lion.json",
   "picture": "stand/lion.png",
@@ -97,7 +97,7 @@
  {
   "id": "dino",
   "title": "Dino",
-  "version": 2,
+  "version": 3,
   "colour": "#7CC95A",
   "file": "stand/dino.json",
   "picture": "stand/dino.png",
@@ -116,7 +116,7 @@
  {
   "id": "penguin",
   "title": "Penguin",
-  "version": 2,
+  "version": 3,
   "colour": "#2B2D33",
   "file": "stand/penguin.json",
   "picture": "stand/penguin.png",
@@ -135,7 +135,7 @@
  {
   "id": "chicken",
   "title": "Chicken",
-  "version": 2,
+  "version": 3,
   "colour": "#F4F1E8",
   "file": "stand/chicken.json",
   "picture": "stand/chicken.png",

@@ -73,12 +73,12 @@ const isActive = (href: string) => {
       </a>
 
       <!-- Desktop Navigation -->
-      <div class="hidden min-[1152px]:flex items-center gap-1">
+      <div class="hidden lg:flex items-center min-[1152px]:gap-1">
         {navItems.map((item) => (
           <div class="relative group">
             <a
               href={item.href}
-              class={`px-3 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap ${
+              class={`px-2 min-[1152px]:px-3 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap ${
                 isActive(item.href)
                   ? 'text-pink bg-pink-light/30'
                   : item.label === 'Donate'
@@ -91,7 +91,7 @@ const isActive = (href: string) => {
               )}
               {item.label}
               {item.children && (
-                <svg class="inline-block w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="inline-block w-4 h-4 ml-0.5 min-[1152px]:ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                 </svg>
               )}
@@ -117,7 +117,7 @@ const isActive = (href: string) => {
       <!-- CTA Button -->
       <a
         href="/build/"
-        class="hidden min-[1152px]:inline-flex items-center whitespace-nowrap px-4 py-2 text-sm font-semibold text-white bg-pink rounded-full hover:bg-gray-900 transition-colors"
+        class="hidden lg:inline-flex items-center whitespace-nowrap px-3 min-[1152px]:px-4 py-2 text-sm font-semibold text-white bg-pink rounded-full hover:bg-gray-900 transition-colors"
       >
         Build Your Own
       </a>
@@ -125,7 +125,7 @@ const isActive = (href: string) => {
       <!-- Mobile Menu Button -->
       <button
         id="mobile-menu-button"
-        class="min-[1152px]:hidden p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg"
+        class="lg:hidden p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg"
         aria-label="Toggle menu"
       >
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -136,7 +136,7 @@ const isActive = (href: string) => {
   </nav>
 
   <!-- Mobile Navigation -->
-  <div id="mobile-menu" class="hidden min-[1152px]:hidden border-t border-gray-100 bg-white max-h-[calc(100vh-4rem)] overflow-y-auto overscroll-contain">
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-gray-100 bg-white max-h-[calc(100vh-4rem)] overflow-y-auto overscroll-contain">
     <div class="px-4 py-4 space-y-2">
       {navItems.map((item) => (
         <div>

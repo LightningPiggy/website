@@ -1,6 +1,6 @@
 {
  "title": "Piggy",
- "version": 2,
+ "version": 3,
  "unit": 0.01,
  "colour": "#F4A6B8",
  "data": "piggy.bin",
@@ -9,10 +9,10 @@
    "name": "body",
    "colour": "#F4A6B8",
    "main": true,
-   "points": 10007,
+   "points": 9996,
    "positions": 0,
-   "triangles": 20498,
-   "indices": 60044,
+   "triangles": 20474,
+   "indices": 59976,
    "wide": false
   },
   {
@@ -20,9 +20,9 @@
    "colour": "#F4A6B8",
    "main": true,
    "points": 1987,
-   "positions": 183032,
+   "positions": 182820,
    "triangles": 4002,
-   "indices": 194956,
+   "indices": 194744,
    "wide": false
   },
   {
@@ -30,9 +30,9 @@
    "colour": "#F4A6B8",
    "main": true,
    "points": 3245,
-   "positions": 218968,
+   "positions": 218756,
    "triangles": 6574,
-   "indices": 238440,
+   "indices": 238228,
    "wide": false
   },
   {
@@ -40,9 +40,9 @@
    "colour": "#D9547A",
    "main": false,
    "points": 378,
-   "positions": 277884,
+   "positions": 277672,
    "triangles": 772,
-   "indices": 280152,
+   "indices": 279940,
    "wide": false
   },
   {
@@ -50,9 +50,9 @@
    "colour": "#F4A6B8",
    "main": true,
    "points": 3215,
-   "positions": 284784,
+   "positions": 284572,
    "triangles": 6508,
-   "indices": 304076,
+   "indices": 303864,
    "wide": false
   },
   {
@@ -60,9 +60,9 @@
    "colour": "#D9547A",
    "main": false,
    "points": 387,
-   "positions": 343124,
+   "positions": 342912,
    "triangles": 789,
-   "indices": 345448,
+   "indices": 345236,
    "wide": false
   },
   {
@@ -70,9 +70,9 @@
    "colour": "#1A1A1A",
    "main": false,
    "points": 1380,
-   "positions": 350184,
+   "positions": 349972,
    "triangles": 2769,
-   "indices": 358464,
+   "indices": 358252,
    "wide": false
   },
   {
@@ -80,9 +80,9 @@
    "colour": "#FFFFFF",
    "main": false,
    "points": 231,
-   "positions": 375080,
+   "positions": 374868,
    "triangles": 464,
-   "indices": 376468,
+   "indices": 376256,
    "wide": false
   },
   {
@@ -90,9 +90,9 @@
    "colour": "#1A1A1A",
    "main": false,
    "points": 1372,
-   "positions": 379252,
+   "positions": 379040,
    "triangles": 2747,
-   "indices": 387484,
+   "indices": 387272,
    "wide": false
   },
   {
@@ -100,9 +100,9 @@
    "colour": "#FFFFFF",
    "main": false,
    "points": 227,
-   "positions": 403968,
+   "positions": 403756,
    "triangles": 457,
-   "indices": 405332,
+   "indices": 405120,
    "wide": false
   },
   {
@@ -110,9 +110,9 @@
    "colour": "#D9547A",
    "main": false,
    "points": 794,
-   "positions": 408076,
+   "positions": 407864,
    "triangles": 1590,
-   "indices": 412840,
+   "indices": 412628,
    "wide": false
   },
   {
@@ -120,9 +120,9 @@
    "colour": "#D9547A",
    "main": false,
    "points": 792,
-   "positions": 422380,
+   "positions": 422168,
    "triangles": 1591,
-   "indices": 427132,
+   "indices": 426920,
    "wide": false
   },
   {
@@ -130,9 +130,9 @@
    "colour": "#D9547A",
    "main": false,
    "points": 980,
-   "positions": 436680,
+   "positions": 436468,
    "triangles": 1956,
-   "indices": 442560,
+   "indices": 442348,
    "wide": false
   },
   {
@@ -140,9 +140,9 @@
    "colour": "#D9547A",
    "main": false,
    "points": 980,
-   "positions": 454296,
+   "positions": 454084,
    "triangles": 1956,
-   "indices": 460176,
+   "indices": 459964,
    "wide": false
   },
   {
@@ -150,9 +150,9 @@
    "colour": "#D9547A",
    "main": false,
    "points": 778,
-   "positions": 471912,
+   "positions": 471700,
    "triangles": 1559,
-   "indices": 476580,
+   "indices": 476368,
    "wide": false
   },
   {
@@ -160,9 +160,9 @@
    "colour": "#D9547A",
    "main": false,
    "points": 778,
-   "positions": 485936,
+   "positions": 485724,
    "triangles": 1559,
-   "indices": 490604,
+   "indices": 490392,
    "wide": false
   },
   {
@@ -170,9 +170,9 @@
    "colour": "#D9547A",
    "main": false,
    "points": 778,
-   "positions": 499960,
+   "positions": 499748,
    "triangles": 1559,
-   "indices": 504628,
+   "indices": 504416,
    "wide": false
   },
   {
@@ -180,9 +180,9 @@
    "colour": "#D9547A",
    "main": false,
    "points": 777,
-   "positions": 513984,
+   "positions": 513772,
    "triangles": 1557,
-   "indices": 518648,
+   "indices": 518436,
    "wide": false
   },
   {
@@ -190,9 +190,9 @@
    "colour": "#F4A6B8",
    "main": true,
    "points": 4234,
-   "positions": 527992,
+   "positions": 527780,
    "triangles": 8790,
-   "indices": 553396,
+   "indices": 553184,
    "wide": false
   },
   {
@@ -200,9 +200,9 @@
    "colour": "#F6C106",
    "main": false,
    "points": 450,
-   "positions": 606136,
+   "positions": 605924,
    "triangles": 896,
-   "indices": 608836,
+   "indices": 608624,
    "wide": false
   },
   {
@@ -210,9 +210,9 @@
    "colour": "#F4A6B8",
    "main": true,
    "points": 11319,
-   "positions": 614212,
+   "positions": 614000,
    "triangles": 22806,
-   "indices": 682128,
+   "indices": 681916,
    "wide": false
   }
  ],

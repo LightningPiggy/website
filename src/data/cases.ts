@@ -145,7 +145,7 @@ export const cases = [
       displaySize: '2 inch',
       os: 'MicroPythonOS',
       material: 'Stand: PLA or PETG | Badges: PLA (multi-colour)',
-      printing: 'Prints support-free, every piece turned the way it prints. Add rafts to secure the two buttons to the printer bed. The badges print flat, each colour its own part, with 0.2 mm layers; the README and assembly sheet in the download cover colours, settings and assembly.',
+      printing: 'Prints support-free, every piece turned the way it prints. Add rafts to secure the two buttons to the printer bed. The badges print flat, each colour its own part, with 0.2 mm layers. If Bambu Studio warns of a "floating cantilever" on an animal\'s body, go ahead: it\'s the flat ceiling of the camera opening, which is held on both sides. The README and assembly sheet in the download cover colours, settings and assembly.',
       extraHardware: [
         { label: 'M2 x8mm screws (Qty 4)', links: [
           { url: 'https://www.amazon.co.uk/dp/B00XP4UCBA', source: 'amazon.co.uk' },

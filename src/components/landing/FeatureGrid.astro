@@ -1,0 +1,320 @@
+---
+// Feature tiles, a live version of the Lightning Piggy feature flyer.
+// Every size is written in flyer pixels times --u. The tiles keep a fixed,
+// small size and never stretch to fill a wide window: where there is room
+// (a container of 1000px or more) the flyer's 12 x 8 layout is shown at up to
+// 0.62 screen px per flyer px, centred; otherwise the tiles flow in DOM order
+// into fixed-width columns (two to four, as many as fit), centred.
+---
+
+<div class="fg-wrap">
+  <div class="fg">
+
+<!-- HERO DEVICE -->
+<div class="t t-device" role="img" aria-label="A Lightning Piggy touchscreen showing a balance of 21,000 sats, recent payment messages, a QR code to receive and the Lightning Piggy hero" style="grid-area:3/4/7/10;background:radial-gradient(ellipse at 50% 58%,#ffd6ec 0%,#f6eef3 45%,#ececf0 80%);padding:0">
+ <img src="/images/features/lightningpiggy-logo.png" alt="" loading="lazy" decoding="async" style="position:absolute;top:calc(var(--u)*22);left:calc(var(--u)*22);height:calc(var(--u)*36)">
+ <div style="width:calc(var(--u)*672);height:calc(var(--u)*456);border-radius:calc(var(--u)*20);background:linear-gradient(160deg,#3a3a42,#16161b);padding:calc(var(--u)*12);box-shadow:0 calc(var(--u)*34) calc(var(--u)*60) rgba(120,0,70,.28),0 calc(var(--u)*6) calc(var(--u)*14) rgba(0,0,0,.25),inset 0 calc(var(--u)*1) 0 rgba(255,255,255,.18);margin-top:0;position:relative">
+  <div style="width:calc(var(--u)*648);height:calc(var(--u)*432);overflow:hidden;border-radius:calc(var(--u)*4);background:#fff">
+ <div class="mpos" style="width:calc(var(--u)*480);height:calc(var(--u)*320);position:relative;background:#fff;transform:scale(1.35);transform-origin:0 0;color:#000;text-align:left">
+  <div style="position:absolute;left:calc(var(--u)*2);top:calc(var(--u)*41);width:calc(var(--u)*305);height:calc(var(--u)*1);background:#000"></div>
+  <div style="position:absolute;left:calc(var(--u)*3);top:0;font-size:calc(var(--u)*28);line-height:calc(var(--u)*34);letter-spacing:calc(var(--u)*-.2)">21,000<span style="font-size:calc(var(--u)*20)"> sats</span></div>
+  <svg style="position:absolute;left:calc(var(--u)*304);top:calc(var(--u)*6);height:calc(var(--u)*28)" viewBox="0 0 320 512"><path fill="#FFD700" d="M296 160H180.6l42.6-129.8C227.2 15 215.7 0 200 0H56C44 0 33.8 8.9 32.2 20.8l-32 240C-1.7 275.2 9.5 288 24 288h118.7L96.6 482.5c-3.6 15.2 8 29.5 23.3 29.5 8.4 0 16.4-4.4 20.8-12l176-304c9.3-15.9-2.2-36-20.7-36z"/></svg>
+  <div style="position:absolute;left:calc(var(--u)*328);top:calc(var(--u)*8);width:calc(var(--u)*144);height:calc(var(--u)*144);display:flex;align-items:center;justify-content:center;background:#fff"><img src="/images/features/qr.svg" alt="" loading="lazy" decoding="async" style="width:calc(var(--u)*113);height:calc(var(--u)*113)"></div>
+  <div style="position:absolute;left:calc(var(--u)*4);top:calc(var(--u)*53);width:calc(var(--u)*318);font-size:calc(var(--u)*16);line-height:calc(var(--u)*19);white-space:pre-wrap">2,100 sats: Well done for saving!
+500 sats: Happy birthday from Grandma
+21 sats: Thanks for helping today
+1,000 sats received!
+210 sats: Pocket money
+5,000 sats: Merry Christmas!
+100 sats: Tidied my room
+2,500 sats: Tooth fairy
+50 sats: Zap from Uncle Joe
+1,000 sats received!
+300 sats: Washed the car
+4,200 sats: Birthday money
+69 sats: Nice piggy!</div>
+  <img src="/images/features/hero_lightningpiggy.png" alt="" loading="lazy" decoding="async" style="position:absolute;left:calc(var(--u)*340);top:calc(var(--u)*151);width:calc(var(--u)*120);height:calc(var(--u)*150)">
+  <svg style="position:absolute;left:calc(var(--u)*443);top:calc(var(--u)*283);height:calc(var(--u)*24)" viewBox="0 0 512 512"><path fill="#000" d="M487.4 315.7l-42.6-24.6c4.3-23.2 4.3-47 0-70.2l42.6-24.6c4.9-2.8 7.1-8.6 5.5-14-11.1-35.6-30-67.8-54.7-94.6-3.8-4.1-10-5.1-14.8-2.3L380.8 110c-17.9-15.4-38.5-27.3-60.8-35.1V25.8c0-5.6-3.9-10.5-9.4-11.7-36.7-8.2-74.3-7.8-109.2 0-5.5 1.2-9.4 6.1-9.4 11.7V75c-22.2 7.9-42.8 19.8-60.8 35.1L88.7 85.5c-4.9-2.8-11-1.9-14.8 2.3-24.7 26.7-43.6 58.9-54.7 94.6-1.7 5.4.6 11.2 5.5 14L67.3 221c-4.3 23.2-4.3 47 0 70.2l-42.6 24.6c-4.9 2.8-7.1 8.6-5.5 14 11.1 35.6 30 67.8 54.7 94.6 3.8 4.1 10 5.1 14.8 2.3l42.6-24.6c17.9 15.4 38.5 27.3 60.8 35.1v49.2c0 5.6 3.9 10.5 9.4 11.7 36.7 8.2 74.3 7.8 109.2 0 5.5-1.2 9.4-6.1 9.4-11.7v-49.2c22.2-7.9 42.8-19.8 60.8-35.1l42.6 24.6c4.9 2.8 11 1.9 14.8-2.3 24.7-26.7 43.6-58.9 54.7-94.6 1.5-5.5-.7-11.3-5.6-14.1zM256 336c-44.1 0-80-35.9-80-80s35.9-80 80-80 80 35.9 80 80-35.9 80-80 80z"/></svg>
+ </div>
+</div>
+ 
+ </div>
+</div>
+
+<!-- Lightning native -->
+<div class="t t-lightning s1" style="grid-area:1/1/4/3;background:linear-gradient(165deg,#fde3f1,#f6f0f4 70%)">
+ <svg aria-hidden="true" style="width:calc(var(--u)*190);height:calc(var(--u)*190);flex:none" viewBox="0 0 100 100"><defs><linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fb0"/><stop offset="1" stop-color="#EC008C"/></linearGradient></defs>
+  <circle cx="50" cy="50" r="42" fill="none" stroke="url(#ring)" stroke-width="9"/>
+  <path d="M56 16 L30 55 H48 L42 84 L70 43 H52 Z" fill="#FFD000" stroke="#e0a800" stroke-width="2" stroke-linejoin="round"/></svg>
+ <div class="lbl" style="margin-top:calc(var(--u)*26)">Lightning native</div>
+ <div class="sub">Instant, low-cost bitcoin</div>
+</div>
+
+<!-- OTA -->
+<div class="t t-ota s1" style="grid-area:1/3/4/4;justify-content:space-between;padding:calc(var(--u)*26) calc(var(--u)*12)">
+ <div class="lbl" style="font-size:calc(var(--u)*23);white-space:nowrap">Over-the-air<br>updates</div>
+ <svg aria-hidden="true" style="width:calc(var(--u)*96);height:calc(var(--u)*200);flex:none" viewBox="0 0 48 100"><defs><linearGradient id="ota" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff63b8"/><stop offset="1" stop-color="#EC008C"/></linearGradient></defs>
+  <rect x="20" y="4" width="8" height="58" rx="4" fill="url(#ota)"/><path d="M8 50 L24 70 L40 50" fill="none" stroke="#EC008C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="6" y="80" width="36" height="14" rx="5" fill="#c9c9d1"/><circle cx="34" cy="87" r="2.6" fill="#7ee08a"/></svg>
+ <div class="sub" style="margin:0;font-size:calc(var(--u)*18)">No<br>re-flashing</div>
+</div>
+
+<!-- Heroes -->
+<div class="t t-heroes" style="grid-area:1/4/3/6;flex-direction:row;gap:calc(var(--u)*14);padding:calc(var(--u)*18) calc(var(--u)*26)">
+ <div style="text-align:left">
+  <div class="big" style="font-size:calc(var(--u)*104);background:linear-gradient(180deg,#ff3fa8,#c3006f);-webkit-background-clip:text;background-clip:text;color:transparent">25</div>
+  <div class="lbl" style="font-size:calc(var(--u)*25)">heroes</div>
+  <div class="sub" style="font-size:calc(var(--u)*18)">or your own picture</div>
+ </div>
+ <div style="position:relative;width:calc(var(--u)*130);height:calc(var(--u)*190);flex:none">
+  <img src="/images/features/hero_lightningpenguin.png" alt="" loading="lazy" decoding="async" style="position:absolute;width:calc(var(--u)*80);left:calc(var(--u)*-6);top:calc(var(--u)*6);transform:rotate(-8deg)">
+  <img src="/images/features/hero_torogoz.png" alt="" loading="lazy" decoding="async" style="position:absolute;width:calc(var(--u)*80);left:calc(var(--u)*52);top:0;transform:rotate(7deg)">
+  <img src="/images/features/hero_hodlnaut.png" alt="" loading="lazy" decoding="async" style="position:absolute;width:calc(var(--u)*96);left:calc(var(--u)*14);top:calc(var(--u)*66)">
+ </div>
+</div>
+
+<!-- Wallet choice -->
+<div class="t t-wallet" style="grid-area:1/6/3/8">
+ <div class="lbl">Choose your wallet</div>
+ <div style="display:flex;flex-wrap:wrap;gap:calc(var(--u)*10);justify-content:center;margin:calc(var(--u)*20) 0 calc(var(--u)*16)">
+  <span style="background:#fff;border-radius:calc(var(--u)*999);padding:calc(var(--u)*9) calc(var(--u)*18);font-weight:700;font-size:calc(var(--u)*22);color:#673ab7;box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.08)">LNbits</span>
+  <span style="background:#fff;border-radius:calc(var(--u)*999);padding:calc(var(--u)*9) calc(var(--u)*18);font-weight:700;font-size:calc(var(--u)*22);color:#c06a00;box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.08)">NWC</span>
+  <span style="background:#fff;border-radius:calc(var(--u)*999);padding:calc(var(--u)*9) calc(var(--u)*18);font-weight:700;font-size:calc(var(--u)*22);color:var(--ink);box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.08)">Your own node</span>
+ </div>
+ <div class="sub" style="margin:0">No keys on the device</div>
+</div>
+
+<!-- Live updates -->
+<div class="t t-live" style="grid-area:7/6/9/8">
+ <div style="display:flex;align-items:center;gap:calc(var(--u)*16)">
+  <svg aria-hidden="true" style="width:calc(var(--u)*56);height:calc(var(--u)*56);flex:none" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#2ecc71" opacity=".15"/><circle cx="28" cy="28" r="18" fill="#2ecc71" opacity=".28"/><circle cx="28" cy="28" r="10" fill="#22b45e"/></svg>
+  <div class="big" style="font-size:calc(var(--u)*92)">Live</div>
+ </div>
+ <div class="sub" style="font-size:calc(var(--u)*20);margin-top:calc(var(--u)*10)">New payments appear<br>the moment they arrive</div>
+</div>
+
+<!-- Celebrations -->
+<div class="t t-celebrate" style="grid-area:3/10/5/13;flex-direction:row;gap:calc(var(--u)*22);padding:calc(var(--u)*20) calc(var(--u)*30);justify-content:flex-start;text-align:left">
+ <div style="position:relative;width:calc(var(--u)*150);height:calc(var(--u)*150);flex:none">
+  <svg aria-hidden="true" style="width:calc(var(--u)*150);height:calc(var(--u)*150);flex:none" viewBox="0 0 150 150">
+   <g stroke-linecap="round" stroke-width="7">
+    <line x1="75" y1="10" x2="75" y2="26" stroke="#FFD000"/><line x1="75" y1="124" x2="75" y2="140" stroke="#EC008C"/>
+    <line x1="10" y1="75" x2="26" y2="75" stroke="#3d7bff"/><line x1="124" y1="75" x2="140" y2="75" stroke="#2ecc71"/>
+    <line x1="29" y1="29" x2="40" y2="40" stroke="#EC008C"/><line x1="110" y1="110" x2="121" y2="121" stroke="#FFD000"/>
+    <line x1="121" y1="29" x2="110" y2="40" stroke="#F7931A"/><line x1="29" y1="121" x2="40" y2="110" stroke="#3d7bff"/></g>
+   <circle cx="75" cy="75" r="36" fill="#F7931A"/>
+   <text x="75" y="91" text-anchor="middle" font-family="Inter" font-weight="800" font-size="46" fill="#fff" transform="rotate(14 75 75)">₿</text>
+  </svg>
+ </div>
+ <div><div class="lbl">Celebrations</div><div class="sub">Confetti, the Bitcoin head burst and payment sounds</div></div>
+</div>
+
+<!-- Receive QR -->
+<div class="t t-qr s1" style="grid-area:4/1/6/2;padding:calc(var(--u)*16) calc(var(--u)*10)">
+ <div style="background:#fff;padding:calc(var(--u)*9);border-radius:calc(var(--u)*12);box-shadow:0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.1)"><img src="/images/features/qr.svg" alt="" loading="lazy" decoding="async" style="width:calc(var(--u)*82);display:block"></div>
+ <div class="lbl" style="font-size:calc(var(--u)*22);margin-top:calc(var(--u)*16)">Receive<br>by QR</div>
+</div>
+
+<!-- DIY cases -->
+<div class="t t-diy s1" style="grid-area:7/8/9/9;padding:calc(var(--u)*14) calc(var(--u)*8)">
+ <svg aria-hidden="true" style="width:calc(var(--u)*84);height:calc(var(--u)*70);flex:none" viewBox="0 0 84 70">
+  <rect x="4" y="22" width="76" height="44" rx="6" fill="#EC008C"/>
+  <rect x="12" y="8" width="18" height="16" rx="4" fill="#ff4fae"/><rect x="33" y="8" width="18" height="16" rx="4" fill="#ff4fae"/><rect x="54" y="8" width="18" height="16" rx="4" fill="#ff4fae"/>
+  <rect x="4" y="22" width="76" height="6" fill="#000" opacity=".08"/></svg>
+ <div class="lbl" style="font-size:calc(var(--u)*22);margin-top:calc(var(--u)*14)">DIY<br>cases</div>
+</div>
+
+<!-- Two wallets -->
+<div class="t t-two" style="grid-area:4/2/6/4;padding:calc(var(--u)*18)">
+ <div style="display:flex;background:#d9d9e0;border-radius:calc(var(--u)*999);padding:calc(var(--u)*6);gap:calc(var(--u)*4)">
+  <div style="background:var(--pink);color:#fff;border-radius:calc(var(--u)*999);padding:calc(var(--u)*10) calc(var(--u)*18);font-weight:700;font-size:calc(var(--u)*18);white-space:nowrap">⚡ Lightning</div>
+  <div style="color:#555;border-radius:calc(var(--u)*999);padding:calc(var(--u)*10) calc(var(--u)*14);font-weight:700;font-size:calc(var(--u)*18);white-space:nowrap">On-chain</div>
+ </div>
+ <div class="lbl" style="font-size:calc(var(--u)*25);margin-top:calc(var(--u)*20)">Two wallets</div>
+ <div class="sub" style="font-size:calc(var(--u)*18)">Switch with one tap</div>
+</div>
+
+<!-- Screens -->
+<div class="t t-screens" style="grid-area:5/10/7/13">
+ <div style="display:flex;align-items:flex-end;gap:calc(var(--u)*22);height:calc(var(--u)*118)">
+  <div style="text-align:center"><div style="width:calc(var(--u)*44);height:calc(var(--u)*58);border:calc(var(--u)*6) solid #3a3a42;border-radius:calc(var(--u)*9);background:linear-gradient(#ffe0f0,#fff)"></div><div class="big" style="font-size:calc(var(--u)*24);letter-spacing:calc(var(--u)*-.5);margin-top:calc(var(--u)*8)">2″</div></div>
+  <div style="text-align:center"><div style="width:calc(var(--u)*100);height:calc(var(--u)*68);border:calc(var(--u)*6) solid #3a3a42;border-radius:calc(var(--u)*10);background:linear-gradient(#ffe0f0,#fff)"></div><div class="big" style="font-size:calc(var(--u)*24);letter-spacing:calc(var(--u)*-.5);margin-top:calc(var(--u)*8)">3.5″</div></div>
+  <div style="text-align:center"><div style="width:calc(var(--u)*134);height:calc(var(--u)*84);border:calc(var(--u)*6) solid #3a3a42;border-radius:calc(var(--u)*11);background:linear-gradient(#ffe0f0,#fff)"></div><div class="big" style="font-size:calc(var(--u)*24);letter-spacing:calc(var(--u)*-.5);margin-top:calc(var(--u)*8)">4.3″</div></div>
+ </div>
+ <div class="lbl" style="margin-top:calc(var(--u)*18)">Colour touchscreens</div>
+</div>
+
+<!-- Open source MicroPython -->
+<div class="t t-opensource" style="grid-area:1/8/3/11;background:linear-gradient(120deg,#ffe7f4 0%,#fff1dc 40%,#e3ecff 75%,#f3e6ff 100%)">
+ <div class="big" style="font-size:calc(var(--u)*68);white-space:nowrap;letter-spacing:calc(var(--u)*-2);background:linear-gradient(90deg,#EC008C,#ff7a2e 45%,#3d7bff 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:calc(var(--u)*6)">Open source</div>
+ <div class="sub" style="font-size:calc(var(--u)*23);color:#4d4d58;margin-top:calc(var(--u)*10)">Customise the MicroPython code.<br>An easy first language for smart savers.</div>
+</div>
+
+<!-- Cold storage -->
+<div class="t t-cold" style="grid-area:6/1/9/4;background:linear-gradient(150deg,#fff1de 0%,#ffe4f2 55%,#e9e4ff 100%)">
+ <svg aria-hidden="true" style="width:calc(var(--u)*170);height:calc(var(--u)*170);flex:none" viewBox="0 0 100 100"><defs><linearGradient id="vault" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#F7931A"/></linearGradient></defs>
+  <rect x="8" y="8" width="84" height="84" rx="16" fill="url(#vault)"/><rect x="16" y="16" width="68" height="68" rx="11" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.5"/>
+  <circle cx="50" cy="50" r="22" fill="none" stroke="#fff" stroke-width="5"/>
+  <g stroke="#fff" stroke-width="5" stroke-linecap="round"><line x1="50" y1="24" x2="50" y2="34"/><line x1="50" y1="66" x2="50" y2="76"/><line x1="24" y1="50" x2="34" y2="50"/><line x1="66" y1="50" x2="76" y2="50"/></g>
+  <text x="50" y="58" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#fff">₿</text></svg>
+ <div class="lbl" style="font-size:calc(var(--u)*34);margin-top:calc(var(--u)*22)">Cold storage</div>
+ <div class="sub" style="font-size:calc(var(--u)*21)">Watch-only on-chain balance,<br>plus auto move to on-chain with LNbits</div>
+</div>
+
+<!-- Easy setup -->
+<div class="t t-setup s1" style="grid-area:7/4/9/6">
+ <div style="width:calc(var(--u)*230);height:calc(var(--u)*116);border-radius:calc(var(--u)*12);flex:none;background:#fff;box-shadow:0 calc(var(--u)*2) calc(var(--u)*6) rgba(0,0,0,.1);overflow:hidden">
+  <div style="height:calc(var(--u)*22);background:#ececf1;display:flex;gap:calc(var(--u)*5);align-items:center;padding-left:calc(var(--u)*10)"><i style="width:calc(var(--u)*8);height:calc(var(--u)*8);border-radius:50%;background:#ff6b6b"></i><i style="width:calc(var(--u)*8);height:calc(var(--u)*8);border-radius:50%;background:#ffd166"></i><i style="width:calc(var(--u)*8);height:calc(var(--u)*8);border-radius:50%;background:#6bd47b"></i></div>
+  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*8);height:calc(var(--u)*94)"><img src="/images/features/mpos-logo-dark.png" alt="" loading="lazy" decoding="async" style="width:calc(var(--u)*160);display:block"><span style="background:var(--pink);color:#fff;font-weight:700;font-size:calc(var(--u)*17);border-radius:calc(var(--u)*999);padding:calc(var(--u)*6) calc(var(--u)*20)">Install</span></div>
+ </div>
+ <div class="lbl" style="font-size:calc(var(--u)*24);margin-top:calc(var(--u)*10)">Easy setup</div>
+ <div class="sub" style="font-size:calc(var(--u)*17);margin-top:calc(var(--u)*2)">Web installer, then scan your wallet</div>
+</div>
+
+<!-- Hidden game -->
+<div class="t t-game s1" style="grid-area:1/11/3/13;justify-content:flex-end;padding-bottom:calc(var(--u)*20)">
+ <div style="position:absolute;top:calc(var(--u)*22);left:0;right:0;height:calc(var(--u)*120)">
+  <img src="/images/features/bolt.png" alt="" loading="lazy" decoding="async" class="px" style="position:absolute;width:calc(var(--u)*22);left:58%;top:calc(var(--u)*14)">
+  <img src="/images/features/bolt.png" alt="" loading="lazy" decoding="async" class="px" style="position:absolute;width:calc(var(--u)*18);left:78%;top:calc(var(--u)*40)">
+  <img src="/images/features/piggy_run1.png" alt="" loading="lazy" decoding="async" class="px" style="position:absolute;width:calc(var(--u)*74);left:26%;top:calc(var(--u)*24)">
+  <div style="position:absolute;left:calc(var(--u)*24);right:calc(var(--u)*24);top:calc(var(--u)*122);height:calc(var(--u)*4);border-radius:calc(var(--u)*2);background:#bdbdc6"></div>
+ </div>
+ <div class="lbl" style="font-size:calc(var(--u)*24)">Hidden game</div>
+ <div class="sub" style="font-size:calc(var(--u)*18);margin-top:calc(var(--u)*4)">Triple-tap the ⚡ to play</div>
+</div>
+
+<!-- Classic Piggy -->
+<div class="t t-classic" style="grid-area:7/9/9/13;flex-direction:row;gap:calc(var(--u)*24);padding:calc(var(--u)*20) calc(var(--u)*26);justify-content:flex-start;text-align:left">
+ <div style="flex:none;padding:calc(var(--u)*10) calc(var(--u)*12);border-radius:calc(var(--u)*12);background:#1d1d22;box-shadow:0 calc(var(--u)*4) calc(var(--u)*10) rgba(0,0,0,.18)"><img src="/images/features/epaper.png" alt="" loading="lazy" decoding="async" style="width:calc(var(--u)*290);height:calc(var(--u)*141);display:block;border-radius:calc(var(--u)*2)"></div>
+ <div><div class="lbl" style="font-size:calc(var(--u)*29)">Classic Piggy</div><div class="sub" style="font-size:calc(var(--u)*19)">E-paper that keeps your balance on screen with the power off, ultra low power and fiat value</div></div>
+</div>
+  </div>
+</div>
+
+<style>
+  @font-face {
+    font-family: 'Montserrat LVGL';
+    src: url('/fonts/montserrat-lvgl-subset.woff2') format('woff2');
+    font-display: swap;
+  }
+
+  .fg-wrap {
+    container-type: inline-size;
+  }
+  .fg {
+    /* Two 290-unit columns always fit; never larger than 0.62px a unit. */
+    --ub: min(0.62px, calc((100cqw - 2.25rem) / 580));
+    --u: var(--ub);
+    --pink: #ec008c;
+    --ink: #2b2b33;
+    --muted: #5d5d68;
+    display: grid;
+    grid-template-columns: repeat(2, calc(var(--u) * 290));
+    grid-auto-flow: dense;
+    gap: 0.75rem;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 0.75rem;
+    background: #e6e6eb;
+    border-radius: 1.75rem;
+    color: var(--ink);
+  }
+  .fg :global(.t) {
+    grid-column: span 2;
+    min-height: calc(var(--u) * 230);
+    border-radius: calc(var(--u) * 34);
+    background: linear-gradient(160deg, #f6f6f8, #e9e9ee);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 -14px 30px rgba(0, 0, 0, 0.035), 0 1px 2px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: calc(var(--u) * 22);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Narrow: drop the flyer's grid placement; tiles flow in DOM order. */
+  @container (max-width: 999.98px) {
+    .fg :global(.t) { grid-area: auto !important; grid-column: span 2 !important; }
+    .fg :global(.t.s1) { grid-column: span 1 !important; }
+    .fg :global(.t-device) {
+      /* The device is about 760 units wide; two columns are 580. */
+      --u: calc(var(--ub) * 0.76);
+      padding: calc(var(--u) * 84) calc(var(--u) * 24) calc(var(--u) * 40) !important;
+    }
+    .fg :global(.t-classic) {
+      flex-direction: column !important;
+      text-align: center !important;
+      justify-content: center !important;
+    }
+    .fg :global(.t-ota) { justify-content: center !important; gap: calc(var(--u) * 12); }
+    .fg :global(.t-game) { min-height: calc(var(--u) * 260); }
+  }
+  /* In between: as many 290-unit columns as fit, up to four. The device takes
+     a full row; six tiles are single and the rest double. */
+  @container (min-width: 560px) and (max-width: 999.98px) {
+    .fg {
+      --ub: min(0.62px, calc((100cqw - 3rem) / 870));
+      grid-template-columns: repeat(3, calc(var(--u) * 290));
+    }
+    .fg :global(.t-device) { --u: var(--ub); grid-column: span 3 !important; }
+  }
+  /* Three columns only: pair each double tile with a single one, and give the
+     last three tiles a full row each, so no row is left with a gap. */
+  @container (min-width: 560px) and (max-width: 739.98px) {
+    .fg :global(.t-heroes) { order: 1; }
+    .fg :global(.t-lightning) { order: 2; }
+    .fg :global(.t-wallet) { order: 3; }
+    .fg :global(.t-ota) { order: 4; }
+    .fg :global(.t-live) { order: 5; }
+    .fg :global(.t-qr) { order: 6; }
+    .fg :global(.t-celebrate) { order: 7; }
+    .fg :global(.t-diy) { order: 8; }
+    .fg :global(.t-two) { order: 9; }
+    .fg :global(.t-setup) { order: 10; }
+    .fg :global(.t-screens) { order: 11; }
+    .fg :global(.t-game) { order: 12; }
+    .fg :global(.t-opensource) { order: 13; grid-column: span 3 !important; }
+    .fg :global(.t-cold) { order: 14; grid-column: span 3 !important; }
+    .fg :global(.t-classic) { order: 15; grid-column: span 3 !important; }
+  }
+  @container (min-width: 740px) and (max-width: 999.98px) {
+    .fg {
+      --ub: min(0.62px, calc((100cqw - 3.75rem) / 1160));
+      grid-template-columns: repeat(4, calc(var(--u) * 290));
+    }
+    .fg :global(.t-device) { grid-column: span 4 !important; }
+  }
+  /* Wide: the flyer layout at a fixed size, centred. */
+  @container (min-width: 1000px) {
+    .fg {
+      --ub: min(0.62px, calc((100cqw - 1.5rem) / 1876));
+      width: calc(var(--u) * 1876 + 1.5rem);
+      height: calc(var(--u) * 1036 + 1.5rem);
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: repeat(8, minmax(0, 1fr));
+      grid-auto-flow: row;
+      gap: calc(var(--u) * 16);
+    }
+    .fg :global(.t) { min-height: 0; }
+  }
+
+  .fg :global(.lbl) {
+    font-weight: 600;
+    font-size: calc(var(--u) * 27);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .fg :global(.sub) {
+    font-weight: 500;
+    font-size: calc(var(--u) * 20);
+    line-height: 1.25;
+    color: var(--muted);
+    margin-top: calc(var(--u) * 6);
+  }
+  .fg :global(.big) { font-weight: 800; letter-spacing: -0.03em; line-height: 0.95; }
+  .fg :global(.px) { image-rendering: pixelated; }
+  .fg :global(.mpos) { font-family: 'Montserrat LVGL', 'Montserrat', sans-serif; }
+</style>

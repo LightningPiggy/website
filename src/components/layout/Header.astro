@@ -1,6 +1,14 @@
 ---
 const navItems = [
-  { label: 'About', href: '/about/' },
+  {
+    label: 'About',
+    href: '/about/',
+    children: [
+      { label: 'About Us', href: '/about/' },
+      { label: 'Features', href: '/features/' },
+      { label: 'Origin Story', href: '/about/origin-story/' },
+    ]
+  },
   {
     label: 'Build',
     href: '/build/',
@@ -65,12 +73,12 @@ const isActive = (href: string) => {
       </a>
 
       <!-- Desktop Navigation -->
-      <div class="hidden lg:flex items-center gap-1">
+      <div class="hidden lg:flex items-center min-[1152px]:gap-1">
         {navItems.map((item) => (
           <div class="relative group">
             <a
               href={item.href}
-              class={`px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
+              class={`px-2 min-[1152px]:px-3 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap ${
                 isActive(item.href)
                   ? 'text-pink bg-pink-light/30'
                   : item.label === 'Donate'
@@ -83,7 +91,7 @@ const isActive = (href: string) => {
               )}
               {item.label}
               {item.children && (
-                <svg class="inline-block w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="inline-block w-4 h-4 ml-0.5 min-[1152px]:ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                 </svg>
               )}
@@ -109,7 +117,7 @@ const isActive = (href: string) => {
       <!-- CTA Button -->
       <a
         href="/build/"
-        class="hidden lg:inline-flex items-center px-4 py-2 text-sm font-semibold text-white bg-pink rounded-full hover:bg-gray-900 transition-colors"
+        class="hidden lg:inline-flex items-center whitespace-nowrap px-3 min-[1152px]:px-4 py-2 text-sm font-semibold text-white bg-pink rounded-full hover:bg-gray-900 transition-colors"
       >
         Build Your Own
       </a>
@@ -119,40 +127,61 @@ const isActive = (href: string) => {
         id="mobile-menu-button"
         class="lg:hidden p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg"
         aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
       >
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
       </button>
     </div>
   </nav>
 
-  <!-- Mobile Navigation -->
-  <div id="mobile-menu" class="hidden lg:hidden border-t border-gray-100 bg-white max-h-[calc(100vh-4rem)] overflow-y-auto overscroll-contain">
-    <div class="px-4 py-4 space-y-2">
-      {navItems.map((item) => (
+  <!-- Mobile Navigation: top-level items only, each section's links open on
+       tap. A full-width sheet on phones, a dropdown panel from sm up. -->
+  <div
+    id="mobile-menu"
+    class="hidden lg:hidden absolute inset-x-0 top-full border-t border-gray-100 bg-white shadow-lg max-h-[calc(100vh-4rem)] overflow-y-auto overscroll-contain sm:inset-x-auto sm:right-4 sm:mt-2 sm:w-80 sm:rounded-2xl sm:border sm:max-h-[calc(100vh-6rem)]"
+  >
+    <div class="px-3 py-3 space-y-0.5">
+      {navItems.map((item, i) => (
         <div>
-          <a
-            href={item.href}
-            class={`block px-3 py-2 text-base font-medium rounded-lg ${
-              isActive(item.href)
-                ? 'text-pink bg-pink-light/30'
-                : item.label === 'Donate'
-                  ? 'text-pink hover:text-pink hover:bg-pink-light/30'
-                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
-            }`}
-          >
-            {item.label === 'Donate' && (
-              <svg class="inline-block w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <div class="flex items-center">
+            <a
+              href={item.href}
+              class={`flex-1 px-3 py-2 text-base font-medium rounded-lg ${
+                isActive(item.href)
+                  ? 'text-pink bg-pink-light/30'
+                  : item.label === 'Donate'
+                    ? 'text-pink hover:text-pink hover:bg-pink-light/30'
+                    : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'
+              }`}
+            >
+              {item.label === 'Donate' && (
+                <svg class="inline-block w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              )}
+              {item.label}
+            </a>
+            {item.children && (
+              <button
+                type="button"
+                class="mobile-section-toggle p-2 ml-1 text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded-lg"
+                aria-expanded="false"
+                aria-controls={`mobile-section-${i}`}
+                aria-label={`Show ${item.label} links`}
+              >
+                <svg class="w-5 h-5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
             )}
-            {item.label}
-          </a>
+          </div>
           {item.children && (
-            <div class="ml-4 mt-1 space-y-1">
+            <div id={`mobile-section-${i}`} class="hidden ml-3 pl-3 border-l border-gray-100 mb-1 space-y-0.5">
               {item.children.map((child) => (
                 <a
                   href={child.href}
-                  class="block px-3 py-2 text-sm text-gray-500 hover:text-gray-900 hover:bg-gray-50 rounded-lg"
+                  class="block px-3 py-1.5 text-sm text-gray-500 hover:text-gray-900 hover:bg-gray-50 rounded-lg"
                 >
                   {child.label}
                 </a>
@@ -163,7 +192,7 @@ const isActive = (href: string) => {
       ))}
       <a
         href="/build/"
-        class="block w-full text-center px-4 py-3 text-base font-semibold text-white bg-pink rounded-full hover:bg-gray-900 transition-colors mt-4"
+        class="block w-full text-center px-4 py-2.5 text-base font-semibold text-white bg-pink rounded-full hover:bg-gray-900 transition-colors !mt-3"
       >
         Build Your Own
       </a>
@@ -175,8 +204,25 @@ const isActive = (href: string) => {
   const menuButton = document.getElementById('mobile-menu-button');
   const mobileMenu = document.getElementById('mobile-menu');
 
-  menuButton?.addEventListener('click', () => {
-    mobileMenu?.classList.toggle('hidden');
+  const setMenuOpen = (open: boolean) => {
+    mobileMenu?.classList.toggle('hidden', !open);
+    menuButton?.setAttribute('aria-expanded', String(open));
+  };
+
+  menuButton?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setMenuOpen(mobileMenu?.classList.contains('hidden') ?? false);
+  });
+
+  // Each section's links open and close on tap of its chevron.
+  mobileMenu?.querySelectorAll<HTMLButtonElement>('.mobile-section-toggle').forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      const section = document.getElementById(toggle.getAttribute('aria-controls') ?? '');
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      section?.classList.toggle('hidden', !open);
+      toggle.querySelector('svg')?.classList.toggle('rotate-180', open);
+    });
   });
 
   // Close the menu when a link inside it is followed. Navigating to another
@@ -185,7 +231,17 @@ const isActive = (href: string) => {
   // menu stays open, covering the very section it just scrolled to.
   mobileMenu?.addEventListener('click', (e) => {
     if (e.target instanceof Element && e.target.closest('a')) {
-      mobileMenu.classList.add('hidden');
+      setMenuOpen(false);
     }
+  });
+
+  // The panel floats over the page, so a click outside it or Escape closes it.
+  document.addEventListener('click', (e) => {
+    if (mobileMenu && !mobileMenu.classList.contains('hidden') && e.target instanceof Node && !mobileMenu.contains(e.target)) {
+      setMenuOpen(false);
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setMenuOpen(false);
   });
 </script>

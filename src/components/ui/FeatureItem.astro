@@ -1,0 +1,29 @@
+---
+// One entry of the feature list on /features/: a gradient icon badge, the
+// feature's name and a line about it. Render inside a <ul>.
+import type { Feature } from '../../data/features';
+
+interface Props {
+  feature: Feature;
+  variant?: 'p1' | 'classic';
+}
+
+const { feature, variant = 'p1' } = Astro.props;
+
+const badge = variant === 'classic'
+  ? 'bg-gradient-to-br from-gray-700 to-gray-900 text-yellow shadow-gray-900/20'
+  : 'bg-gradient-to-br from-[#ff4fb0] via-pink to-[#f7931a] text-white shadow-pink/30';
+const card = variant === 'classic' ? 'bg-white' : 'bg-gray-50';
+---
+
+<li class={`${card} rounded-2xl p-5 border border-gray-100 flex gap-4 items-start`}>
+  <span class={`flex-none w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg ${badge}`}>
+    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <Fragment set:html={feature.icon} />
+    </svg>
+  </span>
+  <div class="min-w-0">
+    <h3 class="text-lg font-semibold text-gray-900 mb-1">{feature.title}</h3>
+    <p class="text-gray-600">{feature.body}</p>
+  </div>
+</li>

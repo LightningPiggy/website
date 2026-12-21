@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import FeatureGrid from '../components/landing/FeatureGrid.astro';
+import FeatureItem from '../components/ui/FeatureItem.astro';
+import { allPiggies, classicDifferences } from '../data/features';
+---
+
+<BaseLayout
+  title="Features"
+  metaTitle="Features: What a Lightning Piggy Can Do"
+  description="Every Lightning Piggy feature in one place: Lightning payments, live updates, colour touchscreens, heroes, cold storage monitoring, and how the Classic e-paper piggy differs."
+>
+  <article>
+
+    <!-- Hero -->
+    <div class="bg-gradient-to-b from-gray-900 to-gray-800 text-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">Features</h1>
+        <p class="text-xl text-gray-300 leading-relaxed max-w-3xl mx-auto">
+          Everything a Lightning Piggy can do. We make two versions: p1 runs on MicroPythonOS with a
+          colour touchscreen, and Classic runs on Arduino with an e-paper display.
+        </p>
+      </div>
+    </div>
+
+    <!-- Tiles -->
+    <section class="py-10 md:py-14 bg-gray-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <FeatureGrid />
+      </div>
+    </section>
+
+    <!-- All piggies -->
+    <section id="all-piggies" class="py-10 md:py-16 bg-white scroll-mt-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-3">All piggies</h2>
+        <p class="text-lg text-gray-600 mb-10 max-w-3xl">
+          What you get with Lightning Piggy p1 on MicroPythonOS. The Classic piggy shares the basics,
+          and we list how it differs <a href="#classic" class="text-pink underline">further down</a>.
+        </p>
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {allPiggies.map((f) => <FeatureItem feature={f} />)}
+        </ul>
+        <div class="mt-10">
+          <Button href="/build/p1/">Build a p1 piggy</Button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Classic differences -->
+    <section id="classic" class="py-10 md:py-16 bg-gray-50 scroll-mt-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-3">Classic piggy differences</h2>
+        <p class="text-lg text-gray-600 mb-10 max-w-3xl">
+          Lightning Piggy Classic is the original e-paper piggy. Here is where it differs from the list above.
+        </p>
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {classicDifferences.map((f) => <FeatureItem feature={f} variant="classic" />)}
+        </ul>
+        <div class="mt-10">
+          <Button href="/build/classic/" variant="outline">Build a Classic piggy</Button>
+        </div>
+      </div>
+    </section>
+
+  </article>
+</BaseLayout>

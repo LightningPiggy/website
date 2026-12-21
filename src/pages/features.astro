@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/ui/Button.astro';
 import FeatureGrid from '../components/landing/FeatureGrid.astro';
+import FeatureItem from '../components/ui/FeatureItem.astro';
 import { allPiggies, classicDifferences } from '../data/features';
 ---
 
@@ -38,14 +39,9 @@ import { allPiggies, classicDifferences } from '../data/features';
           What you get with Lightning Piggy p1 on MicroPythonOS. The Classic piggy shares the basics,
           and we list how it differs <a href="#classic" class="text-pink underline">further down</a>.
         </p>
-        <dl class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {allPiggies.map((f) => (
-            <div class="bg-gray-50 rounded-2xl p-5 border border-gray-100">
-              <dt class="text-lg font-semibold text-gray-900 mb-1">{f.title}</dt>
-              <dd class="text-gray-600">{f.body}</dd>
-            </div>
-          ))}
-        </dl>
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {allPiggies.map((f) => <FeatureItem feature={f} />)}
+        </ul>
         <div class="mt-10">
           <Button href="/build/p1/">Build a p1 piggy</Button>
         </div>
@@ -59,14 +55,9 @@ import { allPiggies, classicDifferences } from '../data/features';
         <p class="text-lg text-gray-600 mb-10 max-w-3xl">
           Lightning Piggy Classic is the original e-paper piggy. Here is where it differs from the list above.
         </p>
-        <dl class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {classicDifferences.map((f) => (
-            <div class="bg-white rounded-2xl p-5 border border-gray-100">
-              <dt class="text-lg font-semibold text-gray-900 mb-1">{f.title}</dt>
-              <dd class="text-gray-600">{f.body}</dd>
-            </div>
-          ))}
-        </dl>
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {classicDifferences.map((f) => <FeatureItem feature={f} variant="classic" />)}
+        </ul>
         <div class="mt-10">
           <Button href="/build/classic/" variant="outline">Build a Classic piggy</Button>
         </div>

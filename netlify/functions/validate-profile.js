@@ -7,7 +7,6 @@ const WebSocket = require('ws');
 
 const RELAYS = [
   'wss://relay.primal.net',
-  'wss://nostr.oxtr.dev',
   'wss://nos.lol',
 ];
 

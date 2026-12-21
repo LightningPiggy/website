@@ -20,7 +20,6 @@ var NOSTR_JSON_PATH = 'public/.well-known/nostr.json';
 
 var DEFAULT_RELAYS = [
   'wss://relay.primal.net',
-  'wss://nostr.oxtr.dev',
   'wss://relay.ditto.pub',
   'wss://nos.lol',
   'wss://relay.nostr.net'

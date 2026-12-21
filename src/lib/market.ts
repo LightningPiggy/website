@@ -9,7 +9,6 @@
 // (browser).
 
 export const RELAYS = [
-  'wss://nostr.oxtr.dev',
   'wss://nos.lol',
   'wss://relay.primal.net',
   'wss://relay.nostr.net',

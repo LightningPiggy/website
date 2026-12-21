@@ -21,7 +21,7 @@ export const allPiggies: Feature[] = [
   { title: 'Choose your wallet', body: 'LNbits, Nostr Wallet Connect (Alby, coinos, Primal) or your own node. There are no keys on the device.' },
   { title: 'Cold storage monitoring', body: 'A watch-only on-chain balance from an xpub or a single address, with a fresh receive address after each payment.' },
   { title: 'Two wallets', body: 'Switch between Lightning and on-chain with one tap or the Boot button.' },
-  { title: 'Auto move to on-chain', body: 'Sweep savings to cold storage.' },
+  { title: 'Auto move to on-chain (with LNbits)', body: 'Sweep savings to cold storage.' },
   { title: 'Make it yours', body: '6 balance units (sats to BTC), a light or dark theme, and a screen lock.' },
   { title: 'Easy setup', body: 'A browser-based web installer, then scan your wallet QR codes with the camera.' },
   { title: 'Over-the-air updates', body: 'New app and firmware versions install with no re-flashing.' },
@@ -34,7 +34,7 @@ export const allPiggies: Feature[] = [
 
 export const classicDifferences: Feature[] = [
   { title: 'E-paper display', body: 'A 2.13" or 2.66" LilyGo T5 board. The balance stays on screen even with the power off.' },
-  { title: 'Ultra low power', body: 'Sleeps between checks and lasts for months on a charge.' },
+  { title: 'Ultra low power', body: 'Sleeps between checks to save battery.' },
   { title: 'Set your refresh', body: 'Choose how often it wakes, and see the battery % and last update time.' },
   { title: 'Fiat value display', body: 'Shows the balance in your local currency.' },
   { title: 'Shake-to-wake', body: 'Add a ball switch and give it a shake to check for payments. The side button does the same.' },

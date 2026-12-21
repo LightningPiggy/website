@@ -1,6 +1,14 @@
 ---
 const navItems = [
-  { label: 'About', href: '/about/' },
+  {
+    label: 'About',
+    href: '/about/',
+    children: [
+      { label: 'About Us', href: '/about/' },
+      { label: 'Features', href: '/features/' },
+      { label: 'Origin Story', href: '/about/origin-story/' },
+    ]
+  },
   {
     label: 'Build',
     href: '/build/',

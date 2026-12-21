@@ -4,7 +4,7 @@
 // small size and never stretch to fill a wide window: where there is room
 // (a container of 1000px or more) the flyer's 12 x 8 layout is shown at up to
 // 0.62 screen px per flyer px, centred; otherwise the tiles flow in DOM order
-// into two fixed-width columns, centred.
+// into fixed-width columns (two to four, as many as fit), centred.
 ---
 
 <div class="fg-wrap">
@@ -162,7 +162,7 @@
 </div>
 
 <!-- Easy setup -->
-<div class="t t-setup" style="grid-area:7/4/9/6">
+<div class="t t-setup s1" style="grid-area:7/4/9/6">
  <div style="width:calc(var(--u)*230);height:calc(var(--u)*116);border-radius:calc(var(--u)*12);flex:none;background:#fff;box-shadow:0 calc(var(--u)*2) calc(var(--u)*6) rgba(0,0,0,.1);overflow:hidden">
   <div style="height:calc(var(--u)*22);background:#ececf1;display:flex;gap:calc(var(--u)*5);align-items:center;padding-left:calc(var(--u)*10)"><i style="width:calc(var(--u)*8);height:calc(var(--u)*8);border-radius:50%;background:#ff6b6b"></i><i style="width:calc(var(--u)*8);height:calc(var(--u)*8);border-radius:50%;background:#ffd166"></i><i style="width:calc(var(--u)*8);height:calc(var(--u)*8);border-radius:50%;background:#6bd47b"></i></div>
   <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*8);height:calc(var(--u)*94)"><img src="/images/features/mpos-logo-dark.png" alt="" loading="lazy" decoding="async" style="width:calc(var(--u)*160);display:block"><span style="background:var(--pink);color:#fff;font-weight:700;font-size:calc(var(--u)*17);border-radius:calc(var(--u)*999);padding:calc(var(--u)*6) calc(var(--u)*20)">Install</span></div>
@@ -172,7 +172,7 @@
 </div>
 
 <!-- Hidden game -->
-<div class="t t-game" style="grid-area:1/11/3/13;justify-content:flex-end;padding-bottom:calc(var(--u)*20)">
+<div class="t t-game s1" style="grid-area:1/11/3/13;justify-content:flex-end;padding-bottom:calc(var(--u)*20)">
  <div style="position:absolute;top:calc(var(--u)*22);left:0;right:0;height:calc(var(--u)*120)">
   <img src="/images/features/bolt.png" alt="" loading="lazy" decoding="async" class="px" style="position:absolute;width:calc(var(--u)*22);left:58%;top:calc(var(--u)*14)">
   <img src="/images/features/bolt.png" alt="" loading="lazy" decoding="async" class="px" style="position:absolute;width:calc(var(--u)*18);left:78%;top:calc(var(--u)*40)">
@@ -251,6 +251,41 @@
     }
     .fg :global(.t-ota) { justify-content: center !important; gap: calc(var(--u) * 12); }
     .fg :global(.t-game) { min-height: calc(var(--u) * 260); }
+  }
+  /* In between: as many 290-unit columns as fit, up to four. The device takes
+     a full row; six tiles are single and the rest double. */
+  @container (min-width: 560px) and (max-width: 999.98px) {
+    .fg {
+      --ub: min(0.62px, calc((100cqw - 3rem) / 870));
+      grid-template-columns: repeat(3, calc(var(--u) * 290));
+    }
+    .fg :global(.t-device) { --u: var(--ub); grid-column: span 3 !important; }
+  }
+  /* Three columns only: pair each double tile with a single one, and give the
+     last three tiles a full row each, so no row is left with a gap. */
+  @container (min-width: 560px) and (max-width: 739.98px) {
+    .fg :global(.t-heroes) { order: 1; }
+    .fg :global(.t-lightning) { order: 2; }
+    .fg :global(.t-wallet) { order: 3; }
+    .fg :global(.t-ota) { order: 4; }
+    .fg :global(.t-live) { order: 5; }
+    .fg :global(.t-qr) { order: 6; }
+    .fg :global(.t-celebrate) { order: 7; }
+    .fg :global(.t-diy) { order: 8; }
+    .fg :global(.t-two) { order: 9; }
+    .fg :global(.t-setup) { order: 10; }
+    .fg :global(.t-screens) { order: 11; }
+    .fg :global(.t-game) { order: 12; }
+    .fg :global(.t-opensource) { order: 13; grid-column: span 3 !important; }
+    .fg :global(.t-cold) { order: 14; grid-column: span 3 !important; }
+    .fg :global(.t-classic) { order: 15; grid-column: span 3 !important; }
+  }
+  @container (min-width: 740px) and (max-width: 999.98px) {
+    .fg {
+      --ub: min(0.62px, calc((100cqw - 3.75rem) / 1160));
+      grid-template-columns: repeat(4, calc(var(--u) * 290));
+    }
+    .fg :global(.t-device) { grid-column: span 4 !important; }
   }
   /* Wide: the flyer layout at a fixed size, centred. */
   @container (min-width: 1000px) {

@@ -88,41 +88,6 @@ export const cases = [
     ],
   },
   {
-    name: 'Genesis Piggy',
-    anchor: 'p1-genesis-piggy',
-    tag: 'ESP32-S3 2 inch',
-    description: "Genesis Piggy is back with a fresh redesign, purpose-built for the Waveshare 2-inch touch LCD board. Same classic proportions, but with some key upgrades: a fully rotating head that can be positioned at any angle, a cleaner look with the cable routed behind the scenes, and easy button access from the piggy's rear.",
-    images: [
-      '/images/cases/genesispiggy-lcd-photo-04.jpeg',
-      '/images/cases/genesispiggy-lcd-photo-01.jpeg',
-      '/images/cases/genesispiggy-lcd-photo-03.jpeg',
-      '/images/cases/genesispiggy-lcd-photo-02.jpeg',
-    ],
-    specs: {
-      board: 'Waveshare ESP32-S3 2inch Touch Display',
-      displaySize: '2 inch',
-      os: 'MicroPythonOS',
-      material: 'Body & Head: PLA or PETG | Buttons: PETG',
-      printing: "Body: Screen face down. Add supports on the base plate. Head: Pig's face up. Add supports on the base plate.  Buttons: Print from PETG for extra strength. Add Rafts to secure the two buttons to the base plate during printing.",
-      extraHardware: [
-        { label: 'M2 x8mm screws (Qty 4)', links: [
-          { url: 'https://www.amazon.co.uk/dp/B00XP4UCBA', source: 'amazon.co.uk' },
-          { url: 'https://www.amazon.de/-/en/dp/B0FKTFTB44', source: 'amazon.de' },
-          { url: 'https://www.amazon.com/dp/B00XP4UCBA', source: 'amazon.com' },
-        ]},
-        { label: 'Compact USB-C 90° adapter (Qty 1)', links: [
-          { url: 'https://www.aliexpress.com/item/1005007464640232.html', source: 'aliexpress.com' },
-          { url: 'https://www.aliexpress.com/item/1005008012962967.html', source: 'aliexpress.com' },
-        ]},
-      ],
-    },
-    creator: { name: 'Richard', url: 'https://njump.me/npub1dwekunm9w9agazkwcq88ymxmj0j3qgxcu4mwfqnjqvyusa9cuxrs0wsqel' },
-    licence: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
-    downloads: [
-      { label: 'Download Model File', url: '/downloads/cases/lightningpiggy-v2-genesis.3mf' },
-    ],
-  },
-  {
     name: 'ZapStand',
     anchor: 'p1-zapstand',
     tag: 'ESP32-S3 2 inch',
@@ -187,6 +152,41 @@ export const cases = [
       { id: 'dino', name: 'Dino', files: true },
       { id: 'penguin', name: 'Penguin', files: true },
       { id: 'chicken', name: 'Chicken', files: true },
+    ],
+  },
+  {
+    name: 'Genesis Piggy',
+    anchor: 'p1-genesis-piggy',
+    tag: 'ESP32-S3 2 inch',
+    description: "Genesis Piggy is back with a fresh redesign, purpose-built for the Waveshare 2-inch touch LCD board. Same classic proportions, but with some key upgrades: a fully rotating head that can be positioned at any angle, a cleaner look with the cable routed behind the scenes, and easy button access from the piggy's rear.",
+    images: [
+      '/images/cases/genesispiggy-lcd-photo-04.jpeg',
+      '/images/cases/genesispiggy-lcd-photo-01.jpeg',
+      '/images/cases/genesispiggy-lcd-photo-03.jpeg',
+      '/images/cases/genesispiggy-lcd-photo-02.jpeg',
+    ],
+    specs: {
+      board: 'Waveshare ESP32-S3 2inch Touch Display',
+      displaySize: '2 inch',
+      os: 'MicroPythonOS',
+      material: 'Body & Head: PLA or PETG | Buttons: PETG',
+      printing: "Body: Screen face down. Add supports on the base plate. Head: Pig's face up. Add supports on the base plate.  Buttons: Print from PETG for extra strength. Add Rafts to secure the two buttons to the base plate during printing.",
+      extraHardware: [
+        { label: 'M2 x8mm screws (Qty 4)', links: [
+          { url: 'https://www.amazon.co.uk/dp/B00XP4UCBA', source: 'amazon.co.uk' },
+          { url: 'https://www.amazon.de/-/en/dp/B0FKTFTB44', source: 'amazon.de' },
+          { url: 'https://www.amazon.com/dp/B00XP4UCBA', source: 'amazon.com' },
+        ]},
+        { label: 'Compact USB-C 90° adapter (Qty 1)', links: [
+          { url: 'https://www.aliexpress.com/item/1005007464640232.html', source: 'aliexpress.com' },
+          { url: 'https://www.aliexpress.com/item/1005008012962967.html', source: 'aliexpress.com' },
+        ]},
+      ],
+    },
+    creator: { name: 'Richard', url: 'https://njump.me/npub1dwekunm9w9agazkwcq88ymxmj0j3qgxcu4mwfqnjqvyusa9cuxrs0wsqel' },
+    licence: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+    downloads: [
+      { label: 'Download Model File', url: '/downloads/cases/lightningpiggy-v2-genesis.3mf' },
     ],
   },
   {

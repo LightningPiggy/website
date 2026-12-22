@@ -2,7 +2,7 @@
  {
   "id": "classic",
   "title": "Classic",
-  "version": 2,
+  "version": 3,
   "colour": "#1A1A1A",
   "file": "stand/classic.json",
   "picture": "stand/classic.png",

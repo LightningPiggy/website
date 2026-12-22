@@ -1,6 +1,6 @@
 {
  "title": "Classic",
- "version": 2,
+ "version": 3,
  "unit": 0.01,
  "colour": "#1A1A1A",
  "data": "classic.bin",
@@ -19,10 +19,10 @@
    "name": "part 2",
    "colour": "#1A1A1A",
    "main": true,
-   "points": 4901,
+   "points": 4936,
    "positions": 35936,
-   "triangles": 9870,
-   "indices": 65344,
+   "triangles": 9940,
+   "indices": 65552,
    "wide": false
   }
  ],

@@ -256,6 +256,44 @@ export const cases = [
     ],
   },
   {
+    name: 'ZapBox!',
+    anchor: 'zapbox-43',
+    tag: 'ESP32-P4 4.3 inch',
+    description: "The 'ZapBox!' for the Waveshare 4.3-inch touch display, the biggest screen in the family, in the same four-screw box and only 15 mm deep. The camera looks out of the back, the speaker sits behind a grille in the middle, the microSD card slides in beside the buttons, and the board's power light glows through a lightning bolt.",
+    // Renders of the print file with the display's real size and the app's own screen (sample payments)
+    images: [
+      '/images/cases/zapbox-43-01.jpg',
+      '/images/cases/zapbox-43-02.jpg',
+      '/images/cases/zapbox-43-03.jpg',
+      '/images/cases/zapbox-43-04.jpg',
+    ],
+    imageAlts: [
+      'Render of the P3 ZapBox! in pink, its 4.3-inch screen showing a balance, payments and a QR code',
+      'Render of the back of the P3 ZapBox!, with the speaker grille, the camera opening, four screws and a yellow lightning bolt',
+      'Render of the P3 ZapBox! from the side, showing the three buttons, the microSD slot and the two USB-C ports',
+      'Render of the P3 ZapBox! taken apart: the display, the button strip and the case',
+    ],
+    specs: {
+      board: 'Waveshare ESP32-P4-WIFI6-Touch-LCD-4.3',
+      displaySize: '4.3 inch',
+      os: 'MicroPythonOS',
+      material: 'PLA or PETG',
+      printing: 'Sliced for a 0.4 mm nozzle at 0.16 mm layers, in two colours. One build plate: the box, back down, with its Zap bolt inlay, and the button strip. The project file adds supports in the four screw recesses only: remove them before you put the screws in.',
+      notes: "The camera opening fits the camera that comes with Waveshare's camera version of the board. The recess behind the grille holds a 26.2 mm square speaker. Use screws with a flat-bottomed head, not countersunk ones, and no longer than 7 mm, or they reach the screen.",
+      extraHardware: [
+        { label: 'M2.5 x 6mm socket cap screws (Qty 4)', links: [
+          { url: 'https://www.accu.co.uk/metric-cap-head-screws/3804-SSCF-M2-5-6-A2', source: 'accu.co.uk' },
+          { url: 'https://accu-components.com/us/metric-cap-head-screws/3804-SSCF-M2-5-6-A2', source: 'accu-components.com' },
+        ]},
+      ],
+    },
+    creator: { name: 'Richard', url: 'https://njump.me/npub1dwekunm9w9agazkwcq88ymxmj0j3qgxcu4mwfqnjqvyusa9cuxrs0wsqel' },
+    licence: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+    downloads: [
+      { label: 'Download Model File', url: '/downloads/cases/lightningpiggy-v2-zapbox-43.3mf' },
+    ],
+  },
+  {
     name: 'ROBOTECHY',
     tag: 'ESP32-T5 2.13 inch',
     safety: ['solder', 'battery'] as Safety[],

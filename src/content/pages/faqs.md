@@ -22,6 +22,19 @@ Lightning Piggy is built for small, routine transactions: pocket money, and rewa
 
 We released this update in honour of [Fart Face 2000 (FF2K)](http://njump.me/nprofile1qqsyg6gs8yx8ynaycnms6j0r7kwz4p0wagexa0je3sl32xlate5mqaqrn7mpy), who created BitPiggys back in 2019: an Opendime strapped to a physical piggy bank. The cold wallet is perfect for long-term savings.
 
+## Why not include the fiat value in addition to the bitcoin balance?
+
+Showing the fiat value is a feature on the Classic piggy, but for the next generation piggy we decided not to go with it. We're not fans of showing fiat currency equivalents, and leaving them out is a deliberate choice. Here's why:
+
+- It's paper money. Lightning Piggy is for learning about and saving in bitcoin, so that's what we show.
+- It's a distraction. 1 BTC = 1 BTC. The sats in your piggy don't change when the exchange rate does.
+- It encourages price watching, which is a total waste of time, but addictive. We'd rather encourage saving.
+- It muddles the lesson about saving. If the fiat value drops, it can feel like you've lost money, even though every sat is still there. We want the balance to go up because you saved, not because the market moved.
+- Sats are easy to understand. They're whole numbers, so they're easy to count, add up and set goals with.
+- It's more private. Visitors who see a number of sats might not instantly know what it's worth.
+
+Curious what it's worth today? Look up the price together and work it out. It's a good maths exercise, and then you can get back to stacking sats.
+
 ## Why "Lightning Piggy", and not "Bitcoin Piggy"?
 
 Bitcoin Piggy would also be a great name for the project. However, Lightning Piggy fits better for two reasons:

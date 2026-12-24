@@ -40,9 +40,11 @@ export function startPairing() {
 
   let address = origin + pathname + '?' + new URLSearchParams(result);
   let recipient;
+  let slow;
   function clear() {
     window.removeEventListener('message', receive);
     clearTimeout(expiry);
+    clearTimeout(slow);
     address = manual.value = '';
     copy.hidden = manual.hidden = hint.hidden = true;
   }
@@ -77,6 +79,10 @@ export function startPairing() {
       copy.hidden = hint.hidden = manual.hidden = true;
       show('Connecting…', 'Keep this tab open while your Piggy checks the sign-in.');
       window.opener.postMessage({ type: 'piggy:return', address }, recipient);
+      // Say what to check if the Piggy stays silent. A late answer still counts.
+      slow = setTimeout(() => {
+        show('Still connecting…', 'Check that your Piggy is switched on and on the same Wi-Fi as this device. If nothing changes, scan its current QR code to start again.');
+      }, 20 * 1000);
     } else if (recipient === event.origin && event.data.type === 'piggy:complete') {
       clear();
       if (event.data.ok === true) {

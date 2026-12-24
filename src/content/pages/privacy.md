@@ -3,10 +3,12 @@ title: "Privacy Policy"
 slug: "privacy"
 description: "What personal data Lightning Piggy collects, publishes and shares, why, and the choices and rights you have."
 pubDate: 2026-06-26
-updatedDate: 2026-12-18
+updatedDate: 2026-12-24
 ---
 
-**Last updated: 18 December 2026**
+**Last updated: 24 December 2026**
+
+**What changed on 24 December 2026:** we added a page that finishes connecting the Piggy Remote to Spotify. Spotify opens it with a one-time code in the page address, and that address appears in Netlify's logs (see 2a).
 
 **What changed on 18 December 2026:** the [ZapStand Badge Maker](/build/badge-maker/) is free and no longer takes payments, so it never asks for your email address. Badges are made and saved in your browser, and the stands' print files are on the [Cases page](/build/cases/) (see 3d, 3i and 6).
 
@@ -46,6 +48,8 @@ The Website's source code and data files are kept in a **public GitHub repositor
 ### a) Hosting and server logs
 
 The Website and its server functions are hosted by **Netlify**. As on virtually all websites, every page request reveals technical data such as your **IP address**, browser type, the page requested and the time. Netlify processes this to deliver the Website and keeps logs for a limited period that Netlify sets.
+
+If you connect the Piggy Remote to Spotify, Spotify sends your browser back to a page on the Website with a **one-time sign-in code** in the page address. Like every page address, it appears in Netlify's logs. The page takes the code out of your browser's address bar and passes it only to the setup page of your own Piggy, or lets you copy it there yourself. The page does not store the code, and it has no visitor statistics. We do not use the code, and we never receive your Spotify password.
 
 Our own server functions also write some details to these logs to help us fix problems and stop abuse. These include the Nostr handles you buy from us (see 3e), Nostr public keys, payment references and error messages. When the anti-spam checks on our newsletter and vendor-application forms reject a submission, they log the **IP address** it came from and, in some cases, the email address entered. When a newsletter confirmation link is opened or confirmed, we log the browser details (user agent) of the visit, without the email or IP address, so we can tell people apart from email security filters that open links automatically. Those two forms also count recent submissions per IP address to limit abuse. The counts are held only in the memory of the running server function and are not saved.
 

@@ -1,6 +1,6 @@
 {
  "title": "Kitty",
- "version": 3,
+ "version": 4,
  "unit": 0.01,
  "colour": "#F2A65A",
  "data": "kitty.bin",
@@ -9,10 +9,10 @@
    "name": "body",
    "colour": "#F2A65A",
    "main": true,
-   "points": 11048,
+   "points": 11059,
    "positions": 0,
-   "triangles": 22612,
-   "indices": 66288,
+   "triangles": 22635,
+   "indices": 66356,
    "wide": false
   },
   {
@@ -20,9 +20,9 @@
    "colour": "#F2A65A",
    "main": true,
    "points": 1987,
-   "positions": 201960,
+   "positions": 202168,
    "triangles": 4002,
-   "indices": 213884,
+   "indices": 214092,
    "wide": false
   },
   {
@@ -30,9 +30,9 @@
    "colour": "#F2A65A",
    "main": true,
    "points": 3352,
-   "positions": 237896,
+   "positions": 238104,
    "triangles": 6723,
-   "indices": 258008,
+   "indices": 258216,
    "wide": false
   },
   {
@@ -40,9 +40,9 @@
    "colour": "#F29BB0",
    "main": false,
    "points": 259,
-   "positions": 298348,
+   "positions": 298556,
    "triangles": 525,
-   "indices": 299904,
+   "indices": 300112,
    "wide": false
   },
   {
@@ -50,9 +50,9 @@
    "colour": "#F2A65A",
    "main": true,
    "points": 3406,
-   "positions": 303056,
+   "positions": 303264,
    "triangles": 6837,
-   "indices": 323492,
+   "indices": 323700,
    "wide": false
   },
   {
@@ -60,9 +60,9 @@
    "colour": "#F29BB0",
    "main": false,
    "points": 254,
-   "positions": 364516,
+   "positions": 364724,
    "triangles": 508,
-   "indices": 366040,
+   "indices": 366248,
    "wide": false
   },
   {
@@ -70,9 +70,9 @@
    "colour": "#1A1A1A",
    "main": false,
    "points": 1404,
-   "positions": 369088,
+   "positions": 369296,
    "triangles": 2816,
-   "indices": 377512,
+   "indices": 377720,
    "wide": false
   },
   {
@@ -80,9 +80,9 @@
    "colour": "#FFFFFF",
    "main": false,
    "points": 231,
-   "positions": 394408,
+   "positions": 394616,
    "triangles": 465,
-   "indices": 395796,
+   "indices": 396004,
    "wide": false
   },
   {
@@ -90,9 +90,9 @@
    "colour": "#1A1A1A",
    "main": false,
    "points": 1409,
-   "positions": 398588,
+   "positions": 398796,
    "triangles": 2825,
-   "indices": 407044,
+   "indices": 407252,
    "wide": false
   },
   {
@@ -100,9 +100,9 @@
    "colour": "#FFFFFF",
    "main": false,
    "points": 221,
-   "positions": 423996,
+   "positions": 424204,
    "triangles": 443,
-   "indices": 425324,
+   "indices": 425532,
    "wide": false
   },
   {
@@ -110,9 +110,9 @@
    "colour": "#F4A0B5",
    "main": false,
    "points": 732,
-   "positions": 427984,
+   "positions": 428192,
    "triangles": 1468,
-   "indices": 432376,
+   "indices": 432584,
    "wide": false
   },
   {
@@ -120,9 +120,9 @@
    "colour": "#F4A0B5",
    "main": false,
    "points": 841,
-   "positions": 441184,
+   "positions": 441392,
    "triangles": 1683,
-   "indices": 446232,
+   "indices": 446440,
    "wide": false
   },
   {
@@ -130,9 +130,9 @@
    "colour": "#F4A0B5",
    "main": false,
    "points": 381,
-   "positions": 456332,
+   "positions": 456540,
    "triangles": 759,
-   "indices": 458620,
+   "indices": 458828,
    "wide": false
   },
   {
@@ -140,9 +140,9 @@
    "colour": "#FFFFFF",
    "main": false,
    "points": 832,
-   "positions": 463176,
+   "positions": 463384,
    "triangles": 1668,
-   "indices": 468168,
+   "indices": 468376,
    "wide": false
   },
   {
@@ -150,9 +150,9 @@
    "colour": "#FFFFFF",
    "main": false,
    "points": 833,
-   "positions": 478176,
+   "positions": 478384,
    "triangles": 1671,
-   "indices": 483176,
+   "indices": 483384,
    "wide": false
   },
   {
@@ -160,9 +160,9 @@
    "colour": "#FFFFFF",
    "main": false,
    "points": 776,
-   "positions": 493204,
+   "positions": 493412,
    "triangles": 1555,
-   "indices": 497860,
+   "indices": 498068,
    "wide": false
   },
   {
@@ -170,9 +170,9 @@
    "colour": "#FFFFFF",
    "main": false,
    "points": 844,
-   "positions": 507192,
+   "positions": 507400,
    "triangles": 1694,
-   "indices": 512256,
+   "indices": 512464,
    "wide": false
   },
   {
@@ -180,9 +180,9 @@
    "colour": "#F6C106",
    "main": false,
    "points": 450,
-   "positions": 522420,
+   "positions": 522628,
    "triangles": 896,
-   "indices": 525120,
+   "indices": 525328,
    "wide": false
   },
   {
@@ -190,9 +190,9 @@
    "colour": "#F2A65A",
    "main": true,
    "points": 11296,
-   "positions": 530496,
+   "positions": 530704,
    "triangles": 22837,
-   "indices": 598272,
+   "indices": 598480,
    "wide": false
   }
  ],

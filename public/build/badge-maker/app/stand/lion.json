@@ -1,6 +1,6 @@
 {
  "title": "Lion",
- "version": 3,
+ "version": 4,
  "unit": 0.01,
  "colour": "#E8B04A",
  "data": "lion.bin",
@@ -9,10 +9,10 @@
    "name": "body",
    "colour": "#E8B04A",
    "main": true,
-   "points": 10762,
+   "points": 10771,
    "positions": 0,
-   "triangles": 22058,
-   "indices": 64572,
+   "triangles": 22074,
+   "indices": 64628,
    "wide": false
   },
   {
@@ -20,9 +20,9 @@
    "colour": "#E8B04A",
    "main": true,
    "points": 1987,
-   "positions": 196920,
+   "positions": 197072,
    "triangles": 4002,
-   "indices": 208844,
+   "indices": 208996,
    "wide": false
   },
   {
@@ -30,9 +30,9 @@
    "colour": "#E8B04A",
    "main": true,
    "points": 3720,
-   "positions": 232856,
+   "positions": 233008,
    "triangles": 7436,
-   "indices": 255176,
+   "indices": 255328,
    "wide": false
   },
   {
@@ -40,9 +40,9 @@
    "colour": "#A8561C",
    "main": false,
    "points": 321,
-   "positions": 299792,
+   "positions": 299944,
    "triangles": 649,
-   "indices": 301720,
+   "indices": 301872,
    "wide": false
   },
   {
@@ -50,9 +50,9 @@
    "colour": "#E8B04A",
    "main": true,
    "points": 3759,
-   "positions": 305616,
+   "positions": 305768,
    "triangles": 7521,
-   "indices": 328172,
+   "indices": 328324,
    "wide": false
   },
   {
@@ -60,9 +60,9 @@
    "colour": "#A8561C",
    "main": false,
    "points": 324,
-   "positions": 373300,
+   "positions": 373452,
    "triangles": 658,
-   "indices": 375244,
+   "indices": 375396,
    "wide": false
   },
   {
@@ -70,9 +70,9 @@
    "colour": "#1A1A1A",
    "main": false,
    "points": 1400,
-   "positions": 379192,
+   "positions": 379344,
    "triangles": 2802,
-   "indices": 387592,
+   "indices": 387744,
    "wide": false
   },
   {
@@ -80,9 +80,9 @@
    "colour": "#FFFFFF",
    "main": false,
    "points": 227,
-   "positions": 404404,
+   "positions": 404556,
    "triangles": 459,
-   "indices": 405768,
+   "indices": 405920,
    "wide": false
   },
   {
@@ -90,9 +90,9 @@
    "colour": "#1A1A1A",
    "main": false,
    "points": 1396,
-   "positions": 408524,
+   "positions": 408676,
    "triangles": 2793,
-   "indices": 416900,
+   "indices": 417052,
    "wide": false
   },
   {
@@ -100,9 +100,9 @@
    "colour": "#FFFFFF",
    "main": false,
    "points": 229,
-   "positions": 433660,
+   "positions": 433812,
    "triangles": 469,
-   "indices": 435036,
+   "indices": 435188,
    "wide": false
   },
   {
@@ -110,9 +110,9 @@
    "colour": "#A8561C",
    "main": false,
    "points": 378,
-   "positions": 437852,
+   "positions": 438004,
    "triangles": 756,
-   "indices": 440120,
+   "indices": 440272,
    "wide": false
   },
   {
@@ -120,9 +120,9 @@
    "colour": "#A8561C",
    "main": false,
    "points": 9950,
-   "positions": 444656,
+   "positions": 444808,
    "triangles": 20623,
-   "indices": 504356,
+   "indices": 504508,
    "wide": false
   },
   {
@@ -130,9 +130,9 @@
    "colour": "#E8B04A",
    "main": true,
    "points": 5584,
-   "positions": 628096,
+   "positions": 628248,
    "triangles": 11378,
-   "indices": 661600,
+   "indices": 661752,
    "wide": false
   },
   {
@@ -140,9 +140,9 @@
    "colour": "#E8B04A",
    "main": true,
    "points": 4263,
-   "positions": 729868,
+   "positions": 730020,
    "triangles": 8573,
-   "indices": 755448,
+   "indices": 755600,
    "wide": false
   },
   {
@@ -150,9 +150,9 @@
    "colour": "#A8561C",
    "main": false,
    "points": 5528,
-   "positions": 806888,
+   "positions": 807040,
    "triangles": 11133,
-   "indices": 840056,
+   "indices": 840208,
    "wide": false
   },
   {
@@ -160,9 +160,9 @@
    "colour": "#A8561C",
    "main": false,
    "points": 832,
-   "positions": 906856,
+   "positions": 907008,
    "triangles": 1668,
-   "indices": 911848,
+   "indices": 912000,
    "wide": false
   },
   {
@@ -170,9 +170,9 @@
    "colour": "#A8561C",
    "main": false,
    "points": 833,
-   "positions": 921856,
+   "positions": 922008,
    "triangles": 1671,
-   "indices": 926856,
+   "indices": 927008,
    "wide": false
   },
   {
@@ -180,9 +180,9 @@
    "colour": "#A8561C",
    "main": false,
    "points": 776,
-   "positions": 936884,
+   "positions": 937036,
    "triangles": 1555,
-   "indices": 941540,
+   "indices": 941692,
    "wide": false
   },
   {
@@ -190,9 +190,9 @@
    "colour": "#A8561C",
    "main": false,
    "points": 844,
-   "positions": 950872,
+   "positions": 951024,
    "triangles": 1694,
-   "indices": 955936,
+   "indices": 956088,
    "wide": false
   },
   {
@@ -200,9 +200,9 @@
    "colour": "#F6C106",
    "main": false,
    "points": 450,
-   "positions": 966100,
+   "positions": 966252,
    "triangles": 896,
-   "indices": 968800,
+   "indices": 968952,
    "wide": false
   }
  ],

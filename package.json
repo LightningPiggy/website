@@ -11,7 +11,7 @@
     "admin": "cd tools/admin && npm start",
     "lint:md": "markdownlint 'src/content/**/*.md' 'archive/**/*.md' --fix",
     "prepare": "husky",
-    "test:functions": "node --test netlify/functions/lib/"
+    "test:functions": "node --test netlify/functions/lib/ scripts/spotify-return.test.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",

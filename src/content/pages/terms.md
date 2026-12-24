@@ -3,10 +3,10 @@ title: "Terms & Conditions"
 slug: "terms"
 description: "The terms governing your use of the Lightning Piggy website, hardware, mobile app, Treasure Hunt, marketplace and related services."
 pubDate: 2026-06-26
-updatedDate: 2026-12-09
+updatedDate: 2026-12-24
 ---
 
-**Last updated: 9 December 2026**
+**Last updated: 24 December 2026**
 
 These Terms & Conditions ("Terms") govern your access to and use of the Lightning Piggy website at lightningpiggy.com and its subdomains, the open-source Lightning Piggy hardware, the Lightning Piggy mobile application, the Treasure Hunt, the vendor marketplace, and any related content, tools and services (together, the "Services").
 
@@ -93,7 +93,9 @@ The Treasure Hunt and "Piglet" geocaches are an optional, recreational feature. 
 
 ## 11. Marketplace and vendor directory
 
-The marketplace and vendor listings are a **directory for discovery only**. A listing is not an endorsement, recommendation, verification or guarantee of any vendor, product, service, price or claim. We are not a party to any transaction between you and a vendor and accept no responsibility for vendor conduct, fulfilment, quality, legality or accuracy. Any dealings are solely between you and the vendor. Do your own due diligence before transacting.
+The marketplace and vendor listings help you **find vendors and their products**. A listing is not an endorsement, recommendation, verification or guarantee of any vendor, product, service, price or claim. We are not a party to any transaction between you and a vendor and accept no responsibility for vendor conduct, fulfilment, quality, legality or accuracy. Any dealings are solely between you and the vendor. Do your own due diligence before transacting.
+
+**Ordering from a vendor.** Some products can be ordered from their own page on our market. The page sends your order to the vendor and shows you an invoice from the vendor's own Lightning address. Your contract is with **the vendor, not with us**. The vendor sets the price and delivery, receives your payment directly, and is responsible for the product and its safety, delivery, returns, refunds and taxes. We don't receive your order or your payment, so we can't change, cancel or refund it, and **Lightning payments can't be reversed**. If something goes wrong, contact the vendor and give your order number. Nothing in these Terms limits the rights the law gives you against the vendor.
 
 If you apply to be listed as a vendor, you confirm that the information you submit is accurate and that you have the right to submit it, and you grant us permission to publish the information you provide (which may include a store description and logo) on the Website. We may accept, reject, edit or remove any listing or application at our discretion.
 

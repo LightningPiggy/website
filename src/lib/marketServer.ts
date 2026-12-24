@@ -6,7 +6,9 @@
 // and the overall call resolves with whatever events arrived (or []).
 
 import WebSocket from 'ws';
-import { RELAYS, type NostrEvent } from './market';
+import { verifyEvent } from 'nostr-tools/pure';
+import { RELAYS, npubToHex, type NostrEvent, type Shop } from './market';
+import { isWellFormedEvent } from './nostrEvent';
 
 function fetchFromRelay(
   url: string,
@@ -69,5 +71,35 @@ export async function fetchMarketEvents(
     return results.flat();
   } catch {
     return [];
+  }
+}
+
+// ---------- the shops' listings ----------
+// Profiles, listings, delivery options and collections, and what was deleted.
+const SHOP_KINDS = [0, 5, 30402, 30018, 30405, 30406];
+let shopEvents: { at: number; events: Promise<NostrEvent[]> } | undefined;
+
+// Everything the grid and the product pages are built from. One fetch serves
+// both, so a card can't link to a page that wasn't built. Only events whose
+// signature checks out count: a listing decides what people pay, and a profile
+// decides whom. (The dev server fetches again after a minute.)
+export function fetchShopEvents(shops: Shop[]): Promise<NostrEvent[]> {
+  if (!shopEvents || (import.meta.env.DEV && Date.now() - shopEvents.at > 60_000)) {
+    shopEvents = { at: Date.now(), events: load(shops) };
+  }
+  return shopEvents.events;
+}
+
+async function load(shops: Shop[]): Promise<NostrEvent[]> {
+  const authors = [...new Set(shops.map((s) => npubToHex(s.npub)).filter(Boolean))];
+  if (!authors.length) return [];
+  for (let attempt = 1; ; attempt++) {
+    const events = (await fetchMarketEvents(authors, SHOP_KINDS)).filter(
+      (ev) => isWellFormedEvent(ev) && verifyEvent(ev),
+    );
+    if (events.some((ev) => ev.kind === 30402 || ev.kind === 30018)) return events;
+    console.warn(`[market] no listings from any relay (attempt ${attempt} of 3)`);
+    if (attempt === 3) return events;
+    await new Promise((resolve) => setTimeout(resolve, 2000));
   }
 }

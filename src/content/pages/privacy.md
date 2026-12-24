@@ -8,6 +8,8 @@ updatedDate: 2026-12-24
 
 **Last updated: 24 December 2026**
 
+**What changed on 24 December 2026:** you can now order some vendors' products from their pages on our [market](/market/). Your order goes from your browser to the vendor, encrypted, and you pay the vendor directly. We don't receive your details (see 3l and 7).
+
 **What changed on 24 December 2026:** we added a page that finishes connecting the Piggy Remote to Spotify. Spotify opens it with a one-time code in the page address, and that address appears in Netlify's logs (see 2a).
 
 **What changed on 18 December 2026:** the [ZapStand Badge Maker](/build/badge-maker/) is free and no longer takes payments, so it never asks for your email address. Badges are made and saved in your browser, and the stands' print files are on the [Cases page](/build/cases/) (see 3d, 3i and 6).
@@ -179,6 +181,17 @@ If you email us or contact us through our community channels, we process the inf
 
 If you share a case or enclosure design with us, we keep the **name you want to be credited with**, your **email address** and our emails with you. Your name, profile link and the design's licence are published with your design (see 4). If your design has a share of its paid downloads, we also keep your **Lightning address** and your share. These are **not published**: they are kept in the private settings of our hosting provider (**Netlify**), where our server functions read them. Each payout is recorded on our BTCPay Server with the sale it belongs to, the amount and your Lightning address, and we email ourselves a note about it (through Resend). To pay you, our BTCPay Server asks your Lightning address provider for an invoice, so that provider learns the amount and that the payment comes from our server. Our legal basis is performing our agreement with you (see our [Terms for Case Designers](/terms/designers/)) and our legitimate interest in keeping payment records.
 
+### l) Orders with vendors on our market
+
+Some products on our market can be ordered from their own page. The **vendor**, not Lightning Piggy, sells and sends them. When you place an order:
+
+- **Your order goes to the vendor.** Your browser encrypts what you type (your **name, email address, delivery address and any note**), together with the product, the price and the invoice, so that only the vendor can read it. It sends this directly to the Nostr relays the vendor uses. It never passes through our servers, and we can't read it. The vendor decides how to use and keep it, and is responsible for it.
+- **The message can't be linked to you by its sender.** It is sent from a key made for that one order, so it doesn't use or need a Nostr account of yours. The relays see your IP address and that somebody wrote to the vendor. They keep the encrypted message for as long as they choose.
+- **The invoice comes from the vendor's Lightning address provider.** Your browser asks it directly, so it receives your IP address, the amount and your order number. If it offers a way to check whether the invoice has been paid, your browser asks it every few seconds while the payment is open.
+- **We provide the exchange rate.** Your browser asks our server function what bitcoin costs. That request says nothing about your order, but Netlify logs it like any other (see 2a).
+
+What you type stays in the open page and is gone when you close or reload it. We can't look up, change or delete an order: please ask the vendor. Our legal basis for running this feature is our legitimate interest in letting visitors buy from the vendors we list.
+
 ## 4. People and content we publish
 
 To credit the people behind the project, the Website shows the **names, photos, short contribution notes and public profile links** of our team, contributors, Bitcoin Kids, case designers and community supporters. It also shows **testimonials** taken from posts on Nostr and in our Telegram group, **photos** of community builds that people sent us or posted on Nostr tagging Lightning Piggy, photos of workshops, the **vendors** we list on our market, and **news posts** that name people. Profile pictures come from the person's public Nostr or X profile, or from what they sent us. These are also kept in our public GitHub repository. We also keep a private list of the people and vendors we feature on the computer we use to manage the Website. It may include a role, the date added and contact details you gave us, and it is not published.
@@ -220,7 +233,7 @@ We share personal data with these service providers, which act on our behalf (wh
 - **Purelymail** (run by Add Rabbit, LLC): hosts our <oink@lightningpiggy.com> mailbox, on Amazon Web Services.
 - **Namecheap Private Email**: hosted that mailbox until 15 December 2026, and keeps its emails until we close the account.
 
-If you order hardware, we also give your delivery details to the postal or courier service that delivers it. When you use certain features, your browser also connects directly to independent third parties, such as Nostr relays, image hosts, CDNs, map providers and other people's Lightning address providers (see sections 2 and 3). When we pay a designer's share, our BTCPay Server contacts the designer's own Lightning address provider (see 3k). They are not our processors, and their own privacy policies apply. We may also disclose information if required by law, to enforce our Terms, or to protect the rights, safety and security of our users or the Services. Public networks (Bitcoin, Lightning, Nostr) are public by design and are not our processors.
+If you order hardware, we also give your delivery details to the postal or courier service that delivers it. If you order from a vendor on our market, your browser sends your order details directly to that vendor, not to us (see 3l). When you use certain features, your browser also connects directly to independent third parties, such as Nostr relays, image hosts, CDNs, map providers and other people's Lightning address providers (see sections 2 and 3). When we pay a designer's share, our BTCPay Server contacts the designer's own Lightning address provider (see 3k). They are not our processors, and their own privacy policies apply. We may also disclose information if required by law, to enforce our Terms, or to protect the rights, safety and security of our users or the Services. Public networks (Bitcoin, Lightning, Nostr) are public by design and are not our processors.
 
 ## 8. International transfers
 

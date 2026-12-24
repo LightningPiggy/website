@@ -1,0 +1,150 @@
+---
+// /market/p/<slug>/: a page for each product on the market, built from the
+// vendor's own Nostr listing. The grid (NostrShop.astro) is built from the same
+// fetch, so every card has its page.
+//
+// Based on the product pages by Ben Weeks (website PR 13).
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProductCheckout from '../../../components/market/ProductCheckout.astro';
+import vendorsData from '../../../data/vendors.json';
+import { evaluateOffer, coordOf, currentEvents, money } from '../../../lib/checkout.ts';
+import { productDetail, productPages, selectShopEvents, shopsFromVendors } from '../../../lib/market';
+import { fetchShopEvents } from '../../../lib/marketServer';
+
+export async function getStaticPaths() {
+  const shops = shopsFromVendors(vendorsData.vendors);
+  const events = await fetchShopEvents(shops);
+  const listings = selectShopEvents(events, shops);
+  const pages = productPages(listings);
+  return listings.map(({ ev, shop }) => ({
+    params: { slug: pages[coordOf(ev)] },
+    props: {
+      detail: productDetail(ev),
+      shop: { name: shop.name, logo: shop.logo, storeUrl: shop.storeUrl, npub: shop.npub },
+      offer: evaluateOffer(events, coordOf(ev)),
+      since: {
+        listing: ev.created_at,
+        profile: currentEvents(events).find((p) => p.kind === 0 && p.pubkey === ev.pubkey)?.created_at || 0,
+      },
+    },
+  }));
+}
+
+const { detail, shop, offer, since } = Astro.props;
+const { title, images } = detail;
+const price = offer.price ? money(offer.price) : '';
+const words: Record<string, string> = { 'sold-out': 'Sold out', withdrawn: 'No longer for sale' };
+
+const plain = (detail.summary || detail.description).replace(/\s+/g, ' ').trim();
+const description = `${title}${price ? `, ${price}` : ''} from ${shop.name} on the Lightning Piggy market. ${plain}`;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+
+const product = {
+  '@type': 'Product',
+  '@id': `${pageUrl}#product`,
+  name: title,
+  url: pageUrl,
+  ...(images.length ? { image: images.slice(0, 8) } : {}),
+  ...(plain ? { description: plain.slice(0, 500) } : {}),
+  // Prices in sats have no currency code that search engines accept.
+  ...(offer.price && !offer.price.currency.startsWith('SAT')
+    ? {
+        offers: {
+          '@type': 'Offer',
+          url: pageUrl,
+          price: offer.price.amount,
+          priceCurrency: offer.price.currency,
+          availability: `https://schema.org/${offer.state === 'sold-out' ? 'SoldOut' : 'InStock'}`,
+          seller: { '@type': 'Organization', name: shop.name },
+        },
+      }
+    : {}),
+};
+---
+
+<BaseLayout
+  title={title}
+  metaTitle={`${title} from ${shop.name}`}
+  description={description.length > 155 ? description.slice(0, 154).replace(/\s+\S*$/, '') + '…' : description}
+  image={images[0]}
+  imageAlt={title}
+  schema={[product]}
+>
+  <article class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+    <a href="/market/#products" class="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-pink mb-6 transition-colors">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+      Back to Market
+    </a>
+
+    <div class="grid gap-8 md:grid-cols-2 lg:gap-12">
+      <div class="min-w-0">
+        {images.length > 0 ? (
+          <>
+            <a id="main-picture" href={images[0]} target="_blank" rel="noopener noreferrer" class="block aspect-square overflow-hidden rounded-2xl border border-gray-200 bg-gray-50">
+              <img src={images[0]} alt={title} width="800" height="800" fetchpriority="high" referrerpolicy="no-referrer" class="h-full w-full object-cover" />
+            </a>
+            {images.length > 1 && (
+              <ul class="mt-3 grid grid-cols-5 sm:grid-cols-6 gap-2">
+                {images.map((src, i) => (
+                  <li>
+                    <button type="button" class="thumb block aspect-square w-full overflow-hidden rounded-lg border-2 border-gray-200 aria-pressed:border-pink" data-src={src} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Show picture ${i + 1} of ${images.length}`}>
+                      <img src={src} alt="" width="160" height="160" loading="lazy" referrerpolicy="no-referrer" class="h-full w-full object-cover" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
+        ) : (
+          <div class="flex aspect-square items-center justify-center rounded-2xl border border-gray-200 bg-gray-50 text-6xl" aria-hidden="true">🐽</div>
+        )}
+      </div>
+
+      <div class="min-w-0">
+        <p class="flex items-center gap-2 text-sm text-gray-600">
+          {shop.logo && <img src={shop.logo} alt="" width="28" height="28" referrerpolicy="no-referrer" class="h-7 w-7 rounded-full object-cover" />}
+          <span>Sold by <strong class="text-gray-900">{shop.name}</strong></span>
+        </p>
+        <h1 class="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-gray-900 break-words">{title}</h1>
+        <p class="mt-3 flex items-baseline gap-3">
+          <span id="product-price" class="text-2xl font-bold text-pink">{price}</span>
+          <span id="product-stock" class:list={['rounded-full bg-gray-200 px-3 py-1 text-sm font-semibold text-gray-800', !words[offer.state] && 'hidden']}>{words[offer.state]}</span>
+        </p>
+        {detail.summary && <p class="mt-4 text-lg leading-relaxed text-gray-600">{detail.summary}</p>}
+
+        <div class="mt-6">
+          <ProductCheckout coord={detail.coord} title={title} shop={shop.name} storeUrl={shop.storeUrl} npub={shop.npub} offer={offer} since={since} />
+        </div>
+
+        {detail.description && (
+          <div class="mt-8 border-t border-gray-200 pt-6">
+            <h2 class="text-xl font-bold text-gray-900">About it</h2>
+            <p class="mt-3 whitespace-pre-line break-words leading-relaxed text-gray-700">{detail.description}</p>
+          </div>
+        )}
+        {detail.specs.length > 0 && (
+          <dl class="mt-6 divide-y divide-gray-200 border-y border-gray-200 text-sm">
+            {detail.specs.map(([name, value]) => (
+              <div class="flex gap-4 py-2"><dt class="w-1/3 font-medium text-gray-900">{name}</dt><dd class="flex-1 break-words text-gray-600">{value}</dd></div>
+            ))}
+          </dl>
+        )}
+        <p class="mt-6 text-sm text-gray-500">{shop.name} wrote this listing and is responsible for the product, its delivery and any returns.</p>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<script>
+  // Small pictures choose the big one. The big one opens full size in a new tab.
+  const main = document.getElementById('main-picture') as HTMLAnchorElement | null;
+  const thumbs = document.querySelectorAll<HTMLButtonElement>('.thumb');
+  thumbs.forEach((thumb) =>
+    thumb.addEventListener('click', () => {
+      if (!main) return;
+      main.href = thumb.dataset.src!;
+      main.querySelector('img')!.src = thumb.dataset.src!;
+      thumbs.forEach((t) => t.setAttribute('aria-pressed', String(t === thumb)));
+    }),
+  );
+</script>

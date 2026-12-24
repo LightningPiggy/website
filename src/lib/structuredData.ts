@@ -48,7 +48,8 @@ export const website = {
 export const orgRef = { '@type': 'Organization', '@id': ORG_ID, name: NAME, url: SITE_URL };
 export const publisherRef = { ...orgRef, logo: LOGO };
 
-// Breadcrumb trails for pages one level below a section. The parent is where
+// Breadcrumb trails for pages one level below a section, and for the market's
+// product pages (/market/p/<slug>/). The parent is where
 // the header menu puts the page, not just the first URL segment: the help
 // pages live under /help/ but are reached from the Help section of /build/.
 const SECTIONS: Record<string, { name: string; path: string }> = {
@@ -62,7 +63,8 @@ const SECTIONS: Record<string, { name: string; path: string }> = {
 
 export function breadcrumbList(pathname: string, title: string) {
   const segments = pathname.split('/').filter(Boolean);
-  if (segments.length !== 2) return null;
+  const isProduct = segments.length === 3 && segments[0] === 'market' && segments[1] === 'p';
+  if (segments.length !== 2 && !isProduct) return null;
   const section = SECTIONS[segments[0]];
   if (!section) return null;
   return {

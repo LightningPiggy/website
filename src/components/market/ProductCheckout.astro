@@ -1,0 +1,166 @@
+---
+// ProductCheckout.astro
+// The Buy button on a product page and its pop-up. The buyer needs no account:
+// the order goes to the shop as an encrypted message, and the payment goes
+// straight to the shop's own Lightning address. How it works is explained in
+// src/scripts/market-checkout.ts; the rules are in src/lib/checkout.ts.
+import type { Offer } from '../../lib/checkout.ts';
+
+interface Props {
+  coord: string;
+  title: string;
+  shop: string;
+  storeUrl: string;
+  npub: string;
+  // What the build knew. The page checks again in the browser.
+  offer: Offer;
+  since: { listing: number; profile: number };
+}
+const { coord, title, shop, storeUrl, npub, offer, since } = Astro.props;
+const buyable = offer.state === 'ready' || offer.state === 'unconfirmed';
+
+const button =
+  'inline-flex items-center justify-center gap-2 rounded-full bg-pink px-6 py-3 font-semibold text-white transition-colors hover:bg-gray-900 disabled:opacity-60 disabled:hover:bg-pink';
+const quiet =
+  'inline-flex items-center justify-center gap-2 rounded-full border border-gray-300 px-5 py-2.5 text-sm font-semibold text-gray-700 transition-colors hover:border-pink hover:text-pink';
+const label = 'block text-sm font-medium text-gray-700';
+const input =
+  'mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 outline-none focus:border-pink focus:ring-1 focus:ring-pink';
+---
+
+<div id="product-checkout" data-product={JSON.stringify({ coord, shop, since })}>
+  <button id="buy" type="button" class:list={[button, 'w-full sm:w-auto text-lg px-8', !buyable && 'hidden']}>
+    Buy with Lightning
+  </button>
+  <p id="buy-note" class:list={['mt-3 text-sm text-gray-500 max-w-sm', !buyable && 'hidden']}>
+    You pay {shop} directly. No account needed.
+  </p>
+  <a id="buy-elsewhere" href={storeUrl} target="_blank" rel="noopener noreferrer" class:list={[button, 'w-full sm:w-auto', offer.state !== 'elsewhere' && 'hidden']}>
+    Buy on the {shop} site
+  </a>
+  <noscript>
+    <p class="mt-3 text-sm text-gray-600">Buying here needs JavaScript. You can also buy on the <a href={storeUrl} class="text-pink underline">{shop} site</a>.</p>
+  </noscript>
+
+  <dialog id="checkout-dialog" aria-labelledby="checkout-title" class="m-auto w-[calc(100%-2rem)] max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl bg-white p-0 text-gray-900 shadow-2xl backdrop:bg-black/60">
+    <div class="p-5 sm:p-6">
+      <div class="flex items-start justify-between gap-4">
+        <div class="min-w-0">
+          <h2 id="checkout-title" tabindex="-1" class="text-lg font-bold leading-snug outline-none">{title}</h2>
+          <p class="text-sm text-gray-500">Sold and sent by {shop}, not by Lightning Piggy</p>
+        </div>
+        <button type="button" data-close aria-label="Close" class="-m-2 p-2 text-gray-400 hover:text-gray-800">
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <p id="practice-note" class="hidden mt-4 rounded-lg border border-dashed border-gray-400 px-3 py-2 text-sm text-gray-700">
+        <strong>Practice mode.</strong> This is a preview, so no order is sent and the invoice can't be paid.
+      </p>
+
+      <div id="step-checking" class="hidden py-10 text-center" role="status">
+        <div class="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-pink border-t-transparent"></div>
+        <p class="mt-4 text-sm text-gray-600">Checking today's price and delivery with {shop}…</p>
+      </div>
+
+      <div id="step-problem" class="hidden py-6">
+        <p id="problem-text" data-focus tabindex="-1" class="text-gray-700 outline-none"></p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <button id="problem-retry" type="button" class={button}>Try again</button>
+          <a href={storeUrl} target="_blank" rel="noopener noreferrer" class={quiet}>Go to the {shop} site</a>
+        </div>
+      </div>
+
+      <form id="step-form" class="hidden mt-5 space-y-4">
+        <div id="order-address" class="space-y-4">
+          <label class={label}>
+            Deliver to
+            <select id="order-country" name="country" autocomplete="country" class={input}></select>
+          </label>
+          <p class="!mt-1 text-xs text-gray-500">Country not listed? {shop} doesn't deliver there.</p>
+          <p id="delivery-gaps" class="hidden rounded-lg bg-yellow/20 px-3 py-2 text-sm text-gray-800">
+            We couldn't load all of {shop}'s delivery options just now, so some countries may be missing. Trying again later may help.
+          </p>
+          <fieldset id="delivery-wrap" class="hidden">
+            <legend class={label}>Delivery</legend>
+            <div id="delivery-options" class="mt-1 space-y-2"></div>
+          </fieldset>
+        </div>
+
+        <label class={label}>Your name<input name="name" required maxlength="100" autocomplete="name" class={input} /></label>
+        <label class={label}>
+          Email
+          <input name="email" type="email" required maxlength="200" autocomplete="email" class={input} aria-describedby="email-why" />
+        </label>
+        <p id="email-why" class="!mt-1 text-xs text-gray-500">The only way {shop} can reach you about this order, so please check it.</p>
+
+        <div data-parcel class="space-y-4">
+          <label class={label}>Address<input name="address1" data-needed maxlength="150" autocomplete="address-line1" class={input} /></label>
+          <label class={label}>Address, second line <span class="font-normal text-gray-500">(optional)</span><input name="address2" maxlength="150" autocomplete="address-line2" class={input} /></label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class={label}>Town or city<input name="city" data-needed maxlength="100" autocomplete="address-level2" class={input} /></label>
+            <label class={label}>Postcode<input name="postcode" maxlength="20" autocomplete="postal-code" class={input} aria-describedby="postcode-why" /></label>
+          </div>
+          <p id="postcode-why" class="!mt-1 text-xs text-gray-500">Leave the postcode empty if your country doesn't use one.</p>
+          <label class={label}>State or region <span class="font-normal text-gray-500">(if your address has one)</span><input name="region" maxlength="100" autocomplete="address-level1" class={input} /></label>
+        </div>
+        <label class={label}>Note for {shop} <span class="font-normal text-gray-500">(optional)</span><textarea name="note" rows="2" maxlength="500" class={input}></textarea></label>
+
+        <dl class="border-t border-gray-200 pt-4 text-sm">
+          <div class="flex justify-between"><dt class="text-gray-600">{title}</dt><dd id="sum-item"></dd></div>
+          <div id="sum-delivery-row" class="hidden mt-1 flex justify-between"><dt class="text-gray-600">Delivery</dt><dd id="sum-delivery"></dd></div>
+          <div id="sum-total-row" class="hidden mt-2 flex justify-between text-base font-bold"><dt>Total</dt><dd id="sum-total"></dd></div>
+        </dl>
+        <p class="text-xs leading-relaxed text-gray-500">
+          Your details go to {shop} as an encrypted message; we never see them. Import tax may be due outside {shop}'s country.
+          By ordering you agree to our <a href="/terms/" target="_blank" class="underline hover:text-pink">Terms</a>.
+          See also our <a href="/privacy/" target="_blank" class="underline hover:text-pink">Privacy Policy</a>.
+        </p>
+        <button id="order-submit" class:list={[button, 'w-full']}>Send order and show invoice</button>
+        <p id="order-status" role="status" class="min-h-5 text-center text-sm text-gray-500"></p>
+      </form>
+
+      <div id="step-pay" class="hidden mt-5">
+        <h3 data-focus tabindex="-1" class="font-bold outline-none">{shop} has your order. Now pay to confirm it.</h3>
+        <div id="pay-qr" role="img" aria-label="QR code of the Lightning invoice" class="mx-auto mt-4 w-60 max-w-full [&>svg]:h-auto [&>svg]:w-full"></div>
+        <p id="pay-amount" class="mt-2 text-center text-2xl font-bold"></p>
+        <p id="pay-parts" class="text-center text-sm text-gray-500"></p>
+        <div class="mt-4 grid grid-cols-1 gap-2">
+          <button id="pay-webln" type="button" class:list={[button, 'hidden']}>Pay with your browser wallet</button>
+          <a id="pay-open" class={quiet}>Open in a wallet on this device</a>
+          <div class="flex gap-2">
+            <input id="pay-invoice" readonly aria-label="Lightning invoice" class="min-w-0 flex-1 rounded-lg border border-gray-300 bg-gray-50 px-3 text-xs font-mono" />
+            <button type="button" data-copy="invoice" class={quiet}>Copy</button>
+          </div>
+          <button id="practice-paid" type="button" class:list={[quiet, 'hidden border-dashed']}>Practice: pretend it was paid</button>
+        </div>
+        <div class="mt-5 rounded-lg bg-gray-50 px-4 py-3 text-sm text-gray-700">
+          <p class="flex flex-wrap items-center justify-between gap-2">
+            <span>Order number <strong data-order-number class="font-mono"></strong></span>
+            <button type="button" data-copy="number" class="font-semibold text-pink hover:underline">Copy</button>
+          </p>
+          <p class="mt-2">Please keep it. {shop} will write to <strong data-order-email class="[overflow-wrap:anywhere]"></strong> about your order.</p>
+          <p id="pay-waiting" class="hidden mt-2" role="status">Waiting for your payment. This page will say when it has arrived.</p>
+          <p id="pay-unseen" class="hidden mt-2">Your wallet will tell you when the payment has gone through: this page can't see it. <span id="pay-tagged">Your order number goes with the payment, so {shop} can match them.</span></p>
+        </div>
+        <p class="mt-4 text-center text-sm text-gray-500">
+          Invoice run out, or a mistake in your order?
+          <button id="pay-again" type="button" class="font-semibold text-pink hover:underline">Start again</button>
+        </p>
+      </div>
+
+      <div id="step-paid" class="hidden py-6 text-center">
+        <p class="text-4xl" aria-hidden="true">🐷</p>
+        <h3 data-focus tabindex="-1" class="mt-2 text-xl font-bold outline-none">Paid. Thank you!</h3>
+        <p class="mt-3 text-gray-700">{shop} will write to <strong data-order-email class="[overflow-wrap:anywhere]"></strong> about your order.</p>
+        <p class="mt-2 text-gray-700">Order number <strong data-order-number class="font-mono"></strong></p>
+        <p class="mt-4 text-sm text-gray-500">Questions? Ask <a href={`https://njump.me/${npub}`} target="_blank" rel="noopener noreferrer" class="underline hover:text-pink">{shop} on Nostr</a>.</p>
+        <button type="button" data-close class:list={[button, 'mt-6']}>Done</button>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  import '../../scripts/market-checkout';
+</script>

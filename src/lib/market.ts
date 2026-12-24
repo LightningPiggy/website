@@ -8,6 +8,8 @@
 // specific: see marketServer.ts (Node, build) and each component's <script>
 // (browser).
 
+import { availability, coordOf, currentEvents } from './checkout.ts';
+
 export const RELAYS = [
   'wss://nos.lol',
   'wss://relay.primal.net',
@@ -26,6 +28,10 @@ export interface NostrEvent {
 // A product as rendered in the grid. priceAmount/priceCurrency are the raw
 // values (for JSON-LD); `price` is the display string.
 export interface Product {
+  // Our own page for it (/market/p/<slug>/), or '' when it has none yet: a
+  // listing published since the last build links to the vendor's store instead.
+  pageUrl: string;
+  soldOut: boolean;
   title: string;
   price: string;
   priceAmount: string;
@@ -36,6 +42,17 @@ export interface Product {
   vendor: string;
   vendorLogo: string;
   createdAt: number;
+}
+
+// Everything a product's own page shows.
+export interface ProductDetail {
+  coord: string; // <kind>:<vendor's hex public key>:<d tag>
+  title: string;
+  summary: string;
+  description: string;
+  images: string[];
+  specs: [string, string][];
+  topics: string[];
 }
 
 export interface VendorProduct {
@@ -202,48 +219,122 @@ export function productMatches(ev: NostrEvent, seed: Seed): boolean {
 }
 
 // ---------- transforms (events -> view models) ----------
-// Build the flat product grid (NostrShop). Mirrors the client init() exactly so
-// build-time and live renders agree.
-export function buildShopProducts(events: NostrEvent[], shops: Shop[]): Product[] {
-  const newest = new Map<string, NostrEvent>();
-  for (const ev of events) {
-    if (ev.kind !== 30402 && ev.kind !== 30018) continue;
-    const d = tagVal(ev.tags, 'd') || '';
-    const key = `${ev.kind}:${ev.pubkey}:${d}`;
-    const ex = newest.get(key);
-    if (!ex || ev.created_at > ex.created_at) newest.set(key, ev);
-  }
+// The vendors that sell through the market: those with a `products` block and
+// an npub in src/data/vendors.json.
+export function shopsFromVendors(
+  vendors: {
+    name: string;
+    url?: string;
+    logo?: string;
+    nostrUrl?: string;
+    products?: { mode?: string; include?: string[]; keywords?: string[] } | null;
+  }[],
+): Shop[] {
+  return vendors
+    .filter((v) => v.products && v.nostrUrl)
+    .map((v) => ({
+      name: v.name,
+      storeUrl: v.url || '',
+      logo: v.logo || '',
+      npub: (v.nostrUrl!.match(/npub1[0-9a-z]+/) || [])[0] || '',
+      mode: v.products!.mode || 'curated',
+      include: v.products!.include || [],
+      keywords: v.products!.keywords || [],
+    }))
+    .filter((s) => s.npub);
+}
 
-  const products: Product[] = [];
+// The listings each shop shows, in display order. The grid, its live refresh
+// and the product pages all use this, so they agree on what is for sale.
+export function selectShopEvents(events: NostrEvent[], shops: Shop[]): { ev: NostrEvent; shop: Shop }[] {
+  const listings = currentEvents(events).filter(
+    (ev) => (ev.kind === 30402 || ev.kind === 30018) && availability(ev) !== 'withdrawn',
+  );
+  const out: { ev: NostrEvent; shop: Shop }[] = [];
   const seenTitles = new Set<string>();
-  const evList = [...newest.values()];
   for (const shop of shops) {
     const hex = npubToHex(shop.npub);
-    const mine = evList.filter((ev) => ev.pubkey === hex && matchesShop(ev, shop));
+    const mine = listings.filter((ev) => ev.pubkey === hex && matchesShop(ev, shop));
     const order = (ev: NostrEvent) =>
       shop.mode === 'curated' ? shop.include.indexOf(tagVal(ev.tags, 'd') || '') : 0;
     mine.sort((a, b) => order(a) - order(b) || b.created_at - a.created_at);
     for (const ev of mine) {
-      const title = tagVal(ev.tags, 'title') || '';
-      const titleKey = `${hex}:${title.toLowerCase()}`;
+      const titleKey = `${hex}:${(tagVal(ev.tags, 'title') || '').toLowerCase()}`;
       if (seenTitles.has(titleKey)) continue;
       seenTitles.add(titleKey);
-      const priceTag = ev.tags.find((x) => x[0] === 'price');
-      products.push({
-        title,
-        price: formatPrice(ev.tags),
-        priceAmount: priceTag?.[1] || '',
-        priceCurrency: (priceTag?.[2] || '').toUpperCase(),
-        image: sanitizeUrl(tagVal(ev.tags, 'image') || ''),
-        summary: tagVal(ev.tags, 'summary') || ev.content || '',
-        storeUrl: shop.storeUrl,
-        vendor: shop.name,
-        vendorLogo: sanitizeUrl(shop.logo) || (shop.logo.startsWith('/') ? shop.logo : ''),
-        createdAt: ev.created_at,
-      });
+      out.push({ ev, shop });
     }
   }
-  return products;
+  return out;
+}
+
+const kebab = (s: string): string =>
+  s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+// The address of each product's page, by coordinate. Built from the shop's name
+// and the listing's id, so it stays the same when the title changes. Two ids
+// that shorten to the same address (a_b and a-b) get different ones.
+export function productPages(listings: { ev: NostrEvent; shop: Shop }[]): Record<string, string> {
+  const pages: Record<string, string> = {};
+  const used = new Set<string>();
+  const byCoord = [...listings].sort((a, b) => (coordOf(a.ev) < coordOf(b.ev) ? -1 : 1));
+  for (const { ev, shop } of byCoord) {
+    const base = [kebab(shop.name), kebab(tagVal(ev.tags, 'd') || '')].filter(Boolean).join('-') || 'product';
+    let slug = base;
+    for (let n = 2; used.has(slug); n++) slug = `${base}-${n}`;
+    used.add(slug);
+    pages[coordOf(ev)] = slug;
+  }
+  return pages;
+}
+
+// Build the flat product grid (NostrShop). Mirrors the client init() exactly so
+// build-time and live renders agree. `pages` is productPages() from the build.
+export function buildShopProducts(
+  events: NostrEvent[],
+  shops: Shop[],
+  pages: Record<string, string>,
+): Product[] {
+  return selectShopEvents(events, shops).map(({ ev, shop }) => {
+    const priceTag = ev.tags.find((x) => x[0] === 'price');
+    const slug = pages[coordOf(ev)];
+    return {
+      title: tagVal(ev.tags, 'title') || '',
+      price: formatPrice(ev.tags),
+      priceAmount: priceTag?.[1] || '',
+      priceCurrency: (priceTag?.[2] || '').toUpperCase(),
+      image: sanitizeUrl(tagVal(ev.tags, 'image') || ''),
+      summary: tagVal(ev.tags, 'summary') || ev.content || '',
+      storeUrl: shop.storeUrl,
+      pageUrl: slug ? `/market/p/${slug}/` : '',
+      soldOut: availability(ev) === 'sold-out',
+      vendor: shop.name,
+      vendorLogo: sanitizeUrl(shop.logo) || (shop.logo.startsWith('/') ? shop.logo : ''),
+      createdAt: ev.created_at,
+    };
+  });
+}
+
+// The text and pictures of a listing. NIP-99 (kind 30402) keeps them in tags
+// and content; NIP-15 (kind 30018) keeps them as JSON in the content.
+export function productDetail(ev: NostrEvent): ProductDetail {
+  let json: any = {};
+  if (ev.kind === 30018) {
+    try {
+      json = JSON.parse(ev.content) || {};
+    } catch {}
+  }
+  const text = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
+  const images = tagsAll(ev.tags, 'image').concat(Array.isArray(json.images) ? json.images : []);
+  return {
+    coord: coordOf(ev),
+    title: text(tagVal(ev.tags, 'title')) || text(json.name),
+    summary: text(tagVal(ev.tags, 'summary')),
+    description: ev.kind === 30018 ? text(json.description) : text(ev.content),
+    images: [...new Set(images.map((u) => sanitizeUrl(String(u || ''))).filter(Boolean))],
+    specs: ev.tags.filter((t) => t[0] === 'spec' && t[1] && t[2]).map((t) => [t[1], t[2]]),
+    topics: [...new Set(tagsAll(ev.tags, 't').map(text).filter(Boolean))],
+  };
 }
 
 // Build the vendor cards (NostrMarket). Mirrors the client init() exactly.
@@ -344,8 +435,11 @@ export function shopCardHtml(p: Product): string {
     : `<span class="w-5 h-5 rounded-full bg-pink/10 text-pink text-[10px] font-bold flex items-center justify-center flex-shrink-0">${escapeHtml(
         (p.vendor || '?').charAt(0).toUpperCase(),
       )}</span>`;
+  const href = p.pageUrl
+    ? `href="${escapeHtml(p.pageUrl)}"`
+    : `href="${escapeHtml(p.storeUrl)}" target="_blank" rel="noopener noreferrer"`;
   return `
-      <a href="${escapeHtml(p.storeUrl)}" target="_blank" rel="noopener noreferrer"
+      <a ${href}
          class="group flex flex-col bg-white rounded-2xl border border-gray-200 overflow-hidden transition-all hover:border-pink hover:shadow-lg">
         <div class="relative aspect-square bg-gray-50 overflow-hidden">${img}</div>
         <div class="flex flex-col flex-1 p-4">
@@ -358,7 +452,7 @@ export function shopCardHtml(p: Product): string {
             ${logo}
             <span class="text-xs text-gray-500 truncate flex-1">${escapeHtml(p.vendor)}</span>
             <span class="inline-flex items-center gap-1 text-sm font-semibold text-pink group-hover:gap-2 transition-all whitespace-nowrap">
-              Buy
+              ${p.soldOut ? 'Sold out' : p.pageUrl ? 'View' : 'Buy'}
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </span>
           </div>

@@ -117,6 +117,13 @@
   to = "/treasure/index.html"
   status = 200
 
+# A product page goes when its listing does. People with an old link see what
+# is for sale now. No `force`, so the pages that exist are served as usual.
+[[redirects]]
+  from = "/market/p/*"
+  to = "/market/#products"
+  status = 302
+
 # Subdomain: pos.lightningpiggy.com → /pos page
 [[redirects]]
   from = "https://pos.lightningpiggy.com/*"

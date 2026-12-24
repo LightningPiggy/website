@@ -17,6 +17,10 @@ interface Props {
   since: { listing: number; profile: number };
 }
 const { coord, title, shop, storeUrl, npub, offer, since } = Astro.props;
+// Only the live site takes orders. Netlify says which build this is, so the dev
+// server, local builds and Netlify's previews of pull requests are in practice
+// mode: no order is sent and the invoice is made up.
+const practice = import.meta.env.DEV || process.env.CONTEXT !== 'production';
 const buyable = offer.state === 'ready' || offer.state === 'unconfirmed';
 
 const button =
@@ -28,7 +32,7 @@ const input =
   'mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-base text-gray-900 outline-none focus:border-pink focus:ring-1 focus:ring-pink';
 ---
 
-<div id="product-checkout" data-product={JSON.stringify({ coord, shop, since })}>
+<div id="product-checkout" data-product={JSON.stringify({ coord, shop, since, practice })}>
   <button id="buy" type="button" class:list={[button, 'w-full sm:w-auto text-lg px-8', !buyable && 'hidden']}>
     Buy with Lightning
   </button>

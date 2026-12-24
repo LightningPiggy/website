@@ -33,10 +33,6 @@ import {
   type Rates,
 } from '../lib/checkout.ts';
 
-// On the dev server nothing leaves this computer: no order is sent and the
-// invoice is made up, so trying the page can't bother a real shop.
-const PRACTICE = import.meta.env.DEV;
-
 const FRESH_MS = 2 * 60 * 1000;
 const RATES_MAX_AGE = 2 * 60 * 60; // seconds
 
@@ -144,7 +140,14 @@ async function getJson(url: string): Promise<any> {
 const root = $('product-checkout');
 if (root) start(JSON.parse(root.dataset.product!));
 
-function start(page: { coord: string; shop: string; since: { listing: number; profile: number } }) {
+function start(page: {
+  coord: string;
+  shop: string;
+  since: { listing: number; profile: number };
+  // Set on every build but the live site's (see ProductCheckout.astro): nothing
+  // is sent to the shop, so trying the page can't bother it.
+  practice: boolean;
+}) {
   const [kind, shopKey, ...rest] = page.coord.split(':');
   const d = rest.join(':');
 
@@ -424,7 +427,7 @@ function start(page: { coord: string; shop: string; since: { listing: number; pr
 
   async function rates(): Promise<Rates> {
     // astro dev doesn't run Netlify functions.
-    const answer = PRACTICE
+    const answer = import.meta.env.DEV
       ? await getJson('https://mempool.space/api/v1/prices').then((r) => ({ time: r.time, rates: r }))
       : await getJson('/.netlify/functions/btc-rates').catch(() => null);
     const old = !answer || Math.abs(Date.now() / 1000 - answer.time) > RATES_MAX_AGE;
@@ -436,7 +439,7 @@ function start(page: { coord: string; shop: string; since: { listing: number; pr
   // offers that (LUD-21). `tagged`: the payment carries the order number.
   async function getInvoice(payTo: string, sats: number, id: string) {
     const msats = sats * 1000;
-    if (PRACTICE) return { invoice: `lnbc${msats * 10}p1practice0invoice0that0cannot0be0paid`, watch: '', tagged: true };
+    if (page.practice) return { invoice: `lnbc${msats * 10}p1practice0invoice0that0cannot0be0paid`, watch: '', tagged: true };
     const [name, domain] = payTo.split('@');
     let reply: any;
     let tagged = false;
@@ -470,7 +473,7 @@ function start(page: { coord: string; shop: string; since: { listing: number; pr
   // The sender is a key made here and thrown away, so nothing ties the order to
   // the buyer except what they typed.
   async function sendOrder(order: Order): Promise<boolean> {
-    if (PRACTICE) return new Promise((resolve) => setTimeout(resolve, 700, true));
+    if (page.practice) return new Promise((resolve) => setTimeout(resolve, 700, true));
     const [{ generateSecretKey, getPublicKey, finalizeEvent, getEventHash }, nip44] = await Promise.all([
       import('nostr-tools/pure'),
       import('nostr-tools/nip44'),
@@ -583,7 +586,7 @@ function start(page: { coord: string; shop: string; since: { listing: number; pr
     open();
   });
 
-  if (PRACTICE) {
+  if (page.practice) {
     show($('practice-note'), true);
     show($('practice-paid'), true);
     $('practice-paid').addEventListener('click', paid);

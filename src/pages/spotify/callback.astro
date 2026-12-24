@@ -1,0 +1,49 @@
+---
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/700.css';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Connect Spotify | Lightning Piggy</title>
+    <link rel="icon" href="/favicon.svg" />
+  </head>
+  <body>
+    <main>
+      <header><img src="/images/mascot-head-96.webp" alt="" width="48" height="48" /> Lightning Piggy</header>
+      <section aria-live="polite">
+        <p class="label">Piggy Remote</p>
+        <h1 id="title">Scan the QR code</h1>
+        <p id="message">Open Piggy Remote on your display and scan the code to start pairing.</p>
+        <button id="copy" type="button" hidden>Copy return address</button>
+        <textarea id="manual" aria-label="Private return address" readonly hidden></textarea>
+        <p id="hint" hidden>Only paste this into the Piggy Remote tab you opened from your own display. Keep the address private.</p>
+      </section>
+      <footer>Spotify playback remote for MicroPythonOS</footer>
+    </main>
+    <script>
+      import { startPairing } from '../../lib/spotifyReturn.mjs';
+      startPairing();
+    </script>
+  </body>
+</html>
+
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff7fb; color: #201527; font: 1rem/1.5 Inter, sans-serif; }
+  main { width: min(100% - 2.5rem, 27rem); margin: 0 auto; padding: 8vh 0 2rem; }
+  header { display: flex; align-items: center; gap: .6rem; font-size: 1.3rem; font-weight: 700; }
+  section { background: white; margin: 2rem 0 1.25rem; padding: 2rem 1.5rem; border-radius: 1.5rem; box-shadow: 0 8px 35px #6512380e; }
+  .label { font-weight: 700; font-size: .875rem; color: #b6006c; letter-spacing: .1em; text-transform: uppercase; }
+  h1 { font-weight: 700; font-size: clamp(1.9rem, 8vw, 2.4rem); line-height: 1.12; letter-spacing: -.04em; margin: .6rem 0 1rem; }
+  p { color: #55495d; margin: 0; }
+  button, textarea { font: inherit; width: 100%; padding: 1rem; margin-top: 1.5rem; }
+  button { font-weight: bold; color: white; background: #bd006e; border: 0; border-radius: 2rem; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #201527; outline-offset: 3px; }
+  #hint, footer { font-size: .875rem; color: #65566e; }
+  #hint { margin-top: 1rem; }
+</style>

@@ -157,3 +157,10 @@
   [headers.values]
     Content-Disposition = "attachment"
     X-Robots-Tag = "noindex"
+
+# The provider returns a one-time authorisation code in the URL.
+[[headers]]
+  for = "/spotify/callback/*"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Robots-Tag = "noindex, nofollow"

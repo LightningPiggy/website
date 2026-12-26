@@ -55,6 +55,18 @@ let current = null;            // {design, comp}
 let printers = [];
 const OTHER = "other";           // any printer: a plain .3mf or STL files
 
+// The plates, by Bambu Studio's names for them; each printer has its own ("plates" in printers/index.json)
+const PLATES = { "Textured PEI Plate": "Textured PEI", "High Temp Plate": "Smooth PEI",
+  "Cool Plate": "Cool Plate", "Supertack Plate": "Cool Plate SuperTack" };
+const platesFor = (id) => printers.find((p) => p.id === id)?.plates || Object.keys(PLATES);
+// The plate the badge goes on: the one chosen, or the nearest thing this printer has (the choice itself
+// is kept, for when another printer is picked)
+function plateNow() {
+  const has = platesFor(state.printer);
+  if (has.includes(state.plate)) return state.plate;
+  return state.plate === "Cool Plate" && has.includes("Supertack Plate") ? "Supertack Plate" : has[0];
+}
+
 function load() {
   try {
     const s = JSON.parse(localStorage.getItem(STORE) || "null");
@@ -591,16 +603,17 @@ function syncControls() {
   $("#border-on").checked = state.borderOn;
   $("#border-colour").disabled = !state.borderOn;
   $("#printer").value = state.printer;
-  $("#plate").value = state.plate;
+  $("#plate").replaceChildren(...platesFor(state.printer).map((p) => new Option(PLATES[p], p)));
+  $("#plate").value = plateNow();
   $("#copies").value = state.copies; $("#copies-out").textContent = state.copies;
   const other = state.printer === OTHER;
   $("#plate-field").hidden = other;
   // the settings are a starting point: the printer, its nozzle and the filaments may differ
   $("#printer-hint").textContent = other
     ? "The badge comes without print settings: set them up in your slicer for your printer and filaments."
-    : "The project comes with suggested settings for this printer: a starting point, not a guarantee. Before printing, check in your slicer that the printer and nozzle, the plate, the filaments in each slot and the layer height match yours.";
+    : "The project comes with suggested settings for this printer: a starting point, not a guarantee. Before printing, check in your slicer that the printer and nozzle, the plate, the filaments in each slot and the layer height match yours. Bambu Studio’s plate list may show the last plate you used, but the project keeps the one chosen here; change it in the print plate’s own settings.";
   downloadUI();
-  $("#plate-name").textContent = other ? "Print plate" : $("#plate").selectedOptions[0]?.textContent + " plate";
+  $("#plate-name").textContent = other ? "Print plate" : PLATES[plateNow()].replace(/PEI$/, "PEI plate");
   $("#face-label").textContent = state.style === "flush" ? "face side, as it will look on the stand" : "seen from above";
   swatch($("#name-colour"), state.nameColour);
   swatch($("#badge-colour"), state.badge);
@@ -782,7 +795,7 @@ async function badgeFiles() {
       parts: built.parts, top: built.top, w: BADGE.w, h: BADGE.h,
     }));
     const printer = await loadPrinter(state.printer);
-    files[fileName(d, "3mf")] = buildProject(printer, badges, { colours: slots.map(hexOf), plate: state.plate, style: d.style }).bytes;
+    files[fileName(d, "3mf")] = buildProject(printer, badges, { colours: slots.map(hexOf), plate: plateNow(), style: d.style }).bytes;
   }
   return { files, order };
 }

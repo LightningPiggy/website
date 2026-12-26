@@ -1,0 +1,45 @@
+# Puts the content an owner published in the admin into main, from where
+# Netlify builds the website. scripts/content/publish.js says how.
+#
+# The admin's server can start this job, and nothing more: it can't write to
+# this repository, and what it publishes has to pass the checks here.
+name: Publish content
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+# One at a time. A second one waits, and then finds the newest version.
+concurrency:
+  group: publish-content
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # Only as it is on main, never a version of it on another branch. The
+    # environment "content", which has the key, is limited to main as well.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: content
+    permissions:
+      contents: write
+    steps:
+      - name: Get the website's code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch the content
+        run: node scripts/content/publish.js fetch
+        env:
+          CONTENT_URL: ${{ vars.CONTENT_URL }}
+          CONTENT_KEY: ${{ secrets.CONTENT_KEY }}
+      - name: Check the content
+        run: node scripts/content/publish.js check
+      - name: Compare with GitHub
+        run: node scripts/content/publish.js compare
+      - name: Save the content
+        run: node scripts/content/publish.js save
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

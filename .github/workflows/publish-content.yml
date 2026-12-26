@@ -29,6 +29,9 @@ jobs:
       - name: Get the website's code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # As main is now. An old run that is started again would otherwise
+          # come with the checks of its day.
+          ref: main
           persist-credentials: false
       - name: Fetch the content
         run: node scripts/content/publish.js fetch

@@ -23,7 +23,7 @@ export function diffNostr(base, mine) {
   for (const hex of new Set([...Object.keys(b.relays), ...Object.keys(m.relays)])) {
     const from = b.relays[hex] ?? null;
     const to = m.relays[hex] ?? null;
-    if (JSON.stringify(from) !== JSON.stringify(to)) relays.push({ hex, to });
+    if (JSON.stringify(from) !== JSON.stringify(to)) relays.push({ hex, from, to });
   }
   // The admin's final names, to tell later whether a key is still used by one
   // of the admin's own handles or only by a handle bought on the site.
@@ -59,11 +59,17 @@ export function applyNostrOps(target, ops) {
     .filter(([name, hex]) => mine[name] !== hex)
     .map(([, hex]) => hex));
   for (const op of ops.relays) {
+    // Changed on both sides in different ways: GitHub's stays here too.
+    const now = JSON.stringify(result.relays[op.hex] ?? null);
+    if (op.from !== undefined && now !== JSON.stringify(op.from) && now !== JSON.stringify(op.to)) {
+      conflicts.push(Object.keys(mine).find(name => mine[name] === op.hex) || `${op.hex.slice(0, 12)}… (relays)`);
+      continue;
+    }
     if (op.to === null) {
       if (!usedBySite.has(op.hex)) delete result.relays[op.hex];
     } else {
       Object.defineProperty(result.relays, op.hex, { value: op.to, enumerable: true, writable: true, configurable: true });
     }
   }
-  return { result, conflicts };
+  return { result, conflicts: [...new Set(conflicts)] };
 }

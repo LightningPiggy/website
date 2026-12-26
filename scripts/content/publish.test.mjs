@@ -15,7 +15,8 @@ const SCRIPT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'publish.
 const KEY = 'k'.repeat(40);
 const HEX = { a: 'a'.repeat(64), b: 'b'.repeat(64) };
 const json = v => JSON.stringify(v, null, 2);
-const jpeg = n => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(40, n)]);
+// The parts of a JPEG that are looked at: its size, here n, and its end.
+const jpeg = n => Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xc0, 0, 11, 8, 0, n, 0, n, 1, 1, 0x11, 0]), Buffer.alloc(40, n), Buffer.from([0xff, 0xd9])]);
 const post = (title, text = 'Hello') => `---\ntitle: "${title}"\nslug: "${title.toLowerCase()}"\npubDate: 2026-05-01\n---\n\n${text}\n`;
 const person = (name, more = {}) => ({ name, url: '', avatar: '', isBitcoinKid: false, contribution: '', githubUrl: '', nostrUrl: '', xUrl: '', ...more });
 const CREDITS = 'src/data/credits.json';
@@ -141,6 +142,16 @@ test('somebody changed a file since the owner looked: nothing is saved', async (
   assert.match(show(p).toString(), /Theirs/);
 });
 
+test('somebody took a photo off that this version puts under another number', async () => {
+  const [one, two] = ['public/images/wild/wild-008.jpeg', 'public/images/wild/wild-009.jpeg'];
+  someone({ [one]: jpeg(8), [two]: jpeg(9) });
+  publish({ [one]: [jpeg(8), null], [two]: [jpeg(9), jpeg(8)] });
+  someone({ [one]: null });
+  const { stopped, out } = await run();
+  assert.equal(stopped, 'compare', out);
+  assert.match(out, /1 file changed on GitHub since the owner looked \(photo\)/);
+});
+
 test('names and donors that arrive meanwhile stay, whoever is first', async () => {
   publish({}, { names: { names: [{ name: 'ours', from: null, to: HEX.b }], relays: [], mineNames: { ann: HEX.a, ours: HEX.b } } });
   someone({ [NAMES]: `${json({ names: { ann: HEX.a, bought: HEX.a }, relays: {} })}\n` });
@@ -181,17 +192,59 @@ test('refused: what isn\'t content, or isn\'t what it says', async () => {
   assert.equal(commits(), 1);
 });
 
-test('a folder that is a link leads nowhere', async () => {
-  fs.rmSync(path.join(dir, 'other'), { recursive: true, force: true });
-  git(dir, 'clone', '--quiet', bare, path.join(dir, 'other'));
-  fs.symlinkSync('../../../src/pages', path.join(dir, 'other/src/content/news/linked'));
-  git(path.join(dir, 'other'), 'add', '--all');
-  git(path.join(dir, 'other'), 'commit', '--quiet', '-m', 'x');
-  git(path.join(dir, 'other'), 'push', '--quiet', 'origin', 'HEAD:main');
-  publish({ 'src/content/news/linked/index.md': [null, post('Linked')] });
+test('a folder or a file that is a link leads nowhere', async () => {
+  const other = path.join(dir, 'other');
+  fs.rmSync(other, { recursive: true, force: true });
+  git(dir, 'clone', '--quiet', bare, other);
+  fs.symlinkSync('../../../src/pages', path.join(other, 'src/content/news/linked'));
+  fs.mkdirSync(path.join(other, 'public/images/logos'), { recursive: true });
+  fs.symlinkSync('../../../src/pages/index.astro', path.join(other, 'public/images/logos/a.jpg'));
+  git(other, 'add', '--all');
+  git(other, 'commit', '--quiet', '-m', 'x');
+  git(other, 'push', '--quiet', 'origin', 'HEAD:main');
+  for (const change of [{ 'src/content/news/linked/index.md': [null, post('Linked')] }, { 'public/images/logos/a.jpg': [null, jpeg(4)] }]) {
+    publish(change);
+    const { stopped, out } = await run();
+    assert.equal(stopped, 'compare');
+    assert.match(out, /is a link/);
+  }
+});
+
+test('a post may have a name that git leaves out, but not one that differs only in capitals', async () => {
+  someone({ '.gitignore': 'logs\nout/\n', 'public/images/logos/Pig.jpg': jpeg(5) });
+  publish({ 'src/content/news/logs/index.md': [null, post('Logs')] });
   const { stopped, out } = await run();
-  assert.equal(stopped, 'compare');
-  assert.match(out, /is a link/);
+  assert.equal(stopped, null, out);
+  assert.match(show('src/content/news/logs/index.md').toString(), /Logs/);
+  publish({ 'public/images/logos/pig.jpg': [null, jpeg(6)] });
+  assert.match((await run()).out, /1 file would differ from another only in capitals/);
+  // The same name in other capitals, in place of the old one, is fine.
+  publish({ 'public/images/logos/Pig.jpg': [jpeg(5), null] });
+  assert.equal((await run()).stopped, null);
+  publish({ 'public/images/logos/pig.jpg': [null, jpeg(6)] });
+  assert.equal((await run()).stopped, null);
+});
+
+test('saving checks once more, by the rules main has then', async () => {
+  const p = 'src/content/news/first/index.md';
+  publish({ [p]: [WEBSITE[p], post('First', '[x](javascript:alert(1))')] });
+  assert.equal((await step('fetch')).code, 0);
+  const r = await step('save');
+  assert.equal(r.code, 1);
+  assert.match(r.out, /can't be on the website/);
+  assert.equal(commits(), 1);
+});
+
+test('a name or its relays changed by somebody at the last moment: theirs stay, and the log says how many', async () => {
+  const names = { names: [{ name: 'ann', from: HEX.a, to: HEX.b }], relays: [{ hex: HEX.a, from: null, to: ['wss://ours.example'] }], mineNames: { ann: HEX.b } };
+  publish({}, { names });
+  for (const s of ['fetch', 'check', 'compare']) assert.equal((await step(s)).code, 0);
+  const theirs = { names: { ann: 'c'.repeat(64) }, relays: { [HEX.a]: ['wss://theirs.example'] } };
+  someone({ [NAMES]: `${json(theirs)}\n` });
+  const r = await step('save');
+  assert.equal(r.code, 0, r.out);
+  assert.match(r.out, /2 Nostr names changed here too: what is here stays/);
+  assert.deepEqual(JSON.parse(show(NAMES)), theirs);
 });
 
 test('the key goes to the admin over https only, and a wrong one says so', async () => {

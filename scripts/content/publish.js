@@ -11,7 +11,8 @@
 //             scripts, and with links that lead to web pages (check.js)
 //   compare   is every file it changes still what the owner saw? If somebody
 //             changed one here since, nothing is saved
-//   save      puts it into main in one commit. Netlify builds from there
+//   save      checks once more, and puts it into main in one commit. Netlify
+//             builds from there
 //
 // Everyone can read this job's output, so it says how many and what kind, and
 // never which entry, name or text. It uses nothing but Node and git: a package
@@ -24,7 +25,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { blobSha, checkFile, checkSite, checkVersion, emptyNames, emptyWall, kindOf, NAMES, postOf, sha256, VERSION_FILE, WALL } from './check.js';
+import { blobSha, checkFile, checkSite, checkVersion, emptyNames, emptyWall, kindOf, NAMES, postOf, sha256, VERSION_FILE, versionText, WALL } from './check.js';
 import { applyNostrOps } from './nostr-merge.js';
 import { applySupporterOps } from './supporters.js';
 
@@ -129,19 +130,30 @@ function apply({ repo, work, v }) {
   const files = repo.files();
   const at = p => path.join(repo.dir, ...p.split('/'));
   const text = p => { try { return fs.readFileSync(at(p), 'utf8'); } catch { return null; } };
+  const isLink = p => fs.lstatSync(p, { throwIfNoEntry: false })?.isSymbolicLink() === true;
   const todo = v.changes.filter(c => (files.get(c.path) ?? null) !== c.to);
-  const moved = todo.filter(c => !c.from.includes(files.get(c.path) ?? null));
+  // A version is saved in one go. So when part of an album is as this version
+  // has it already and the rest isn't, somebody else changed the album.
+  const early = v.changes.filter(c => kindOf(c.path) === 'photo' && !todo.includes(c) && !c.from.includes(c.to) && todo.some(t => path.posix.dirname(t.path) === path.posix.dirname(c.path)));
+  const moved = [...todo.filter(c => !c.from.includes(files.get(c.path) ?? null)), ...early];
   if (moved.length) throw new Stop(`${plural(moved.length, 'file')} changed on GitHub since the owner looked (${kindsOf(moved.map(c => c.path))}). Nothing was saved: open the admin's Publish page again`);
+
+  // Two files whose names differ only in capitals are one on a Mac.
+  const gone = new Set(todo.filter(c => c.to === null).map(c => c.path));
+  const names = new Map([...files.keys()].filter(p => !gone.has(p)).map(p => [p.toLowerCase(), p]));
+  const twins = todo.filter(c => c.to !== null && (names.get(c.path.toLowerCase()) ?? c.path) !== c.path);
+  if (twins.length) throw new Stop(`${plural(twins.length, 'file')} would differ from another only in capitals (${kindsOf(twins.map(c => c.path))})`);
 
   const changed = new Set();
   for (const c of todo) {
-    // A folder that is a link would lead the file somewhere else.
-    for (let d = path.dirname(at(c.path)); d.length > repo.dir.length; d = path.dirname(d)) if (fs.lstatSync(d, { throwIfNoEntry: false })?.isSymbolicLink()) throw new Stop('A folder of the content is a link');
+    // A link would lead the file somewhere else.
+    for (let d = at(c.path); d.length > repo.dir.length; d = path.dirname(d)) if (isLink(d)) throw new Stop('A file or folder of the content is a link');
     if (c.to === null) fs.rmSync(at(c.path), { force: true });
     else { fs.mkdirSync(path.dirname(at(c.path)), { recursive: true }); fs.writeFileSync(at(c.path), fileIn(work, c)); }
     changed.add(c.path);
   }
   const merge = (p, change) => {
+    if (isLink(at(p))) throw new Stop('A file or folder of the content is a link');
     const before = text(p);
     let data;
     try { data = JSON.parse(before); } catch { throw new Stop(`${path.basename(p)} in main can't be read`); }
@@ -157,15 +169,16 @@ function apply({ repo, work, v }) {
   const has = p => fs.lstatSync(at(p), { throwIfNoEntry: false })?.isFile() === true;
   const broken = checkSite({ has, text }, { changed: [...changed], kids: v.kids });
   if (broken.length) throw new Stop(`The website wouldn't hold together: ${plural(broken.length, 'place')} (${kindsOf(broken.map(b => b.path))}). The admin's Publish page says what to fix`);
-  const gone = todo.filter(c => c.to === null && c.path.startsWith('public/images/')).map(c => c.path.slice('public'.length));
-  if (gone.length) {
+  const goneImages = [...gone].filter(p => p.startsWith('public/images/')).map(p => p.slice('public'.length));
+  if (goneImages.length) {
     const code = [...files.keys()].filter(p => NAMED_BY_CODE.test(p) && !p.startsWith('archive/') && !p.startsWith('docs/')).map(p => text(p) || '');
-    const used = gone.filter(p => code.some(t => t.includes(p)));
+    const used = goneImages.filter(p => code.some(t => t.includes(p)));
     if (used.length) throw new Stop(`${plural(used.length, 'picture')} to be removed ${used.length === 1 ? 'is' : 'are'} still used by the website`);
   }
   return { changed: [...changed], clashes };
 }
 
+const sayClashes = (n, say) => { if (n) say(`${plural(n, 'Nostr name')} changed here too: what is here stays`); };
 export function compare({ repo, work, say }) {
   const v = versionIn(work);
   repo.refresh();
@@ -173,7 +186,7 @@ export function compare({ repo, work, say }) {
   repo.git(['reset', '--quiet', '--hard', 'HEAD']);
   repo.git(['clean', '--quiet', '-ffd', 'public', 'src']);
   say(changed.length ? `${plural(changed.length, 'file')} to change, and nobody else changed them` : 'Everything in this version is in main already');
-  if (clashes) say(`${plural(clashes, 'Nostr name')} changed here too: what is here stays`);
+  sayClashes(clashes, say);
 }
 
 const COUNTED = [
@@ -187,19 +200,25 @@ export function message(v, changed) {
 }
 
 export function saveVersion({ repo, work, say, tries = TRIES }) {
+  // Checked again by the rules main has now: this step runs with the files the
+  // one before took from there.
+  checkFiles({ work, say: () => {} });
   const v = versionIn(work);
   for (let i = 1; ; i++) {
     repo.refresh();
     let there = null;
     try { there = JSON.parse(fs.readFileSync(path.join(repo.dir, VERSION_FILE), 'utf8')).version; } catch { /* none yet */ }
     if (there === v.id) return say('This version is in main already');
-    const { changed } = apply({ repo, work, v });
+    const { changed, clashes } = apply({ repo, work, v });
     // The website says with this file which version it shows, so there is a
     // commit, and a build, even when everything else was there already.
-    fs.writeFileSync(path.join(repo.dir, ...VERSION_FILE.split('/')), `${JSON.stringify({ version: v.id })}\n`);
-    repo.git(['add', '--all', '--', ...changed, VERSION_FILE]);
+    const versionFile = path.join(repo.dir, ...VERSION_FILE.split('/'));
+    if (fs.lstatSync(versionFile, { throwIfNoEntry: false })?.isSymbolicLink()) throw new Stop('A file or folder of the content is a link');
+    fs.writeFileSync(versionFile, versionText(v.id));
+    // --force: a post may be called "logs" or "out", which .gitignore lists.
+    repo.git(['add', '--all', '--force', '--', ...changed, VERSION_FILE]);
     const staged = repo.git(['diff', '--cached', '--name-only', '-z', '--no-renames']).toString('utf8').split('\0').filter(Boolean);
-    if (staged.some(p => !changed.includes(p) && p !== VERSION_FILE)) throw new Stop('Something else than content would be saved');
+    if (staged.some(p => !changed.includes(p) && p !== VERSION_FILE) || !changed.every(p => staged.includes(p))) throw new Stop('What would be saved isn\'t what was published');
     repo.git(['-c', 'user.name=Lightning Piggy admin', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', '-c', 'core.hooksPath=/dev/null', 'commit', '--quiet', '--no-verify', '-m', message(v, changed)]);
     try { repo.push(); } catch {
       // Somebody else was first: on top of theirs, looked at again from the start.
@@ -208,6 +227,7 @@ export function saveVersion({ repo, work, say, tries = TRIES }) {
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500 * i);
       continue;
     }
+    sayClashes(clashes, say);
     return say(`Saved: ${plural(changed.length, 'file')}`);
   }
 }

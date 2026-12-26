@@ -9,7 +9,7 @@
 // A publish is a version:
 //   { format, id, at, commit, kids,
 //     changes: [{ path, from: [prints], to: print or null, sha256, size }],
-//     names:   { names: [{ name, from, to }], relays: [{ hex, to }], mineNames },
+//     names:   { names: [{ name, from, to }], relays: [{ hex, from, to }], mineNames },
 //     wall:    { removed: [keys], added: [entries] } }
 // `changes` are whole files. `from` lists what the file may be on GitHub now
 // (git's own print of it, or null for "not there"); if it is anything else,
@@ -23,6 +23,7 @@ export const VERSION_RE = /^\d{8}-\d{6}-[0-9a-f]{8}$/;
 export const SHA1_RE = /^[0-9a-f]{40}$/;
 export const SHA256_RE = /^[0-9a-f]{64}$/;
 export const VERSION_FILE = 'public/content-version.json';   // the website says with it what it shows
+export const versionText = id => `${JSON.stringify({ version: id })}\n`;
 
 export const NAMES = 'public/.well-known/nostr.json';
 export const WALL = 'src/data/supporters.json';
@@ -81,13 +82,18 @@ function textProblem(field, v) {
   if (HTML_RE.test(v)) return 'has HTML in it';
   return /^\s*(?:javascript|vbscript|data)\s*:/i.test(v) ? 'isn\'t a text' : '';
 }
-function valueProblem(field, v, depth = 0) {
-  if (typeof v === 'string') return textProblem(field, v);
-  if (v === null || typeof v === 'boolean' || (typeof v === 'number' && Number.isFinite(v))) return '';
-  if (depth > 3) return 'isn\'t in the shape the website reads';
-  const inner = Array.isArray(v) ? v.map(x => [field, x]) : isObject(v) ? Object.entries(v) : null;
-  if (!inner || inner.length > 200) return 'isn\'t in the shape the website reads';
-  for (const [f, x] of inner) { const p = valueProblem(f, x, depth + 1); if (p) return p; }
+// Every field is a text, except these. One of another kind can stop the
+// website's build, and then nothing that comes after it goes live either.
+const areTexts = v => Array.isArray(v) && v.length <= 200 && v.every(x => typeof x === 'string');
+const isYesNo = v => typeof v === 'boolean';
+const OTHER_FIELDS = {
+  isBitcoinKid: isYesNo, featured: isYesNo, useListingDetails: isYesNo, shippingRegions: areTexts,
+  products: v => isObject(v) && own(v, ['mode', 'include', 'keywords']) && typeof v.mode === 'string' && [v.include, v.keywords].every(x => x === undefined || areTexts(x)),
+};
+function valueProblem(field, v) {
+  if (typeof v === 'string' && !Object.hasOwn(OTHER_FIELDS, field)) return textProblem(field, v);
+  if (!Object.hasOwn(OTHER_FIELDS, field) || !OTHER_FIELDS[field](v)) return 'isn\'t in the shape the website reads';
+  for (const x of [v, ...Object.values(isObject(v) ? v : {})].flat()) { const p = typeof x === 'string' && textProblem('', x); if (p) return p; }
   return '';
 }
 
@@ -119,15 +125,17 @@ function checkList(path, data) {
 // the post's own pictures, and holds no HTML at all: refused is everything
 // that could be some, also inside code.
 const FIELDS = ['title', 'slug', 'description', 'seoTitle', 'pubDate', 'updatedDate', 'heroImage', 'heroImageAlt', 'tags', 'category', 'url'];
+const DAYS = ['pubDate', 'updatedDate'];
 const CATEGORIES = ['freedom-farm-newsletter', 'in-the-news', 'software-update'];
 const DAY_RE = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?Z)?$/;
 const PLAIN_RE = /^[A-Za-z][A-Za-z0-9 .,!?&()/’+_-]*$/;
 const NOT_TEXT_RE = /^(?:null|true|false|yes|no|on|off|y|n)$/i;   // what YAML makes something else of
-function readValue(raw) {
+function readValue(raw, isDay) {
   if (raw.startsWith('"') || raw.startsWith('[')) { try { return JSON.parse(raw); } catch { return undefined; } }
   const quoted = /^'([^'\\]*)'$/.exec(raw);
   if (quoted) return quoted[1];
-  return DAY_RE.test(raw) || (PLAIN_RE.test(raw) && !NOT_TEXT_RE.test(raw)) ? raw : undefined;
+  // Written without quotes, a day is a date to the website and never a text.
+  return (isDay ? DAY_RE.test(raw) : PLAIN_RE.test(raw) && !NOT_TEXT_RE.test(raw)) ? raw : undefined;
 }
 // { fields, text, problems }
 export function readPost(md) {
@@ -139,7 +147,7 @@ export function readPost(md) {
     const at = /^([A-Za-z]+): (.+)$/.exec(line);
     const [, name, raw] = at || [];
     if (!at || !FIELDS.includes(name) || Object.hasOwn(fields, name)) { problems.push('has something in its first lines that the website doesn\'t know'); continue; }
-    const v = readValue(raw.trimEnd());
+    const v = readValue(raw.trimEnd(), DAYS.includes(name));
     if (v === undefined || (name === 'tags' ? !Array.isArray(v) || !v.every(t => typeof t === 'string') : typeof v !== 'string')) { problems.push(`has a ${name} that can't be read`); continue; }
     fields[name] = v;
   }
@@ -148,14 +156,31 @@ export function readPost(md) {
 
 // Where a link in a text may lead. Read from its first characters as they
 // stand: whatever follows them, or stands for something else in them, can't
-// make it another kind of address.
+// make it another kind of address. The website's name in it has to be plain
+// to see: "https://ours.com\\@theirs.com" leads to theirs.com, and so do other
+// ways of writing that. Each place where a link could begin is looked at, also
+// inside another one (the (?=...) below): what is a link and what isn't, is
+// for the website to say.
 const GOOD_START_RE = /^(?:https?:\/\/|mailto:|\/(?![/\\])|#|\.\/)/i;
-export const textPictures = text => [...text.matchAll(/!\[[^[\]]*\]\(([^()\s]+)(?:\s+"[^"\n]*")?\)/g)].map(m => m[1]);
+const ODD_IN_LINK_RE = /[\\'"`<>]/;
+// A sign written as something else: \. for a dot, or &#64; for an @. The website
+// makes links after it has read those, so what stands here would be another.
+const DISGUISED_RE = /\\[!-/:-@[-`{-~]|&(?!amp;)(?:#|[a-z][a-z0-9]*;)/i;
+const PLAIN_HOST_RE = /^[a-z0-9][a-z0-9.-]*(?::\d+)?(?:[.,;:!*_~|'"’”»…()[\]>]*|\]\(.*)$/i;
+export const textPictures = text => [...text.matchAll(/!\[[^[\]\\`<\n]*\]\(([^()\s\\<]+)(?: +"[^"\n\\]*")?\)/g)].map(m => m[1]);
 function markdownProblems(text) {
   const out = new Set();
-  for (const m of text.matchAll(/<([a-z!/?][^\s>]*)?/gi)) if (m[1] && !/^(?:https?:\/\/|mailto:)[^\s<>]*$/i.test(m[1])) out.add('has HTML in its text, which isn\'t allowed ("<" with a letter after it)');
-  for (const m of text.matchAll(/\]\(\s*([^\s)]*)/g)) if (m[1] && !GOOD_START_RE.test(m[1])) out.add('has a link in its text that doesn\'t start with https:// or /');
-  for (const m of text.matchAll(/\]:[\s>]*(\S*)/g)) if (!GOOD_START_RE.test(m[1]) && /[:&\\%<]/.test(m[1])) out.add('has a link in its text that doesn\'t start with https:// or /');
+  const isLink = to => {
+    if (to && !GOOD_START_RE.test(to)) out.add('has a link in its text that doesn\'t start with https:// or /');
+    else if (ODD_IN_LINK_RE.test(to)) out.add('has a link in its text with a \\ or a quote in it, which can hide where it leads');
+  };
+  for (const m of text.matchAll(/<(?=([a-z!/?][^\s>]*)?)/gi)) if (m[1]) { if (/^(?:https?:\/\/|mailto:)[^\s<>]*$/i.test(m[1])) isLink(m[1]); else out.add('has HTML in its text, which isn\'t allowed ("<" with a letter after it)'); }
+  for (const m of text.matchAll(/\]\((?=\s*([^\s)]*))/g)) isLink(m[1]);
+  // Whatever comes before an @ here isn't the website, and after its name only
+  // the punctuation of a sentence, or the end of [this](kind of link), may come.
+  for (const m of text.matchAll(/(?:https?:\/\/|www\.)(?=([^ \t\n/?#]*))/gi)) if (m[1].includes('@') || !PLAIN_HOST_RE.test(m[1])) out.add('has a link in its text that hides which website it leads to');
+  if (DISGUISED_RE.test(text)) out.add('has a \\ before a sign, or something like &...; in its text. Write the sign itself');
+  if (/\]:/.test(text)) out.add('has "]:" in its text, which can make a link that nobody sees. Write links as [text](https://...)');
   const pictures = textPictures(text);
   if (pictures.length !== (text.match(/!\[/g) || []).length) out.add('has a picture in its text that isn\'t written as ![what it shows](./file.jpeg)');
   if (pictures.some(p => !/^\.\/[A-Za-z0-9][A-Za-z0-9._%-]*$/.test(p) && !isOwnPicture(p))) out.add('has a picture in its text that isn\'t one of the post\'s own');
@@ -167,7 +192,7 @@ function checkPost(slug, md) {
   if (!f.title || !String(f.title).trim()) out.push('has no title');
   if (f.slug !== slug) out.push('has another address in it than its folder');
   if (!f.pubDate) out.push('has no date');
-  for (const d of ['pubDate', 'updatedDate']) if (f[d] !== undefined && (!DAY_RE.test(f[d]) || Number.isNaN(Date.parse(f[d])))) out.push('has a date that isn\'t one');
+  for (const d of DAYS) if (f[d] !== undefined && (!DAY_RE.test(f[d]) || Number.isNaN(Date.parse(f[d])))) out.push('has a date that isn\'t one');
   if (f.category !== undefined && !CATEGORIES.includes(f.category)) out.push('has a category the website doesn\'t know');
   if (f.url && !isWeb(f.url)) out.push('has an article link that doesn\'t start with https://');
   if (f.heroImage !== undefined && !/^\.\/[A-Za-z0-9][A-Za-z0-9._ -]*$/.test(f.heroImage)) out.push('has a main picture that isn\'t one of its own');
@@ -178,13 +203,39 @@ function checkPost(slug, md) {
 }
 
 // ─── One file ────────────────────────────────────────────────────────
-const starts = (b, ...bytes) => bytes.every((x, i) => x === null || b[i] === x);
+// Whether a picture is what its name says, and whole: one that was cut off
+// half way stops the website's build. What is drawn in it isn't looked at.
+const word = (b, from, to) => b.toString('latin1', from, to);
+const EOI = Buffer.from([0xff, 0xd9]);
+function isJpeg(b) {
+  if (b.length < 4 || b.readUInt16BE(0) !== 0xffd8) return false;
+  for (let at = 2; at + 9 < b.length;) {
+    if (b[at] !== 0xff) return false;
+    const mark = b[at + 1];
+    if (mark === 0xff) { at++; continue; }
+    // Its size, and an end somewhere after that.
+    if (mark >= 0xc0 && mark <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(mark)) return b.readUInt16BE(at + 5) > 0 && b.readUInt16BE(at + 7) > 0 && b.lastIndexOf(EOI) > at + 9;
+    at += 2 + b.readUInt16BE(at + 2);
+  }
+  return false;
+}
+function isPng(b) {
+  if (b.length < 45 || !b.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex')) || word(b, 12, 16) !== 'IHDR' || !b.readUInt32BE(16) || !b.readUInt32BE(20)) return false;
+  for (let at = 8; at + 12 <= b.length; at += 12 + b.readUInt32BE(at)) if (word(b, at + 4, at + 8) === 'IEND') return true;
+  return false;
+}
+function isAvif(b) {
+  if (b.length < 16 || word(b, 4, 8) !== 'ftyp' || !/^avi[fs]$/.test(word(b, 8, 12))) return false;
+  let at = 0;
+  const boxes = new Set();
+  while (at + 8 <= b.length) { const size = b.readUInt32BE(at) || b.length - at; if (size < 8) return false; boxes.add(word(b, at + 4, at + 8)); at += size; }
+  return at === b.length && boxes.has('meta') && boxes.has('mdat');
+}
 const TYPES = {
-  png: b => starts(b, 0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a), gif: b => /^GIF8[79]a/.test(b.toString('latin1', 0, 6)),
-  jpg: b => starts(b, 0xff, 0xd8, 0xff), webp: b => b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP',
-  avif: b => b.toString('latin1', 4, 8) === 'ftyp' && /^avi[fs]$/.test(b.toString('latin1', 8, 12)),
+  png: isPng, jpg: isJpeg, jpeg: isJpeg, avif: isAvif,
+  gif: b => b.length > 14 && /^GIF8[79]a$/.test(word(b, 0, 6)) && b.readUInt16LE(6) > 0 && b.readUInt16LE(8) > 0 && b[b.length - 1] === 0x3b,
+  webp: b => b.length > 30 && word(b, 0, 4) === 'RIFF' && word(b, 8, 12) === 'WEBP' && /^VP8[ LX]$/.test(word(b, 12, 16)) && b.readUInt32LE(4) + 8 <= b.length,
 };
-TYPES.jpeg = TYPES.jpg;
 const asText = b => { try { return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(b); } catch { return null; } };
 const asJson = b => { const t = asText(b); if (t === null) return undefined; try { return JSON.parse(t); } catch { return undefined; } };
 
@@ -195,18 +246,21 @@ export function checkFile(path, b) {
   if (b.length > (isText(path) ? MAX_TEXT : MAX_FILE)) return ['is too large'];
   if (kind === 'list') { const data = asJson(b); return data === undefined ? ['can\'t be read'] : checkList(path, data); }
   if (isText(path)) { const t = asText(b); return t === null || t.includes('\r') ? ['can\'t be read'] : checkPost(postOf(path), t); }
-  return TYPES[path.split('.').pop().toLowerCase()](b) ? [] : ['isn\'t the kind of picture its name says'];
+  return TYPES[path.split('.').pop().toLowerCase()](b) ? [] : ['isn\'t the kind of picture its name says, or isn\'t whole'];
 }
 
 // ─── The version itself ──────────────────────────────────────────────
+// The project's own name (_@lightningpiggy.com) never changes with a publish:
+// that is done on GitHub, by hand.
+const OWN_NAME = '_';
 const HEX_RE = /^[0-9a-f]{64}$/;
 const NAME_RE = /^[a-z0-9_-][a-z0-9._-]{0,63}$/i;
 const isKey = v => v === null || (typeof v === 'string' && HEX_RE.test(v));
 const areRelays = v => v === null || (Array.isArray(v) && v.length <= 20 && v.every(r => typeof r === 'string' && /^wss?:\/\/[^\s"'<>\\]{1,200}$/i.test(r)));
 function namesGood(n) {
   return isObject(n) && own(n, ['names', 'relays', 'mineNames']) && Array.isArray(n.names) && Array.isArray(n.relays) && n.names.length <= 500 && n.relays.length <= 500
-    && n.names.every(o => isObject(o) && own(o, ['name', 'from', 'to']) && typeof o.name === 'string' && NAME_RE.test(o.name) && o.name !== '__proto__' && isKey(o.from) && isKey(o.to))
-    && n.relays.every(o => isObject(o) && own(o, ['hex', 'to']) && typeof o.hex === 'string' && HEX_RE.test(o.hex) && areRelays(o.to))
+    && n.names.every(o => isObject(o) && own(o, ['name', 'from', 'to']) && typeof o.name === 'string' && NAME_RE.test(o.name) && !['__proto__', OWN_NAME].includes(o.name) && isKey(o.from) && isKey(o.to))
+    && n.relays.every(o => isObject(o) && own(o, ['hex', 'from', 'to']) && typeof o.hex === 'string' && HEX_RE.test(o.hex) && o.from !== undefined && (o.from === null || Array.isArray(o.from)) && areRelays(o.to))
     && isObject(n.mineNames) && Object.entries(n.mineNames).every(([k, v]) => NAME_RE.test(k) && isKey(v));
 }
 function wallGood(w) {
@@ -224,19 +278,21 @@ export function checkVersion(v) {
   if (!Number.isInteger(v.kids) || v.kids < 0) out.push('The version doesn\'t say how many children\'s entries have their guardian\'s consent');
   if (!Array.isArray(v.changes) || v.changes.length > MAX_CHANGES) return [...out, 'The version has too many changes, or none it can list'];
   const isPrint = (p, re) => typeof p === 'string' && re.test(p);
+  // Two names that differ only in capitals are one file on a Mac.
   const seen = new Set();
   let total = 0;
   for (const c of v.changes) {
-    const good = isObject(c) && own(c, ['path', 'from', 'to', 'sha256', 'size']) && kindOf(c.path) && !seen.has(c.path)
+    const good = isObject(c) && own(c, ['path', 'from', 'to', 'sha256', 'size']) && kindOf(c.path) && !seen.has(c.path.toLowerCase())
       && Array.isArray(c.from) && c.from.length && c.from.length <= 100 && c.from.every(p => p === null || isPrint(p, SHA1_RE))
       && (c.to === null ? c.sha256 === undefined && c.size === undefined && kindOf(c.path) !== 'list'
         : isPrint(c.to, SHA1_RE) && isPrint(c.sha256, SHA256_RE) && Number.isInteger(c.size) && c.size >= 0 && c.size <= MAX_FILE);
     if (!good) { out.push('The version has a change in it that isn\'t allowed'); break; }
-    seen.add(c.path);
+    seen.add(c.path.toLowerCase());
     total += c.size || 0;
   }
   if (total > MAX_TOTAL) out.push('The version is too large');
-  if (!namesGood(v.names)) out.push('The version has a change to the Nostr names that isn\'t allowed');
+  if (Array.isArray(v.names?.names) && v.names.names.some(o => o?.name === OWN_NAME)) out.push(`The Nostr name "${OWN_NAME}" is the project's own. It can only be changed on GitHub`);
+  else if (!namesGood(v.names)) out.push('The version has a change to the Nostr names that isn\'t allowed');
   if (!wallGood(v.wall)) out.push('The version has a change to the donors\' wall that isn\'t allowed');
   return out;
 }

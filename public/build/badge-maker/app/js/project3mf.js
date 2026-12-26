@@ -157,6 +157,10 @@ export function buildProject(printer, badges, opt) {
   ms = ms.replace(/  <plate>\s*<metadata key="plater_id" value="(?!1")\d+"\/>[\s\S]*?<\/plate>\n/g, "");
   ms = ms.replace(/  <assemble>[\s\S]*?<\/assemble>\n/g, "");
   ms = ms.replace(/ *<metadata key="(?:thumbnail_file|thumbnail_no_light_file|top_file|pick_file)" value="[^"]*"\/>\n/g, "");
+  // the plate, on the print plate itself: Bambu Studio replaces the project's own (curr_bed_type, below)
+  // with the one it remembers for the printer when a project is opened, but leaves this one alone
+  ms = ms.replace(/ *<metadata key="bed_type" value="[^"]*"\/>\n/g, "");
+  ms = ms.replace(/( *)<metadata key="plater_id" value="1"\/>\n/, (m, pad) => `${m}${pad}<metadata key="bed_type" value="${opt.plate}"/>\n`);
   files["Metadata/model_settings.config"] = ms;
   if (files["Metadata/filament_sequence.json"]) {
     const fs = JSON.parse(files["Metadata/filament_sequence.json"]);

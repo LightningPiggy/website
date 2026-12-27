@@ -157,6 +157,10 @@ export function buildProject(printer, badges, opt) {
   ms = ms.replace(/  <plate>\s*<metadata key="plater_id" value="(?!1")\d+"\/>[\s\S]*?<\/plate>\n/g, "");
   ms = ms.replace(/  <assemble>[\s\S]*?<\/assemble>\n/g, "");
   ms = ms.replace(/ *<metadata key="(?:thumbnail_file|thumbnail_no_light_file|top_file|pick_file)" value="[^"]*"\/>\n/g, "");
+  // the plate, on the print plate itself: Bambu Studio replaces the project's own (curr_bed_type, below)
+  // with the one it remembers for the printer when a project is opened, but leaves this one alone
+  ms = ms.replace(/ *<metadata key="bed_type" value="[^"]*"\/>\n/g, "");
+  ms = ms.replace(/( *)<metadata key="plater_id" value="1"\/>\n/, (m, pad) => `${m}${pad}<metadata key="bed_type" value="${opt.plate}"/>\n`);
   files["Metadata/model_settings.config"] = ms;
   if (files["Metadata/filament_sequence.json"]) {
     const fs = JSON.parse(files["Metadata/filament_sequence.json"]);
@@ -205,6 +209,12 @@ export function buildProject(printer, badges, opt) {
   // face down, the face is the first layer: shrinking it for elephant's foot would open gaps
   // between the colours
   if (opt.style === "flush") d.elefant_foot_compensation = "0";
+  // the process settings that are the badge's own, by name: when Bambu Studio opens a project it takes
+  // every other one from its own profile, whatever the project says (one list for the process, one per
+  // filament, one for the printer)
+  const own = ["layer_height", "initial_layer_print_height", "wall_generator", "outer_wall_speed", "enable_support", "enable_prime_tower"];
+  if (opt.style === "flush") own.push("elefant_foot_compensation");
+  d.different_settings_to_system = [own.join(";"), ...Array(n).fill(""), ""];
   files["Metadata/project_settings.config"] = JSON.stringify(d, null, 4);
 
   const enc = new TextEncoder();

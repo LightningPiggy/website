@@ -100,7 +100,7 @@
    "#FFFFFF": "PLA Basic/Jade White",
    "#FF9016": "PLA Basic/Pumpkin Orange"
   },
-  "approved": false
+  "approved": true
  },
  {
   "id": "mempool",

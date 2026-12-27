@@ -209,6 +209,12 @@ export function buildProject(printer, badges, opt) {
   // face down, the face is the first layer: shrinking it for elephant's foot would open gaps
   // between the colours
   if (opt.style === "flush") d.elefant_foot_compensation = "0";
+  // the process settings that are the badge's own, by name: when Bambu Studio opens a project it takes
+  // every other one from its own profile, whatever the project says (one list for the process, one per
+  // filament, one for the printer)
+  const own = ["layer_height", "initial_layer_print_height", "wall_generator", "outer_wall_speed", "enable_support", "enable_prime_tower"];
+  if (opt.style === "flush") own.push("elefant_foot_compensation");
+  d.different_settings_to_system = [own.join(";"), ...Array(n).fill(""), ""];
   files["Metadata/project_settings.config"] = JSON.stringify(d, null, 4);
 
   const enc = new TextEncoder();

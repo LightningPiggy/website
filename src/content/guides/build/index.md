@@ -29,7 +29,7 @@ If you already have the board, follow these steps:
 
 1. Choose a wallet that supports Nostr Wallet Connect (NWC).
    - **For beginners:** We recommend a classic [Coinos](https://coinos.io) account - it's simple and custodial (with the option to auto-withdraw to cold storage), so you can get started quickly.
-   - **For a non-custodial setup:** We recommend [LNbits](https://lnbits.com/) or [Alby Hub](https://getalby.com/alby-hub) - both support multiple friends and family accounts and are easy to use.
+   - **To hold your own keys:** We recommend [Alby Hub](https://getalby.com/alby-hub), or [LNbits](https://lnbits.com/) on your own node - both support multiple friends and family accounts and are easy to use.
 
    Once your wallet is set up, copy your **Lightning address** and **NWC link** - you'll need both later. Your piggy only needs to see payments, so don't give the link permission to send.
 
@@ -80,15 +80,30 @@ Your piggy watches a Lightning wallet and shows its balance and the payments it 
 
 #### Nostr Wallet Connect
 
-Choose an NWC-enabled wallet and follow the provider's setup instructions. Here are some popular options:
+Choose an NWC-enabled wallet and follow the provider's setup instructions.
 
-| Wallet | Description |
-|--------|-------------|
-| [Alby Hub](https://getalby.com/alby-hub) | Self-custodial, open-source lightning wallet that connects to apps |
-| [Cashu](https://wallet.cashu.me) | Free, open-source Bitcoin wallet that uses ecash |
-| [Coinos](https://coinos.io/) | Free web wallet and payment page: classic accounts are custodial, the new v3 is self-custodial |
-| [Primal](https://primal.net/) | Popular nostr client with a built-in self-custodial wallet (Spark) that works while your phone is online |
-| [Zeus](https://zeusln.com/) | Self-custodial, open-source Bitcoin wallet |
+##### Who holds the keys?
+
+Whoever holds the keys controls the bitcoin. If you hold them, no company can freeze or lose your funds, but keeping a safe backup is up to you. If a provider holds them, setting up is easier, but you're trusting that provider to look after your funds and pay out when you ask. That can be fine for small, pocket-money amounts.
+
+Here are some popular options:
+
+| Wallet | Who holds the keys | Good to know |
+|--------|--------------------|--------------|
+| [Alby Hub](https://getalby.com/alby-hub) | **You** | Open source. Runs on your own computer, home server or rented cloud server, which needs to stay on. |
+| [LNbits](https://lnbits.com/) (own node) | **You** | Great for families: one server, with a wallet for each smart saver. You hold the keys for all of them. |
+| [Zeus](https://zeusln.com/) | **You** | Open-source phone app. Your piggy only updates while Zeus is running on your phone. |
+| [Blitz](https://blitzwalletapp.com/) | **You, with help from Spark** | Open-source phone app. You hold the 12 recovery words, but also rely on the companies that run Spark, the network it uses. Your piggy only updates while your phone is online. |
+| [Coinos v3](https://v3.coinos.io/) (beta) | **You, with help from Coinos** | You hold the 12 recovery words, but the spending balance your piggy shows runs on Coinos's own server. Unless you change "Allow coins to expire" in its settings, Coinos ends up holding coins that aren't renewed in time. |
+| [Primal](https://primal.net/) | **You, with help from Spark** | Nostr app with a built-in wallet. You hold your own key, but also rely on the companies that run Spark, the network it uses. Your piggy only updates while your phone is online. |
+| [Cashu.me](https://wallet.cashu.me) | **The mint you choose** | Open source. Your wallet holds ecash, a claim on bitcoin that the mint keeps for you. Your piggy only updates while the wallet is open. |
+| [Coinos](https://coinos.io/) (classic) | **Coinos** | The simplest start: a free web wallet that can move your savings to cold storage automatically. |
+| [LNbits](https://lnbits.com/) (hosted) | **Whoever runs the server** | Quick to try, with nothing to install. Only use a server you trust. |
+| [Minibits](https://www.minibits.cash/) | **The mint you choose** | Open-source phone app that holds ecash, like Cashu.me. Your piggy only updates while your phone is online with notifications turned on. |
+
+> **Wallets change often.** We last checked this table in December 2026. Before you choose, check the wallet's own website for the latest details, including who holds the keys.
+>
+> **Using Coinos v3?** It has no view-only connection, so set both the payment limit and the budget to 1 sat. Turn on "Answer while closed" too, or your piggy only updates while Coinos is open.
 
 In your wallet, open its Nostr Wallet Connect or connected apps settings (usually under Settings) and create a new connection for your piggy. **Your piggy never sends payments**, so it only needs permission to see your balance and payments and to receive. If your wallet asks, don't give it permission to send or pay.
 

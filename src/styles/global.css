@@ -166,6 +166,37 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* Three-column tables, such as the wallets in the build guides: keep words whole in the
+   short middle column. On phones the third column goes underneath the other two. */
+:where(.prose) :where(th, td):nth-child(2):not(:last-child):where(:not(.not-prose *)) {
+  min-width: 10.5rem;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 639px) {
+  :where(.prose) table:has(th:nth-child(3)):where(:not(.not-prose *)),
+  :where(.prose) table:has(th:nth-child(3)) :where(thead, tbody):where(:not(.not-prose *)) {
+    display: block;
+  }
+
+  :where(.prose) table:has(th:nth-child(3)) tr:where(:not(.not-prose *)) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid #E5E5E5;
+    margin-bottom: -1px;
+  }
+
+  :where(.prose) table:has(th:nth-child(3)) :where(th, td):where(:not(.not-prose *)) {
+    min-width: 0;
+    border: 0;
+  }
+
+  :where(.prose) table:has(th:nth-child(3)) :where(th, td):nth-child(3):where(:not(.not-prose *)) {
+    grid-column: 1 / -1;
+    padding-top: 0;
+  }
+}
+
 :where(.prose) pre:where(:not(.not-prose *)) {
   margin: 1rem 0 1.25rem;
 }

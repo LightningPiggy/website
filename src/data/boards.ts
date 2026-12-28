@@ -20,7 +20,7 @@ const casesFor = (name: string) => cases.filter((c) => generationOf(c) === name)
 export const boards: Board[] = [
   {
     id: 'p1', name: 'P1', size: '2 inch', summary: 'Small, simple and easy to carry',
-    image: '/images/cases/zapbox-lcd-photo-01-720.webp', imageAlt: 'Lightning Piggy P1 in a ZapBox case',
+    image: '/images/cases/zapbox-2-01-720.webp', imageAlt: 'Render of a Lightning Piggy P1 in a pink ZapBox case',
     pixels: '320×240', sound: 'No', battery: 'Yes', installing: 'In your browser', cases: casesFor('P1'),
   },
   {

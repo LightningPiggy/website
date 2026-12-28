@@ -75,28 +75,7 @@ If you already have the board, follow these steps:
 
 **USB-C data cable:** Any USB-C cable that carries data, not just power. You probably have one lying around.
 
-<div data-for="p1">
-
-![ESP32-S3-Touch-LCD-2 board with its Boot and Reset buttons, USB-C port, charger and power LEDs, and optional camera module](./waveshare-esp32-s3-touch-controls-wide.png)
-*The P1's board, the ESP32-S3-Touch-LCD-2*
-
-</div>
-
-<div data-for="p2">
-
-<img src="/images/cases/zapbox-35-04.jpg" alt="Render of a P2 taken apart: the board with its 3.5-inch screen, the button strip and a pink ZapBox case" width="1600" height="1400" loading="lazy" />
-
-*The P2's board above its ZapBox case*
-
-</div>
-
-<div data-for="p3">
-
-<img src="/images/cases/zapbox-43-04.jpg" alt="Render of a P3 taken apart: the board with its 4.3-inch screen, the button strip and a pink ZapBox case" width="1600" height="1400" loading="lazy" />
-
-*The P3's board above its ZapBox case*
-
-</div>
+<div data-slot="board-pictures"></div>
 
 💡 **IMPORTANT:** Improper assembly and/or the use of improper or faulty batteries can present a fire hazard. We recommend using only high quality LiPo rechargeable batteries. **Before** connecting a battery, check the connector is wired the right way round: the red wire must go to the positive "+" terminal on the board and the black wire to the negative "-" terminal. Battery connectors are not all wired the same way. Never use a battery that is swollen, bent or punctured.
 

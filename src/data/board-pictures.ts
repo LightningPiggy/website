@@ -1,8 +1,11 @@
-// The labelled pictures in the P Series guide's "Source the parts" step.
+// The labelled pictures in the build guides' "Source the parts" step.
 // All of them are our own renders: the cases from the print files, the backs of
-// the boards from Waveshare's dimension drawings (small parts are left out).
+// the boards from Waveshare's dimension drawings and, for the Classic, LILYGO's
+// drawing and photos of the boards (small parts are left out).
 // Positions are pixels in the picture. `at` is what the line points to, `to` is
 // where it starts, next to the text; `side` is where the text sits from there.
+import type { Board } from './boards';
+
 type Point = [number, number];
 export interface Label {
   text: string; // "\n" starts a new line
@@ -23,7 +26,7 @@ export interface BoardPicture {
 const L = 290;
 const label = (text: string, side: Label['side'], to: Point, at: Label['at'], ring = false): Label => ({ text, side, to, at, ring });
 
-export const boardPictures: Record<'p1' | 'p2' | 'p3', BoardPicture[]> = {
+export const boardPictures: Record<Board['id'], BoardPicture[]> = {
   p1: [
     {
       src: '/images/cases/zapbox-2-04.jpg', width: 1600, height: 1400,
@@ -137,6 +140,76 @@ export const boardPictures: Record<'p1' | 'p2' | 'p3', BoardPicture[]> = {
         label('Camera', 'right', [1310, 520], [1180, 530]),
         label('Main chip', 'right', [1310, 640], [905, 560]),
         label('Screw post\n(4 × M2.5)', 'right', [1310, 780], [1173, 733]),
+      ],
+    },
+  ],
+  '2.13': [
+    {
+      src: '/images/boards/classic-213-parts.jpg', width: 1600, height: 1400,
+      alt: 'Render of a 2.13 inch Classic taken apart: the front of a pink ZapBox case, the board with its e-paper screen, and the back cover with a lightning bolt cut out of it',
+      caption: 'The 2.13 inch board between the two halves of its ZapBox case',
+      labels: [
+        label('USB\nopening', 'top', [330, 480], [356, 737]),
+        label('E-paper\nscreen', 'top', [585, 330], [745, 640]),
+        label('Micro USB', 'top', [880, 330], [874, 596]),
+        label('Back cover', 'top', [1300, 300], [1290, 600]),
+        label('Circuit\nboard', 'right', [1090, 960], [964, 905]),
+        label('Power switch\nand buttons', 'bottom', [830, 1080], [868, 866]),
+        label('Case', 'bottom', [560, 1270], [510, 1060]),
+      ],
+    },
+    {
+      src: '/images/boards/classic-213-back.jpg', width: 1600, height: 1100,
+      alt: 'Drawing of the back of the 2.13 inch board. The microSD slot, the micro USB port and a row of pins, with 32 and 3V3 next to each other, are along the top edge. The Wake-up button, the Reboot button and the power switch are along the bottom edge, with the battery socket above the switch. The Wi-Fi antenna is at the right end and the screen cable at the left end.',
+      caption: 'The back of the 2.13 inch board, drawn without its smallest parts. With the USB port at the top, the battery socket\'s "+" is on the right.',
+      labels: [
+        label('microSD\nslot', 'top', [400, 185], [505, 322]),
+        label('Micro USB\nport', 'top', [690, 185], [667, 303]),
+        label('Tilt switch\npins: 32, 3V3', 'top', [1010, 185], [[994, 327], [1028, 327]]),
+        label('Screw hole\n(4 × 2 mm)', 'right', [1310, 290], [1216, 329], true),
+        label('Wi-Fi\nantenna', 'right', [1310, 530], [1216, 554]),
+        label('Expansion\npins', 'right', [1310, 760], [1168, 762]),
+        label('Screen\ncable', 'left', [L, 570], [373, 586]),
+        label('Wake-up\n(IO39)', 'bottom', [290, 910], [455, 762]),
+        label('Reboot\n(RST)', 'bottom', [510, 910], [551, 762]),
+        label('Power\nswitch', 'bottom', [705, 910], [684, 798]),
+        label('Battery\nsocket', 'bottom', [905, 910], [697, 632]),
+        label('Main chip\nwith Wi-Fi', 'bottom', [1165, 910], [1025, 575]),
+      ],
+    },
+  ],
+  '2.66': [
+    {
+      src: '/images/boards/classic-266-parts.jpg', width: 1600, height: 1400,
+      alt: 'Render of a 2.66 inch Classic taken apart: a pink LegoBlock case, open at the back, and behind it the board with its e-paper screen',
+      caption: 'The 2.66 inch board behind its LegoBlock case, which is open at the back',
+      labels: [
+        label('USB-C\nopening', 'top', [530, 350], [564, 683]),
+        label('E-paper\nscreen', 'top', [890, 290], [1030, 550]),
+        label('USB-C', 'top', [1215, 290], [1189, 504]),
+        label('Circuit\nboard', 'right', [1370, 700], [1282, 625]),
+        label('Case', 'bottom', [350, 1120], [450, 925]),
+      ],
+    },
+    {
+      src: '/images/boards/classic-266-back.jpg', width: 1600, height: 1100,
+      alt: 'Drawing of the back of the 2.66 inch board. The microSD slot, the USB-C port and a row of pins, with 32 and 3V3 next to each other, are along the top edge, with a red power light below the USB-C port. The Wake-up button, the Reboot button and the power switch are along the bottom edge, with the battery socket above the switch and a blue charging light beside it. The Wi-Fi antenna is at the right end and the screen cable at the left end.',
+      caption: 'The back of the 2.66 inch board, drawn without its smallest parts. With the USB port at the top, the battery socket\'s "+" is on the left.',
+      labels: [
+        label('microSD\nslot', 'top', [335, 185], [480, 356]),
+        label('USB-C\nport', 'top', [545, 185], [612, 340]),
+        label('Power light\n(red)', 'top', [800, 185], [667, 437], true),
+        label('Tilt switch\npins: 32, 3V3', 'top', [1140, 185], [[897, 357], [926, 357]]),
+        label('Screw hole\n(one of 4)', 'right', [1310, 340], [1087, 357], true),
+        label('Wi-Fi\nantenna', 'right', [1310, 540], [1220, 546]),
+        label('Expansion\npins', 'right', [1310, 760], [1044, 731]),
+        label('Charging\nlight (blue)', 'left', [L, 425], [604, 541], true),
+        label('Screen\ncable', 'left', [L, 610], [370, 582]),
+        label('Wake-up\n(IO39)', 'bottom', [260, 910], [440, 736]),
+        label('Reboot\n(RST)', 'bottom', [480, 910], [519, 736]),
+        label('Power\nswitch', 'bottom', [675, 910], [633, 768]),
+        label('Battery\nsocket', 'bottom', [875, 910], [712, 600]),
+        label('Main chip\nwith Wi-Fi', 'bottom', [1140, 910], [1035, 570]),
       ],
     },
   ],

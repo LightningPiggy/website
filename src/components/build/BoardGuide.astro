@@ -1,0 +1,24 @@
+---
+// A build guide for more than one board (src/data/boards.ts): the picker, then the guide itself,
+// which changes with the pick.
+import { boardSeries, type SeriesName } from '../../data/boards';
+import BoardPicker from './BoardPicker.astro';
+import GuideContent from './GuideContent.astro';
+
+interface Props { series: SeriesName; guide: string }
+const { series, guide } = Astro.props;
+const ids = boardSeries[series].boards.map((b) => b.id);
+---
+<div class="board-guide" data-boards={ids.join(' ')}>
+  <script is:inline>
+    // Before the guide shows, so it doesn't jump (BoardPicker does the rest)
+    (function () {
+      var guide = document.currentScript.parentElement;
+      var ids = guide.dataset.boards.split(' ');
+      var asked = (new URLSearchParams(location.search).get('board') || '').toLowerCase();
+      guide.dataset.board = ids.indexOf(asked) < 0 ? ids[0] : asked;
+    })();
+  </script>
+  <BoardPicker series={series} />
+  <GuideContent guide={guide} series={series} />
+</div>

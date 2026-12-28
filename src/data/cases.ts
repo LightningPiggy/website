@@ -452,19 +452,28 @@ export const cases = [
     images: [
       '/images/cases/legoblock-01.jpeg',
       '/images/cases/legoblock-02.jpeg',
+      '/images/cases/legoblock-03.jpeg',
+      '/images/cases/legoblock-04.jpeg',
+    ],
+    imageAlts: [
+      undefined,
+      undefined,
+      'The 2.66 inch LegoBlock case in a wall of orange and white bricks, its e-paper screen showing a balance, payments and a QR code',
+      'The back of the 2.66 inch LegoBlock case in its brick wall, open to show the board inside',
     ],
     specs: {
       board: 'LILYGO ESP32-T5 V2.3.1 2.13inch or 2.66inch E-Paper Display',
       displaySize: '2.13 and 2.66 inch',
       os: 'Embedded',
       material: 'PLA or PETG',
-      printing: 'Add supports to the charging port and buttons slot.',
+      printing: 'Add supports to the charging port and buttons slot, and on the 2.66 inch case also to the tabs at the back.',
     },
     creator: { name: 'Richard', url: 'https://njump.me/npub1dwekunm9w9agazkwcq88ymxmj0j3qgxcu4mwfqnjqvyusa9cuxrs0wsqel' },
     licence: { name: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' },
     downloads: [
-      { label: 'LegoBlock.3mf', url: '/files/cases/legoblock/LegoBlock.3mf' },
-      { label: 'LegoBlock.stl', url: '/files/cases/legoblock/LegoBlock.stl' },
+      { label: 'LegoBlock 2.13 inch (.3mf)', url: '/files/cases/legoblock/LegoBlock.3mf' },
+      { label: 'LegoBlock 2.13 inch (.stl)', url: '/files/cases/legoblock/LegoBlock.stl' },
+      { label: 'LegoBlock 2.66 inch (.3mf)', url: '/files/cases/legoblock/LegoBlock-2.66-inch.3mf' },
     ],
   },
   {

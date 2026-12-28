@@ -1,0 +1,24 @@
+---
+// A build guide's text (src/content/guides). Both guides share the wallet step,
+// so there is one copy of it (the "wallet" guide), shown at the guide's wallet
+// slot. The P Series guide also has the P1/P2/P3 buttons inside its steps.
+import { getCollection, render } from 'astro:content';
+import FillSlots from './FillSlots.astro';
+import BoardSwitch from './BoardSwitch.astro';
+
+interface Props { guide: string }
+
+const guides = await getCollection('guides');
+const contentOf = async (slug: string) => {
+  const entry = guides.find((g) => g.data.slug === slug);
+  if (!entry) throw new Error(`No guide with the slug "${slug}"`);
+  return (await render(entry)).Content;
+};
+const Guide = await contentOf(Astro.props.guide);
+const Wallet = await contentOf('wallet');
+---
+<FillSlots>
+  <Guide />
+  <Wallet slot="wallet" />
+  <BoardSwitch slot="board-switch" />
+</FillSlots>

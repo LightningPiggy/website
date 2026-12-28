@@ -1,0 +1,85 @@
+---
+// "Which piggy are you building?": picks the board for the whole P Series guide.
+// The pick is on the .board-guide element around this and the guide
+// (data-board), and global.css hides what is for the other boards. Anything
+// with data-for="p1", or "p1 p2", is for those boards only. ?board=p2 in the
+// address opens the guide on a board. Without JavaScript, every board shows.
+import { boards } from '../../data/boards';
+
+const rows: { label: string; of: (b: (typeof boards)[number]) => string }[] = [
+  { label: 'Screen', of: (b) => b.size },
+  { label: 'Pixels', of: (b) => b.pixels },
+  { label: 'Payment sounds', of: (b) => b.sound },
+  { label: 'Shows battery level', of: (b) => b.battery },
+  { label: 'Installing', of: (b) => b.installing },
+];
+---
+<section class="not-prose mb-10" aria-labelledby="pick-your-piggy">
+  <h2 id="pick-your-piggy" class="text-2xl font-bold text-gray-900 mb-1">Which piggy are you building?</h2>
+  <p class="text-gray-600 mb-4">They all run the same app. Pick one, and the guide shows the right parts and steps.</p>
+
+  <div class="grid grid-cols-3 gap-2 sm:gap-4" role="group" aria-labelledby="pick-your-piggy">
+    {boards.map((b) => (
+      <button type="button" class="board-card" data-pick-board={b.id} aria-pressed="false">
+        <img src={b.image} alt={b.imageAlt} width="720" height="630" class="w-full aspect-[8/7] object-cover" />
+        <span class="block p-2.5 sm:p-4">
+          <span class="block text-lg sm:text-xl font-bold text-gray-900">{b.name}</span>
+          <span class="block text-sm font-medium text-pink">{b.size}</span>
+          <span class="hidden sm:block text-sm text-gray-600 mt-1">{b.summary}</span>
+        </span>
+      </button>
+    ))}
+  </div>
+
+  <details class="mt-4 rounded-xl border border-gray-200">
+    <summary class="cursor-pointer px-4 py-3 text-sm font-semibold text-pink">Not sure? Compare them</summary>
+    <div class="px-2 pb-3 sm:px-4 overflow-x-auto">
+      <table class="w-full text-left text-sm text-gray-700">
+        <thead>
+          <tr class="text-gray-900">
+            <td class="p-2"></td>
+            {boards.map((b) => <th scope="col" class="p-2 font-bold">{b.name}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr class="border-t border-gray-200 align-top">
+              <th scope="row" class="p-2 font-medium text-gray-900">{r.label}</th>
+              {boards.map((b) => <td class="p-2">{r.of(b)}</td>)}
+            </tr>
+          ))}
+          <tr class="border-t border-gray-200 align-top">
+            <th scope="row" class="p-2 font-medium text-gray-900">Our cases</th>
+            {boards.map((b) => (
+              <td class="p-2"><a href={`/build/cases/?for=${b.id}`} class="text-pink underline">{b.cases} {b.cases === 1 ? 'case' : 'cases'}</a></td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<script>
+  const guide = document.querySelector<HTMLElement>('.board-guide');
+  if (guide) {
+    const buttons = [...guide.querySelectorAll<HTMLButtonElement>('[data-pick-board]')];
+    const show = (id = 'p1') => {
+      guide.dataset.board = id;
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.pickBoard === id));
+    };
+    show(guide.dataset.board);
+    for (const b of buttons) {
+      b.addEventListener('click', () => {
+        // The steps above can get longer or shorter: keep the button where it is on the screen
+        const before = b.getBoundingClientRect().top;
+        show(b.dataset.pickBoard);
+        window.scrollBy({ top: b.getBoundingClientRect().top - before, behavior: 'instant' });
+        const url = new URL(location.href);
+        if (guide.dataset.board === 'p1') url.searchParams.delete('board');
+        else url.searchParams.set('board', guide.dataset.board || '');
+        history.replaceState(history.state, '', url);
+      });
+    }
+  }
+</script>

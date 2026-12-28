@@ -1,0 +1,14 @@
+---
+// Puts components inside a guide's Markdown. Where the Markdown has
+// <div data-slot="name"></div>, this shows the slot with that name; the guide
+// itself is the default slot. A marker without a matching slot stops the build.
+let html = await Astro.slots.render('default');
+const filled: Record<string, string> = {};
+for (const [, name] of html.matchAll(/<div data-slot="([a-z-]+)">\s*<\/div>/g)) {
+  if (name in filled) continue;
+  if (!Astro.slots.has(name)) throw new Error(`The guide has a "${name}" slot, but the page gives nothing for it`);
+  filled[name] = await Astro.slots.render(name);
+}
+html = html.replace(/<div data-slot="([a-z-]+)">\s*<\/div>/g, (_, name) => filled[name]);
+---
+<Fragment set:html={html} />

@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LightningPaused from '../../components/ui/LightningPaused.astro';
 import SafetyNote from '../../components/ui/SafetyNote.astro';
-import { cases, generationOf, tagLabelOf, titleOf, anchorOf, cardIdOf, editionTitleOf, editionImagesOf } from '../../data/cases';
+import { cases, generationOf, boardsOf, tagLabelOf, titleOf, anchorOf, cardIdOf, editionTitleOf, editionImagesOf } from '../../data/cases';
 import type { HwLink } from '../../data/cases';
 import { downloadGroups, fmtOf, minSupportFor } from '../../lib/caseDownloads';
 // Extra hardware links. Amazon links carry their store's region: the page
@@ -29,15 +29,15 @@ const nameCounts = cases.reduce((m, c) => m.set(familyOf(c), (m.get(familyOf(c))
 const modelGroup = (c) => (nameCounts.get(familyOf(c)) > 1 ? familyOf(c) : 'Other');
 const facets = [
   { key: 'generation', label: 'Generation', options: [...new Set(cases.map(generationOf))].sort(orderBy(['P3', 'P2', 'P1', 'Classic'])), accent: ['P1', 'P2', 'P3'] },
-  { key: 'board', label: 'Board', options: [...new Set(cases.map((c) => c.tag))].sort(orderBy(['ESP32-P4 4.3 inch', 'ESP32-S3 3.5 inch', 'ESP32-S3 2 inch', 'ESP32-T5 2.13 inch'])), accent: ['ESP32-S3 2 inch', 'ESP32-S3 3.5 inch', 'ESP32-P4 4.3 inch'] },
+  { key: 'board', label: 'Board', options: [...new Set(cases.flatMap(boardsOf))].sort(orderBy(['ESP32-P4 4.3 inch', 'ESP32-S3 3.5 inch', 'ESP32-S3 2 inch', 'ESP32-T5 2.13 inch', 'ESP32-T5 2.66 inch'])), accent: ['ESP32-S3 2 inch', 'ESP32-S3 3.5 inch', 'ESP32-P4 4.3 inch'] },
   { key: 'model', label: 'Model', options: [...new Set(cases.map(modelGroup))].sort((a, b) => (a === 'Other') - (b === 'Other')), accent: [] },
 ];
 
 // Counts shown on the filter buttons, rendered into the HTML so the client
 // script's first render() changes no text: when it filled them in, the
 // buttons widened, the rows rewrapped and the case list jumped down.
-const facetValue = { generation: generationOf, board: (c) => c.tag, model: modelGroup };
-const countOf = (key, v) => cases.filter((c) => facetValue[key](c) === v).length;
+const facetValues = { generation: (c) => [generationOf(c)], board: boardsOf, model: (c) => [modelGroup(c)] };
+const countOf = (key, v) => cases.filter((c) => facetValues[key](c).includes(v)).length;
 
 // Global image counter for unique lightbox IDs
 let imgCounter = 0;
@@ -98,7 +98,7 @@ const soldAs = (c, edition) => {
         {cases.map((c) => {
           const galleries = galleriesOf(c).map((g) => ({ ...g, start: (imgCounter += g.images.length) - g.images.length }));
           return (
-            <div id={cardIdOf(c)} class="bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow scroll-mt-20" data-generation={generationOf(c)} data-board={c.tag} data-model={modelGroup(c)} data-editions={c.editions ? '' : undefined}>
+            <div id={cardIdOf(c)} class="bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow scroll-mt-20" data-generation={generationOf(c)} data-board={boardsOf(c).join('|')} data-model={modelGroup(c)} data-editions={c.editions ? '' : undefined}>
               {/* Image gallery (omitted until the card has images); with editions, also one per edition, hidden until picked */}
               {galleries.map((g, gi) => g.images.length > 0 && <div data-edition-gallery={g.id} class={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1 bg-gray-100 p-1${gi > 0 ? ' hidden' : ''}`}>
                 {g.images.map((src, i) => {
@@ -487,8 +487,9 @@ const soldAs = (c, edition) => {
   const INACTIVE = ['bg-gray-100', 'text-gray-600', 'hover:bg-gray-200'];
   const activeFor = (b) => (b.dataset.active || 'bg-gray-900 text-white').split(' ');
 
+  // a case that fits two boards has both in data-board, split by "|"
   const matches = (card, sel) =>
-    Object.entries(sel).every(([k, v]) => v === 'all' || card.dataset[k] === v);
+    Object.entries(sel).every(([k, v]) => v === 'all' || (card.dataset[k] || '').split('|').includes(v));
 
   function render() {
     let shown = 0;

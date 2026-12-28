@@ -1,30 +1,26 @@
 ---
-// "Which piggy are you building?": picks the board for the whole P Series guide.
+// "Which piggy are you building?": picks the board for a whole build guide (BoardGuide.astro).
 // The pick is on the .board-guide element around this and the guide
 // (data-board), and global.css hides what is for the other boards. Anything
 // with data-for="p1", or "p1 p2", is for those boards only. ?board=p2 in the
 // address opens the guide on a board. Without JavaScript, every board shows.
-import { boards } from '../../data/boards';
+import { boardSeries, type SeriesName } from '../../data/boards';
 
-const rows: { label: string; of: (b: (typeof boards)[number]) => string }[] = [
-  { label: 'Screen', of: (b) => b.size },
-  { label: 'Pixels', of: (b) => b.pixels },
-  { label: 'Payment sounds', of: (b) => b.sound },
-  { label: 'Shows battery level', of: (b) => b.battery },
-  { label: 'Installing', of: (b) => b.installing },
-];
+interface Props { series: SeriesName }
+const { intro, boards } = boardSeries[Astro.props.series];
+const rows = Object.keys(boards[0].facts);
 ---
 <section class="not-prose mb-10" aria-labelledby="pick-your-piggy">
   <h2 id="pick-your-piggy" class="text-2xl font-bold text-gray-900 mb-1">Which piggy are you building?</h2>
-  <p class="text-gray-600 mb-4">They all run the same app. Pick one, and the guide shows the right parts and steps.</p>
+  <p class="text-gray-600 mb-4">{intro} Pick one, and the guide shows the right parts and steps.</p>
 
-  <div class="grid grid-cols-3 gap-2 sm:gap-4" role="group" aria-labelledby="pick-your-piggy">
+  <div class:list={['grid gap-2 sm:gap-4', boards.length === 2 ? 'grid-cols-2' : 'grid-cols-3']} role="group" aria-labelledby="pick-your-piggy">
     {boards.map((b) => (
       <button type="button" class="board-card" data-pick-board={b.id} aria-pressed="false">
         <img src={b.image} alt={b.imageAlt} width="720" height="630" class="w-full aspect-[8/7] object-cover" />
         <span class="block p-2.5 sm:p-4">
           <span class="block text-lg sm:text-xl font-bold text-gray-900">{b.name}</span>
-          <span class="block text-sm font-medium text-pink">{b.size}</span>
+          <span class="block text-sm font-medium text-pink">{b.tag}</span>
           <span class="hidden sm:block text-sm text-gray-600 mt-1">{b.summary}</span>
         </span>
       </button>
@@ -44,14 +40,14 @@ const rows: { label: string; of: (b: (typeof boards)[number]) => string }[] = [
         <tbody>
           {rows.map((r) => (
             <tr class="border-t border-gray-200 align-top">
-              <th scope="row" class="p-2 font-medium text-gray-900">{r.label}</th>
-              {boards.map((b) => <td class="p-2">{r.of(b)}</td>)}
+              <th scope="row" class="p-2 font-medium text-gray-900">{r}</th>
+              {boards.map((b) => <td class="p-2">{b.facts[r]}</td>)}
             </tr>
           ))}
           <tr class="border-t border-gray-200 align-top">
             <th scope="row" class="p-2 font-medium text-gray-900">Our cases</th>
             {boards.map((b) => (
-              <td class="p-2"><a href={`/build/cases/?for=${b.id}`} class="text-pink underline">{b.cases} {b.cases === 1 ? 'case' : 'cases'}</a></td>
+              <td class="p-2"><a href={b.cases.href} class="text-pink underline">{b.cases.count} {b.cases.count === 1 ? 'case' : 'cases'}</a></td>
             ))}
           </tr>
         </tbody>
@@ -64,7 +60,8 @@ const rows: { label: string; of: (b: (typeof boards)[number]) => string }[] = [
   const guide = document.querySelector<HTMLElement>('.board-guide');
   if (guide) {
     const buttons = [...guide.querySelectorAll<HTMLButtonElement>('[data-pick-board]')];
-    const show = (id = 'p1') => {
+    const first = buttons[0].dataset.pickBoard;
+    const show = (id = first) => {
       guide.dataset.board = id;
       for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.pickBoard === id));
     };
@@ -76,7 +73,7 @@ const rows: { label: string; of: (b: (typeof boards)[number]) => string }[] = [
         show(b.dataset.pickBoard);
         window.scrollBy({ top: b.getBoundingClientRect().top - before, behavior: 'instant' });
         const url = new URL(location.href);
-        if (guide.dataset.board === 'p1') url.searchParams.delete('board');
+        if (guide.dataset.board === first) url.searchParams.delete('board');
         else url.searchParams.set('board', guide.dataset.board || '');
         history.replaceState(history.state, '', url);
       });

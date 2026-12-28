@@ -234,12 +234,14 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 0.25rem;
 }
 
-/* The P Series build guide (/build/p-series/) shows one board at a time: BoardPicker.astro sets
+/* The build guides (/build/p-series/ and /build/classic/) show one board at a time: BoardPicker.astro sets
    data-board, and what is for the other boards hides. Without JavaScript there is no data-board,
    so every board's parts and steps show. */
 .board-guide[data-board="p1"] [data-for]:not([data-for~="p1"]),
 .board-guide[data-board="p2"] [data-for]:not([data-for~="p2"]),
-.board-guide[data-board="p3"] [data-for]:not([data-for~="p3"]) {
+.board-guide[data-board="p3"] [data-for]:not([data-for~="p3"]),
+.board-guide[data-board="2.13"] [data-for]:not([data-for~="2.13"]),
+.board-guide[data-board="2.66"] [data-for]:not([data-for~="2.66"]) {
   display: none;
 }
 

@@ -1,12 +1,12 @@
 ---
 import ContentLayout from '../../layouts/ContentLayout.astro';
-import GuideContent from '../../components/build/GuideContent.astro';
+import BoardGuide from '../../components/build/BoardGuide.astro';
 ---
 
 <ContentLayout
   title="Build Lightning Piggy Classic"
   metaTitle="Build the Classic E-paper Bitcoin Piggy Bank"
-  description="Step-by-step guide to building Lightning Piggy Classic: source a LILYGO T5 e-paper board, connect a wallet, flash the firmware and assemble your piggy."
+  description="Step-by-step guide to building a Lightning Piggy Classic on a 2.13 or 2.66 inch LILYGO T5 e-paper board: source the parts, connect a wallet, flash the firmware and make a case."
   heroImage="/images/showcase/classic-hero.jpeg"
   imageAlt="Lightning Piggy Classic in a pink 3D-printed pig case, its e-paper screen showing a sats balance and rewards"
 >
@@ -18,7 +18,7 @@ import GuideContent from '../../components/build/GuideContent.astro';
     </p>
   </div>
 
-  <GuideContent guide="build" />
+  <BoardGuide series="classic" guide="build" />
 
   <div class="not-prose mt-12 p-6 bg-gray-50 border border-gray-200 rounded-2xl">
     <h2 class="text-lg font-bold text-gray-900 mb-2">Under the hood</h2>

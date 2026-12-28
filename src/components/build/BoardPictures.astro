@@ -1,10 +1,13 @@
 ---
-// The labelled pictures of the three boards; the guide shows the chosen one's.
+// The labelled pictures of a guide's boards; the guide shows the chosen one's.
+import { boardSeries, type SeriesName } from '../../data/boards';
 import { boardPictures } from '../../data/board-pictures';
 import LabelledPicture from './LabelledPicture.astro';
+
+interface Props { series: SeriesName }
 ---
-{Object.entries(boardPictures).map(([board, pictures]) => (
-  <div data-for={board}>
-    {pictures.map((picture) => <LabelledPicture picture={picture} />)}
+{boardSeries[Astro.props.series].boards.map(({ id }) => (
+  <div data-for={id}>
+    {boardPictures[id].map((picture) => <LabelledPicture picture={picture} />)}
   </div>
 ))}

@@ -29,7 +29,7 @@ If you already have the board, follow these steps:
 
 1. Choose a wallet that supports Nostr Wallet Connect (NWC).
    - **For beginners:** We recommend a classic [Coinos](https://coinos.io) account - it's simple and custodial (with the option to auto-withdraw to cold storage), so you can get started quickly.
-   - **For a non-custodial setup:** We recommend [LNbits](https://lnbits.com/) or [Alby Hub](https://getalby.com/alby-hub) - both support multiple friends and family accounts and are easy to use.
+   - **To hold your own keys:** We recommend [Alby Hub](https://getalby.com/alby-hub), or [LNbits](https://lnbits.com/) on your own node - both support multiple friends and family accounts and are easy to use.
 
    Once your wallet is set up, copy your **Lightning address** and **NWC link** - you'll need both later. Your piggy only needs to see payments, so don't give the link permission to send.
 
@@ -71,40 +71,7 @@ Here's an image showing your piggy's controls:
 
 If you'd like to add a tilt switch, simply solder it between pins 32 and 3V3. Any standard tilt switches will work; for example, the SW-520D ball switch is a suitable option. Soldering irons burn, so an adult should do that part, in an aired room and with the battery and USB unplugged.
 
-### 2. Create a Wallet
-
-Your piggy watches a Lightning wallet and shows its balance and the payments it receives. It doesn't hold any bitcoin itself: your wallet does. There are two ways to connect it:
-
-- [**Nostr Wallet Connect (NWC)**](https://nwc.dev/): the easiest option. Many wallets support it, and you don't need a server of your own. You copy one connection link from your wallet into your piggy.
-- [**LNbits**](https://lnbits.com/): a Lightning account system that you host yourself or use on a hosted server. It takes more setting up, but it's great for running several wallets, for example one per smart saver in the family. LNbits can also give you an NWC link.
-
-#### Nostr Wallet Connect
-
-Choose an NWC-enabled wallet and follow the provider's setup instructions. Here are some popular options:
-
-| Wallet | Description |
-|--------|-------------|
-| [Alby Hub](https://getalby.com/alby-hub) | Self-custodial, open-source lightning wallet that connects to apps |
-| [Cashu](https://wallet.cashu.me) | Free, open-source Bitcoin wallet that uses ecash |
-| [Coinos](https://coinos.io/) | Free web wallet and payment page: classic accounts are custodial, the new v3 is self-custodial |
-| [Primal](https://primal.net/) | Popular nostr client with a built-in self-custodial wallet (Spark) that works while your phone is online |
-| [Zeus](https://zeusln.com/) | Self-custodial, open-source Bitcoin wallet |
-
-In your wallet, open its Nostr Wallet Connect or connected apps settings (usually under Settings) and create a new connection for your piggy. **Your piggy never sends payments**, so it only needs permission to see your balance and payments and to receive. If your wallet asks, don't give it permission to send or pay.
-
-Then copy the connection link. It looks like this:
-
-```
-nostr+walletconnect://…?relay=wss://relay.example.com&secret=…&lud16=you@example.com
-```
-
-**Keep this link private.** It contains a secret, so treat it like a password: only enter it on your piggy or in our QR code tools (which run entirely in your browser), and never post it online. If it does leak, delete the connection in your wallet and create a new one.
-
-Also make a note of your wallet's Lightning address (it looks like an email address). People send sats to it, and your piggy shows it on screen as a QR code that's easy to scan.
-
-#### LNbits
-
-If you wish to run an LNbits wallet, please refer to our detailed [guide](/build/lnbits/) for step-by-step instructions.
+<div data-slot="wallet"></div>
 
 ### 3. Flash the firmware
 

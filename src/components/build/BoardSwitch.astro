@@ -1,0 +1,14 @@
+---
+// The small P1/P2/P3 buttons inside the guide's steps. BoardPicker has the
+// script that makes them work; without JavaScript they stay hidden, because
+// every board's steps show then.
+import { boards } from '../../data/boards';
+---
+<div class="board-switch not-prose" role="group" aria-label="Show the steps for">
+  <span class="text-sm font-semibold text-gray-700">Your piggy:</span>
+  {boards.map((b) => (
+    <button type="button" class="board-switch-button" data-pick-board={b.id} aria-pressed="false">
+      {b.name}<span class="hidden sm:inline font-normal"> {b.size}</span>
+    </button>
+  ))}
+</div>

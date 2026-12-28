@@ -1,5 +1,6 @@
 ---
 import ContentLayout from '../../layouts/ContentLayout.astro';
+import BoardCheck from '../../components/build/BoardCheck.astro';
 ---
 
 <ContentLayout
@@ -16,9 +17,11 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
       </p>
     </div>
 
+    <BoardCheck />
+
     <!-- Instructions -->
     <div class="bg-gray-50 rounded-xl p-4 mb-6 text-sm text-gray-600 space-y-2">
-      <p><strong>How to use:</strong> Connect your ESP32-S3 device via USB-C, click <em>Connect</em>, and select the serial port. The device log will appear below in real time.</p>
+      <p><strong>How to use:</strong> Connect your device via USB-C, click <em>Connect</em>, and select the serial port. The device log will appear below in real time.</p>
       <p class="text-xs text-gray-400">Tip: Close any other serial connections (Arduino IDE, esp-web-tools, screen) before connecting.</p>
     </div>
 

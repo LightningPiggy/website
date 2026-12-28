@@ -10,7 +10,7 @@ export interface Feature {
   icon: string;
 }
 
-// Everything Lightning Piggy p1 (MicroPythonOS) does. The Classic piggy shares
+// Everything the P Series piggies (MicroPythonOS) do. The Classic piggy shares
 // the basics; how it differs is in `classicDifferences` below.
 export const allPiggies: Feature[] = [
   { title: 'Lightning native', body: 'Instant, low-cost, permissionless bitcoin payments over Lightning.', icon: '<path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" />' },

@@ -28,7 +28,7 @@ src/
 │   ├── market/          # Nostr marketplace integration
 │   └── ui/              # Reusable components (Button, Card, NewsletterForm)
 ├── content/
-│   ├── guides/          # Build guides (v1, v2), LNbits setup, Troubleshooting
+│   ├── guides/          # Build guides (Classic, P Series), the wallet step they share, LNbits setup, Troubleshooting
 │   ├── news/            # News & update posts
 │   └── pages/           # FAQs
 ├── data/                # JSON data (credits, partners, testimonials)
@@ -51,7 +51,7 @@ tools/
 |---------|--------|-------------|
 | Home | `/` | Landing page with hero, features, testimonials |
 | About | `/about`, `/about/origin-story` | Project info & history |
-| Build | `/build`, `/build/classic`, `/build/p1`, `/build/lnbits`, `/build/cases`, `/build/wifi-qr`, `/build/lnurl-qr`, `/build/badge-maker` | Build guides & documentation, tools (the ZapStand Badge Maker runs in a frame from `public/build/badge-maker/app/`, a generated copy: see its `COPY.md`) |
+| Build | `/build`, `/build/classic`, `/build/p-series`, `/build/lnbits`, `/build/cases`, `/build/wifi-qr`, `/build/lnurl-qr`, `/build/badge-maker` | Build guides & documentation, tools (the ZapStand Badge Maker runs in a frame from `public/build/badge-maker/app/`, a generated copy: see its `COPY.md`) |
 | Community | `/community`, `/community/bitcoinkids`, `/community/credits`, `/community/educators`, `/community/wild`, `/community/branding`, `/community/zapmypiggy` | Community hub & programs |
 | Help | `/help`, `/help/troubleshooting`, `/help/faqs` | Support & troubleshooting |
 | News | `/news`, `/news/[slug]` | News hub & articles |

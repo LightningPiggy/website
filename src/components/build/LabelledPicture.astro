@@ -1,0 +1,53 @@
+---
+// A picture with labels and lines drawn over it (src/data/board-pictures.ts).
+// The labels are text, not part of the picture, so they stay sharp; the alt
+// text says the same for screen readers.
+import type { BoardPicture, Label } from '../../data/board-pictures';
+
+interface Props { picture: BoardPicture }
+const { src, width, height, alt, caption, labels } = Astro.props.picture;
+
+const SIZE = 48;
+const LINE = 52;
+const RING = 19;
+const targets = ({ at, to, ring }: Label) => ((Array.isArray(at[0]) ? at : [at]) as [number, number][]).map(([x, y]) => {
+  const far = Math.hypot(to[0] - x, to[1] - y);
+  const gap = ring ? RING / far : 0; // the line stops at the ring
+  return { x, y, endX: x + (to[0] - x) * gap, endY: y + (to[1] - y) * gap };
+});
+const placed = labels.map((l) => {
+  const lines = l.text.split('\n');
+  const [x, y] = l.to;
+  const block = (lines.length - 1) * LINE;
+  const firstLine = { top: y - 16 - block, bottom: y + SIZE, left: y - block / 2 + 17, right: y - block / 2 + 17 }[l.side];
+  return {
+    lines, targets: targets(l), from: l.to, ring: l.ring,
+    x: { top: x, bottom: x, left: x - 14, right: x + 14 }[l.side],
+    y: firstLine,
+    anchor: ({ top: 'middle', bottom: 'middle', left: 'end', right: 'start' } as const)[l.side],
+  };
+});
+---
+<figure class="board-picture not-prose my-8 -mx-4 sm:mx-0">
+  <div class="relative overflow-hidden sm:rounded-xl">
+    <img src={src} alt={alt} width={width} height={height} loading="lazy" class="block w-full h-auto" />
+    <svg viewBox={`0 0 ${width} ${height}`} class="absolute inset-0 w-full h-full text-pink" aria-hidden="true">
+      {placed.map((l) => l.targets.map(({ x, y, endX, endY }) => (
+        <>
+          <line x1={l.from[0]} y1={l.from[1]} x2={endX} y2={endY} stroke="#fff" stroke-width="11" stroke-linecap="round" opacity="0.85" />
+          {l.ring && <circle cx={x} cy={y} r={RING} fill="none" stroke="#fff" stroke-width="11" opacity="0.85" />}
+          <line x1={l.from[0]} y1={l.from[1]} x2={endX} y2={endY} stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+          {l.ring
+            ? <circle cx={x} cy={y} r={RING} fill="none" stroke="currentColor" stroke-width="5" />
+            : <circle cx={x} cy={y} r="11" fill="currentColor" stroke="#fff" stroke-width="4" />}
+        </>
+      )))}
+      {placed.map((l) => (
+        <text text-anchor={l.anchor} font-size={SIZE} font-weight="700" fill="#111827">
+          {l.lines.map((line, i) => <tspan x={l.x} y={l.y + i * LINE}>{line}</tspan>)}
+        </text>
+      ))}
+    </svg>
+  </div>
+  <figcaption class="mt-3 px-4 sm:px-0 text-sm italic text-gray-600">{caption}</figcaption>
+</figure>

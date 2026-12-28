@@ -166,6 +166,37 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* Three-column tables, such as the wallets in the build guides: keep words whole in the
+   short middle column. On phones the third column goes underneath the other two. */
+:where(.prose) :where(th, td):nth-child(2):not(:last-child):where(:not(.not-prose *)) {
+  min-width: 10.5rem;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 639px) {
+  :where(.prose) table:has(th:nth-child(3)):where(:not(.not-prose *)),
+  :where(.prose) table:has(th:nth-child(3)) :where(thead, tbody):where(:not(.not-prose *)) {
+    display: block;
+  }
+
+  :where(.prose) table:has(th:nth-child(3)) tr:where(:not(.not-prose *)) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid #E5E5E5;
+    margin-bottom: -1px;
+  }
+
+  :where(.prose) table:has(th:nth-child(3)) :where(th, td):where(:not(.not-prose *)) {
+    min-width: 0;
+    border: 0;
+  }
+
+  :where(.prose) table:has(th:nth-child(3)) :where(th, td):nth-child(3):where(:not(.not-prose *)) {
+    grid-column: 1 / -1;
+    padding-top: 0;
+  }
+}
+
 :where(.prose) pre:where(:not(.not-prose *)) {
   margin: 1rem 0 1.25rem;
 }
@@ -201,6 +232,48 @@ h1, h2, h3, h4, h5, h6 {
 
 .prose nav.guide-toc li {
   margin-bottom: 0.25rem;
+}
+
+/* The P Series build guide (/build/p-series/) shows one board at a time: BoardPicker.astro sets
+   data-board, and what is for the other boards hides. Without JavaScript there is no data-board,
+   so every board's parts and steps show. */
+.board-guide[data-board="p1"] [data-for]:not([data-for~="p1"]),
+.board-guide[data-board="p2"] [data-for]:not([data-for~="p2"]),
+.board-guide[data-board="p3"] [data-for]:not([data-for~="p3"]) {
+  display: none;
+}
+
+.board-card {
+  @apply flex flex-col items-stretch justify-start overflow-hidden rounded-xl border-2 border-gray-200 bg-white text-left transition-colors hover:border-pink/60;
+}
+
+:is(.board-card, .board-picture) img {
+  margin: 0;
+  border-radius: 0;
+}
+
+.board-switch {
+  @apply mb-5 flex flex-wrap items-center gap-2;
+}
+
+.board-switch-button {
+  @apply rounded-full border-2 border-gray-200 bg-white px-3 py-1 text-sm font-semibold text-gray-700 transition-colors hover:border-pink/60;
+}
+
+.board-card[aria-pressed="true"] {
+  @apply border-pink ring-2 ring-pink/30;
+}
+
+.board-switch-button[aria-pressed="true"] {
+  @apply border-pink bg-pink text-white;
+}
+
+:is(.board-card, .board-switch-button):focus-visible {
+  @apply outline-none ring-2 ring-pink ring-offset-2;
+}
+
+.board-guide:not([data-board]) .board-switch {
+  display: none;
 }
 
 /* Offset anchor targets so they land below the sticky header instead of being

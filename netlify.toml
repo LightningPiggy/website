@@ -63,8 +63,9 @@
   status = 301
   force = true
 
-# The v1/v2 build guides were renamed classic/p1; old links, printed QR codes
-# and firmware READMEs still land on the right guide.
+# The v1/v2 build guides were renamed classic/p1, and p1 is now the P Series
+# guide; old links, printed QR codes and firmware READMEs still land on the
+# right guide.
 [[redirects]]
   from = "/build/v1"
   to = "/build/classic/"
@@ -73,7 +74,13 @@
 
 [[redirects]]
   from = "/build/v2"
-  to = "/build/p1/"
+  to = "/build/p-series/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/build/p1"
+  to = "/build/p-series/"
   status = 301
   force = true
 

@@ -1,15 +1,6 @@
 ---
 import ContentLayout from '../../layouts/ContentLayout.astro';
-import { getCollection, render } from 'astro:content';
-
-const posts = await getCollection('guides');
-const buildPost = posts.find(p => p.data.slug === 'build');
-
-let Content = null;
-if (buildPost) {
-  const rendered = await render(buildPost);
-  Content = rendered.Content;
-}
+import GuideContent from '../../components/build/GuideContent.astro';
 ---
 
 <ContentLayout
@@ -22,12 +13,12 @@ if (buildPost) {
   <div class="not-prose mb-8 p-4 bg-yellow-light/50 border border-yellow rounded-xl">
     <p class="text-sm text-gray-700">
       <strong>Note:</strong> This is the guide for Lightning Piggy Classic (E-paper edition).
-      For the latest LCD version, see the <a href="/build/p1/" class="text-pink underline">p1 Build Guide</a>.
+      For the latest touchscreen version, see the <a href="/build/p-series/" class="text-pink underline">P Series build guide</a>.
       Not sure which to build? <a href="/features/#classic" class="text-pink underline">Compare the features</a>.
     </p>
   </div>
 
-  {Content && <Content />}
+  <GuideContent guide="build" />
 
   <div class="not-prose mt-12 p-6 bg-gray-50 border border-gray-200 rounded-2xl">
     <h2 class="text-lg font-bold text-gray-900 mb-2">Under the hood</h2>

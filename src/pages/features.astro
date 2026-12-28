@@ -18,8 +18,8 @@ import { allPiggies, classicDifferences } from '../data/features';
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 text-center">
         <h1 class="text-4xl md:text-5xl font-bold mb-6">Features</h1>
         <p class="text-xl text-gray-300 leading-relaxed max-w-3xl mx-auto">
-          Everything a Lightning Piggy can do. We make two versions: p1 runs on MicroPythonOS with a
-          colour touchscreen, and Classic runs on Arduino with an e-paper display.
+          Everything a Lightning Piggy can do. We make two versions: the P Series runs on MicroPythonOS
+          with a colour touchscreen, and Classic runs on Arduino with an e-paper display.
         </p>
       </div>
     </div>
@@ -36,14 +36,14 @@ import { allPiggies, classicDifferences } from '../data/features';
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 class="text-3xl font-bold text-gray-900 mb-3">All piggies</h2>
         <p class="text-lg text-gray-600 mb-10 max-w-3xl">
-          What you get with Lightning Piggy p1 on MicroPythonOS. The Classic piggy shares the basics,
+          What you get with a P Series piggy on MicroPythonOS. The Classic piggy shares the basics,
           and we list how it differs <a href="#classic" class="text-pink underline">further down</a>.
         </p>
         <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {allPiggies.map((f) => <FeatureItem feature={f} />)}
         </ul>
         <div class="mt-10">
-          <Button href="/build/p1/">Build a p1 piggy</Button>
+          <Button href="/build/p-series/">Build a P Series piggy</Button>
         </div>
       </div>
     </section>

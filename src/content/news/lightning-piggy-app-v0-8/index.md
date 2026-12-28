@@ -1,13 +1,14 @@
 ---
-title: "Lightning Piggy MicroPythonOS App v0.8: Kiki & Rufus join the farm"
-slug: lightning-piggy-app-v0-8
+title: "Lightning Piggy MicroPythonOS App v0.8: Kiki & Rufus join the farm 🥳"
+slug: "lightning-piggy-app-v0-8"
 description: "Lightning Piggy MicroPythonOS App v0.8 brings Kiki, Rufus, Toby and Ubel Owl from Kiki & Rufus, 20 new heroes, your own photo as the hero, a new payment sound and a faster, more private wallet connection."
-seoTitle: "Lightning Piggy MicroPythonOS App v0.8 Release Notes"
-heroImage: './lightning-piggy-x-kiki-and-rufus.png'
-heroImageAlt: "Lightning Piggy with Ubel Owl, Kiki, Rufus and Toby, each wearing a 21,000 sats sign, above the Lightning Piggy × Kiki & Rufus logo"
-category: software-update
 pubDate: 2026-12-08
+updatedDate: 2026-12-28
+heroImage: "./lightning-piggy-x-kiki-and-rufus.png"
 tags: ["news"]
+category: "software-update"
+seoTitle: "Lightning Piggy MicroPythonOS App v0.8 Release Notes"
+heroImageAlt: "Lightning Piggy with Ubel Owl, Kiki, Rufus and Toby, each wearing a 21,000 sats sign, above the Lightning Piggy × Kiki & Rufus logo"
 ---
 
 **Lightning Piggy has new friends on the farm! ⚡🐽**

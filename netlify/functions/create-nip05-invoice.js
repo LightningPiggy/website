@@ -60,31 +60,28 @@ function npubToHex(npub) {
   return bytes.map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
 }
 
+// Throws when it can't tell. The caller must then refuse the order: better no
+// sale than taking money for a handle that may belong to someone else.
 async function isHandleTaken(handle) {
   var token = process.env.GITHUB_TOKEN;
-  if (!token) return true; // fail closed — reject rather than take money for a potentially unavailable handle
+  if (!token) throw new Error('GITHUB_TOKEN not set');
 
-  try {
-    var res = await fetch(
-      'https://api.github.com/repos/' + GITHUB_REPO + '/contents/' + NOSTR_JSON_PATH,
-      {
-        headers: {
-          'Authorization': 'Bearer ' + token,
-          'Accept': 'application/vnd.github.v3+json',
-          'User-Agent': 'LightningPiggy-NIP05'
-        }
+  var res = await fetch(
+    'https://api.github.com/repos/' + GITHUB_REPO + '/contents/' + NOSTR_JSON_PATH,
+    {
+      headers: {
+        'Authorization': 'Bearer ' + token,
+        'Accept': 'application/vnd.github.v3+json',
+        'User-Agent': 'LightningPiggy-NIP05'
       }
-    );
-    if (!res.ok) return true; // fail closed
+    }
+  );
+  if (!res.ok) throw new Error('GitHub API error: ' + res.status);
 
-    var fileData = await res.json();
-    var content = Buffer.from(fileData.content, 'base64').toString('utf8');
-    var nostrData = JSON.parse(content);
-    return !!(nostrData.names && nostrData.names[handle]);
-  } catch (err) {
-    console.error('Availability check failed:', err);
-    return true; // fail closed
-  }
+  var fileData = await res.json();
+  var content = Buffer.from(fileData.content, 'base64').toString('utf8');
+  var nostrData = JSON.parse(content);
+  return !!(nostrData.names && nostrData.names[handle]);
 }
 
 var ALLOWED_ORIGIN = 'https://lightningpiggy.com';
@@ -150,7 +147,14 @@ exports.handler = async function (event) {
   }
 
   // Double-check availability
-  if (await isHandleTaken(handle)) {
+  var taken;
+  try {
+    taken = await isHandleTaken(handle);
+  } catch (err) {
+    console.error('Availability check failed:', err);
+    return { statusCode: 503, headers: corsHeaders(event), body: JSON.stringify({ error: "We can't check whether this name is free right now, so no payment was started. Please try again later." }) };
+  }
+  if (taken) {
     return { statusCode: 409, headers: corsHeaders(event), body: JSON.stringify({ error: 'This handle has already been taken. Please choose a different one.' }) };
   }
 

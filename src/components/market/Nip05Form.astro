@@ -33,7 +33,7 @@ import LightningPaused from '../ui/LightningPaused.astro';
         @lightningpiggy.com
       </span>
     </div>
-    <p id="handle-status" class="text-sm mt-1.5 h-5"></p>
+    <p id="handle-status" class="text-sm mt-1.5 min-h-5"></p>
   </div>
 
   <!-- npub input -->
@@ -111,6 +111,7 @@ import LightningPaused from '../ui/LightningPaused.astro';
   document.addEventListener('DOMContentLoaded', function () {
     var CHECK_ENDPOINT = '/.netlify/functions/check-nip05';
     var INVOICE_ENDPOINT = '/.netlify/functions/create-nip05-invoice';
+    var CHECK_FAILED = "We can't check names right now. Please try again later.";
 
     var form = document.getElementById('nip05-form');
     if (!form) return;
@@ -127,6 +128,7 @@ import LightningPaused from '../ui/LightningPaused.astro';
 
     var debounceTimer;
     var handleAvailable = false;
+    var checkFailed = false;
 
     function setActivePreset(activeBtn) {
       presetBtns.forEach(function (btn) {
@@ -175,13 +177,15 @@ import LightningPaused from '../ui/LightningPaused.astro';
 
     function showStatus(type, message) {
       statusEl.textContent = message;
-      statusEl.className = 'text-sm mt-1.5 h-5';
+      statusEl.className = 'text-sm mt-1.5 min-h-5';
       if (type === 'available') {
         statusEl.classList.add('text-green-600');
         statusEl.textContent = '✓ ' + message;
       } else if (type === 'taken' || type === 'reserved' || type === 'invalid') {
         statusEl.classList.add('text-red-500');
         statusEl.textContent = '✗ ' + message;
+      } else if (type === 'unavailable') {
+        statusEl.classList.add('text-amber-700');
       } else if (type === 'checking') {
         statusEl.classList.add('text-gray-400');
       } else {
@@ -208,14 +212,19 @@ import LightningPaused from '../ui/LightningPaused.astro';
     function checkAvailability(handle) {
       showStatus('checking', 'Checking availability…');
       handleAvailable = false;
+      checkFailed = false;
 
       fetch(CHECK_ENDPOINT + '?handle=' + encodeURIComponent(handle))
-        .then(function (res) { return res.json(); })
+        .then(function (res) {
+          if (!res.ok) throw new Error('Availability check failed: ' + res.status);
+          return res.json();
+        })
         .then(function (data) {
           if (handleInput.value.trim().toLowerCase() !== handle) return;
 
           if (data.available) {
             handleAvailable = true;
+            if (errorEl.textContent === CHECK_FAILED) errorEl.classList.add('hidden');
             showStatus('available', 'Available!');
           } else if (data.reason === 'taken') {
             showStatus('taken', 'Already taken - please choose a different name');
@@ -225,14 +234,18 @@ import LightningPaused from '../ui/LightningPaused.astro';
             showStatus('invalid', 'Invalid format');
           }
         })
-        .catch(function () {
-          showStatus('', '');
+        .catch(function (err) {
+          console.error('NIP-05 availability check:', err);
+          if (handleInput.value.trim().toLowerCase() !== handle) return;
+          checkFailed = true;
+          showStatus('unavailable', CHECK_FAILED);
         });
     }
 
     handleInput.addEventListener('input', function () {
       clearTimeout(debounceTimer);
       handleAvailable = false;
+      checkFailed = false;
       errorEl.classList.add('hidden');
 
       var handle = handleInput.value.trim().toLowerCase();
@@ -265,6 +278,11 @@ import LightningPaused from '../ui/LightningPaused.astro';
       }
       if (!/^[a-z0-9][a-z0-9_-]{0,30}[a-z0-9]$|^[a-z0-9]$/.test(handle)) {
         showError('Invalid handle format. Use lowercase letters, numbers, hyphens, and underscores.');
+        return;
+      }
+      if (checkFailed) {
+        showError(CHECK_FAILED);
+        checkAvailability(handle);
         return;
       }
       if (!handleAvailable) {

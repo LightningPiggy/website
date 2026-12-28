@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LightningPaused from '../../components/ui/LightningPaused.astro';
 import SafetyNote from '../../components/ui/SafetyNote.astro';
-import { cases, generationOf, titleOf, anchorOf, cardIdOf, editionTitleOf, editionImagesOf } from '../../data/cases';
+import { cases, generationOf, tagLabelOf, titleOf, anchorOf, cardIdOf, editionTitleOf, editionImagesOf } from '../../data/cases';
 import type { HwLink } from '../../data/cases';
 import { downloadGroups, fmtOf, minSupportFor } from '../../lib/caseDownloads';
 // Extra hardware links. Amazon links carry their store's region: the page
@@ -135,7 +135,7 @@ const soldAs = (c, edition) => {
                 <div class="flex flex-wrap items-center gap-3 mb-3">
                   <h2 id={anchorOf(c)} class="text-xl font-bold text-gray-900">{titleOf(c)}{c.editions && <span data-edition-title class="text-gray-400"></span>}</h2>
                   <span class={`px-2 py-0.5 text-xs font-medium rounded-full ${c.specs.os === 'MicroPythonOS' ? 'bg-yellow text-gray-900' : 'bg-gray-100 text-gray-600'}`}>
-                    {c.tag}
+                    {tagLabelOf(c)}
                   </span>
                 </div>
 

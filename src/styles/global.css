@@ -234,6 +234,48 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 0.25rem;
 }
 
+/* The P Series build guide (/build/p-series/) shows one board at a time: BoardPicker.astro sets
+   data-board, and what is for the other boards hides. Without JavaScript there is no data-board,
+   so every board's parts and steps show. */
+.board-guide[data-board="p1"] [data-for]:not([data-for~="p1"]),
+.board-guide[data-board="p2"] [data-for]:not([data-for~="p2"]),
+.board-guide[data-board="p3"] [data-for]:not([data-for~="p3"]) {
+  display: none;
+}
+
+.board-card {
+  @apply flex flex-col items-stretch justify-start overflow-hidden rounded-xl border-2 border-gray-200 bg-white text-left transition-colors hover:border-pink/60;
+}
+
+:is(.board-card, .board-picture) img {
+  margin: 0;
+  border-radius: 0;
+}
+
+.board-switch {
+  @apply mb-5 flex flex-wrap items-center gap-2;
+}
+
+.board-switch-button {
+  @apply rounded-full border-2 border-gray-200 bg-white px-3 py-1 text-sm font-semibold text-gray-700 transition-colors hover:border-pink/60;
+}
+
+.board-card[aria-pressed="true"] {
+  @apply border-pink ring-2 ring-pink/30;
+}
+
+.board-switch-button[aria-pressed="true"] {
+  @apply border-pink bg-pink text-white;
+}
+
+:is(.board-card, .board-switch-button):focus-visible {
+  @apply outline-none ring-2 ring-pink ring-offset-2;
+}
+
+.board-guide:not([data-board]) .board-switch {
+  display: none;
+}
+
 /* Offset anchor targets so they land below the sticky header instead of being
    hidden underneath it when arriving via /page/#some-id.
    Covers any element carrying an id, not just headings: the nav's dropdown

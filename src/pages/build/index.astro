@@ -25,7 +25,7 @@ const helpResources = [
 ];
 ---
 
-<BaseLayout title="Build" metaTitle="Build Your Own Bitcoin Piggy Bank" description="Build your own Bitcoin piggy bank: choose the Classic e-paper edition or the p1 colour touchscreen. Free and open source, with step-by-step guides and cases.">
+<BaseLayout title="Build" metaTitle="Build Your Own Bitcoin Piggy Bank" description="Build your own Bitcoin piggy bank: choose the Classic e-paper edition or a P Series colour touchscreen. Free and open source, with step-by-step guides and cases.">
   <section class="py-10 md:py-16">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center">
@@ -57,7 +57,7 @@ const helpResources = [
           <div class="aspect-video bg-gray-100 overflow-hidden">
             <img
               src="/images/v2-example-900.webp"
-              alt="Lightning Piggy p1 with a colour touchscreen in a 3D-printed Genesis Piggy case"
+              alt="Lightning Piggy P1 with a colour touchscreen in a 3D-printed Genesis Piggy case"
               width="900"
               height="641"
               fetchpriority="high"
@@ -68,10 +68,10 @@ const helpResources = [
             <div class="flex items-center gap-3 mb-4">
               <span class="px-3 py-1 bg-yellow text-gray-900 text-sm font-medium rounded-full">Latest</span>
             </div>
-            <h3 class="text-2xl font-bold text-gray-900 mb-2">Lightning Piggy p1</h3>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">Lightning Piggy P Series</h3>
             <p class="text-gray-500 mb-2">Runs on MicroPythonOS</p>
             <p class="text-gray-600 mb-6">
-              Our first piggy running on MicroPythonOS. Using the latest WaveShare ESP32-S3 board with a 2 inch colour touchscreen display. Displayed here in a "Genesis Piggy" 3D printed case.
+              Our touchscreen piggies, running on MicroPythonOS. Pick your size: P1 (2 inch), P2 (3.5 inch) or P3 (4.3 inch), all on Waveshare boards. The one shown here is a P1 in a “Genesis Piggy” 3D printed case.
             </p>
             <ul class="space-y-2 text-sm text-gray-600 mb-6">
               <li class="flex items-center gap-2">
@@ -93,8 +93,8 @@ const helpResources = [
                 MicroPythonOS (learner friendly)
               </li>
             </ul>
-            <Button href="/build/p1/" variant="primary" class="w-full">
-              p1 Build Guide
+            <Button href="/build/p-series/" variant="primary" class="w-full">
+              P Series Build Guide
             </Button>
           </div>
         </div>
@@ -285,10 +285,10 @@ const helpResources = [
             <a href="/build/classic/" class="text-pink hover:underline font-semibold">Classic</a>
             is written in C on the Arduino toolchain for LILYGO T5 boards, driving a low-power e-paper
             display that keeps showing the balance even between refreshes.
-            <a href="/build/p1/" class="text-pink hover:underline font-semibold">p1</a>
+            <a href="/build/p-series/" class="text-pink hover:underline font-semibold">P Series</a>
             is a Python app running on
             <a href="https://micropythonos.com/" target="_blank" rel="noopener noreferrer" class="text-pink hover:underline font-semibold">MicroPythonOS</a>,
-            on a WaveShare ESP32-S3 board with a colour touchscreen and an onboard camera for scanning
+            on Waveshare ESP32-S3 and ESP32-P4 boards with a colour touchscreen and a camera for scanning
             setup codes. Both are fully open source.
           </p>
         </div>
@@ -324,9 +324,9 @@ const helpResources = [
             </div>
             <div class="flex-1">
               <h3 class="text-xl font-bold text-gray-900 group-hover:text-pink transition-colors">
-                p1 app architecture
+                P Series app architecture
               </h3>
-              <p class="text-gray-600 mt-1">Explore the MicroPythonOS app powering Lightning Piggy p1 - its screens, wallet connection and how it runs alongside other apps on the OS.</p>
+              <p class="text-gray-600 mt-1">Explore the MicroPythonOS app powering the P Series - its screens, wallet connection and how it runs alongside other apps on the OS.</p>
             </div>
             <svg class="hidden min-[360px]:block w-6 h-6 text-gray-400 group-hover:text-pink transition-colors flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />

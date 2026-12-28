@@ -1,0 +1,10 @@
+---
+// The labelled pictures of the three boards; the guide shows the chosen one's.
+import { boardPictures } from '../../data/board-pictures';
+import LabelledPicture from './LabelledPicture.astro';
+---
+{Object.entries(boardPictures).map(([board, pictures]) => (
+  <div data-for={board}>
+    {pictures.map((picture) => <LabelledPicture picture={picture} />)}
+  </div>
+))}

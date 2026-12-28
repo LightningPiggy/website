@@ -535,6 +535,11 @@ const soldAs = (c, edition) => {
     Object.keys(state).forEach((k) => (state[k] = 'all'));
     render();
   });
+  // ?for=p2 opens the page on that piggy's cases (the P Series build guide links here with it)
+  const askedFor = (new URLSearchParams(location.search).get('for') || '').toLowerCase();
+  const generation = [...document.querySelectorAll('#case-facets [data-group="generation"] .case-filter')]
+    .find((b) => b.dataset.value.toLowerCase() === askedFor);
+  if (generation && askedFor !== 'all') state.generation = generation.dataset.value;
   render();
 </script>
 

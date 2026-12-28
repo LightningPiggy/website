@@ -18,7 +18,7 @@ That said, we understand the tradeoffs with pocket-money sized amounts, especial
 
 When choosing between Bitcoin's main chain (Layer 1) and the Lightning Network (Layer 2), we started with Lightning for its near-instant settlement, ultra-low fees that don't swing with mempool congestion, and the ease of attaching a message to each payment.
 
-Lightning Piggy is built for small, routine transactions: pocket money, and rewards for homework or chores. But MicroPythonOS p1 now supports connecting to both a hot wallet (Lightning) and a cold wallet (on-chain). Switch between spending and savings at the touch of a button.
+Lightning Piggy is built for small, routine transactions: pocket money, and rewards for homework or chores. But P Series piggies (on MicroPythonOS) now support connecting to both a hot wallet (Lightning) and a cold wallet (on-chain). Switch between spending and savings at the touch of a button.
 
 We released this update in honour of [Fart Face 2000 (FF2K)](http://njump.me/nprofile1qqsyg6gs8yx8ynaycnms6j0r7kwz4p0wagexa0je3sl32xlate5mqaqrn7mpy), who created BitPiggys back in 2019: an Opendime strapped to a physical piggy bank. The cold wallet is perfect for long-term savings.
 

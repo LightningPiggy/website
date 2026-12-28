@@ -74,7 +74,7 @@ export default defineConfig({
     server: { watch: { ignored: [fileURLToPath(new URL('./.claude/', import.meta.url)) + '**'] } },
   },
   // Help moved onto the build page, the NIP-05 page was folded into /market,
-  // and the v1/v2 build guides were renamed classic/p1. netlify.toml answers
+  // and the v1/v2 build guides were renamed classic/p1, then p1 became the P Series. netlify.toml answers
   // all of these with real 301s; these entries keep the old URLs working in
   // `astro dev` (in the build they only write meta-refresh pages, which the
   // forced Netlify rules answer before).
@@ -82,6 +82,7 @@ export default defineConfig({
     '/help': '/build/#help',
     '/market/nip05': '/market/#nostr-handles',
     '/build/v1': '/build/classic/',
-    '/build/v2': '/build/p1/',
+    '/build/v2': '/build/p-series/',
+    '/build/p1': '/build/p-series/',
   },
 });

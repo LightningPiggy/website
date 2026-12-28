@@ -56,6 +56,7 @@
         const name = document.createElement('strong');
         name.textContent = `unified build for ${advice.build}`;
         part('build').append('In the ', link(INSTALLER, 'MicroPythonOS web installer'), ', choose the latest ', name, '.');
+        if (advice.chip === 'ESP32-P4') part('build').append(' The page opens with the ESP32-S3 build chosen, so remember to change it.');
       } else if (advice.chip === 'ESP32-P4') {
         part('build').append(
           "We don't know which firmware fits this revision. Please ",

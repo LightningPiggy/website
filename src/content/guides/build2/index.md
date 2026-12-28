@@ -112,9 +112,11 @@ The P3's chip comes in two versions, and each needs its own firmware. With the w
 
 1. Connect the board to your computer with your USB-C data cable. The board has two USB-C ports: use the one for **USB TO UART**, not the one for USB OTG.
 2. Open our [board checker](/help/serial-monitor/#check-your-board), click **Check my board** and choose your board from the list of serial ports. It shows your chip's revision and which firmware to choose. If the board doesn't answer, hold down its **Boot** button, press **Reset**, let go of **Boot** and try again.
-3. Open the [MicroPythonOS web installer](https://install.micropythonos.com/) and choose the latest **unified build for ESP32-P4 devices** that the checker named: there's one for chip revisions **v0.x and v1.x**, and another for **v3.x**.
-4. Click the install button, choose your board from the list of serial ports, and follow the prompts. If it asks, tick **Erase device**.
+3. Open the [MicroPythonOS web installer](https://install.micropythonos.com/) and choose the latest **unified build for ESP32-P4 devices** that the checker named: there's one for chip revisions **v0.x and v1.x**, and another for **v3.x**. The page always opens with the ESP32-S3 build chosen, so remember to change it.
+4. Click **Connect and install**, choose your board from the list of serial ports, and follow the prompts. If it asks, tick **Erase device**.
 5. When it's finished, press **Reset** if the board doesn't restart by itself.
+
+**Does it say "Your ESP32-P4 board is not supported"?** The installer is still set to another chip's build, usually the ESP32-S3 one. Nothing has been installed. Close the message, choose the ESP32-P4 build and try again.
 
 **Does the board keep restarting?** It probably has the firmware for the other chip version. Install the other ESP32-P4 build and it should start.
 

@@ -23,7 +23,7 @@
       "shopType": "online",
       "description": "3D printing Bitcoin store with cases for Bitcoin Seed Signers and other accessories.",
       "url": "https://robotechy.com",
-      "logo": "https://m.primal.net/JdnO.jpg",
+      "logo": "/images/logos/robotechy-3804184f-ca3893e6.png",
       "nostrUrl": "https://njump.me/npub1yy0nyk6nj6tg4sx8nd7q5qcdw6pqd5e2cc0e8u2rmcgjhpvm63hsk67xe5",
       "xUrl": "https://x.com/IsaacWeeks",
       "products": {
@@ -43,7 +43,7 @@
       "shopType": "physical",
       "description": "Physical stores located in Bitcoin Beach, El Zonte and Bitcoin Berlín, Usulután.",
       "url": "https://tbhs.sv/",
-      "logo": "https://unavatar.io/twitter/tbhs_sv",
+      "logo": "/images/logos/the-bitcoin-hardware-store-d59efd5e-60c53493.png",
       "nostrUrl": "https://njump.me/npub1ludxu99nnuj4hn0z7r0lcs49tswzlmegl2wqhq6492ccxp053emqn3dzq0",
       "xUrl": "https://x.com/tbhs_sv",
       "featured": false
@@ -57,7 +57,7 @@
       "shopType": "online",
       "description": "Wonderful merch, piggies incoming.",
       "url": "https://satoshistore.io/collections/lightning-piggy",
-      "logo": "https://unavatar.io/twitter/satoshistoreio",
+      "logo": "/images/logos/satoshistore-io-077cd941-20e144f6.png",
       "nostrUrl": "https://njump.me/npub1eclyv67suswsx5q0guyds43uzaj0ymkgvkr5chmuwsxsj9229zms8tankk",
       "xUrl": "https://x.com/satoshistoreio",
       "featured": false
@@ -84,7 +84,7 @@
       "shopType": "online",
       "description": "Sells the Lightning Piggy p1 assembled and pre-flashed, or as a DIY kit, plus Bitcoin mining and self-custody gear. Ships within the US only.",
       "url": "https://cryptomachine.shop/product/lightning-piggy-bitcoin-savings-bank/",
-      "logo": "https://cryptomachine.shop/wp-content/uploads/2025/12/CMLogo-150x150.png",
+      "logo": "/images/logos/cryptomachine-a6193ef0-6831142f.png",
       "nostrUrl": "",
       "xUrl": "https://x.com/ttokkyo2",
       "featured": true

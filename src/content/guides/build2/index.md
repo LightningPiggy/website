@@ -95,6 +95,8 @@ The Lightning Piggy app runs on [MicroPythonOS](https://micropythonos.com/), a l
 
 You'll need a laptop or desktop computer and a browser that supports Web Serial: Chrome, Edge, Brave or Opera.
 
+**Is your piggy already set up?** The web installer erases everything on the board, including your apps, Wi-Fi details and wallet connection. To update without losing them, use the built-in OSUpdate app instead.
+
 <div data-slot="board-switch"></div>
 
 <div data-for="p1 p2">
@@ -123,8 +125,6 @@ The P3's chip comes in two versions, and each needs its own firmware. With the w
 The P3 is our newest board, so it's a little more advanced to install. If the web installer doesn't work for you, follow [MicroPythonOS's instructions for this board](https://docs.micropythonos.com/getting-started/waveshare-esp32-p4-wifi6-touch-lcd-4-3/).
 
 </div>
-
-Already running MicroPythonOS? Update it with the built-in OSUpdate app instead. The web installer does a clean install, which can erase your apps and settings.
 
 ---
 

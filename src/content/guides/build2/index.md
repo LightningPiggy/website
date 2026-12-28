@@ -111,11 +111,10 @@ You'll need a laptop or desktop computer and a browser that supports Web Serial:
 The P3's chip comes in two versions, and each needs its own firmware. With the wrong one, the board just keeps restarting, so check yours first:
 
 1. Connect the board to your computer with your USB-C data cable. The board has two USB-C ports: use the one for **USB TO UART**, not the one for USB OTG.
-2. Open Espressif's [ESP Tool page](https://espressif.github.io/esptool-js/). In the **Program** section, click **Connect** and choose your board from the list of serial ports. If it can't connect, hold down the board's **Boot** button, press **Reset**, let go of **Boot** and try again.
-3. Look for a line like `ESP32-P4 (revision v1.3)` and write down the number. Then click **Disconnect** and close that page. Don't press any other button there.
-4. Open the [MicroPythonOS web installer](https://install.micropythonos.com/) and choose the latest **unified build for ESP32-P4 devices** that matches your number: there's one for revisions **v0.x and v1.x**, and another for **v3.x**.
-5. Click the install button, choose your board from the list of serial ports, and follow the prompts. If it asks, tick **Erase device**.
-6. When it's finished, press **Reset** if the board doesn't restart by itself.
+2. Open our [board checker](/help/serial-monitor/#check-your-board), click **Check my board** and choose your board from the list of serial ports. It shows your chip's revision and which firmware to choose. If the board doesn't answer, hold down its **Boot** button, press **Reset**, let go of **Boot** and try again.
+3. Open the [MicroPythonOS web installer](https://install.micropythonos.com/) and choose the latest **unified build for ESP32-P4 devices** that the checker named: there's one for chip revisions **v0.x and v1.x**, and another for **v3.x**.
+4. Click the install button, choose your board from the list of serial ports, and follow the prompts. If it asks, tick **Erase device**.
+5. When it's finished, press **Reset** if the board doesn't restart by itself.
 
 **Does the board keep restarting?** It probably has the firmware for the other chip version. Install the other ESP32-P4 build and it should start.
 

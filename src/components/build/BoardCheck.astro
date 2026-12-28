@@ -1,0 +1,140 @@
+---
+// Reads which chip a board has, and which version of it, over USB. It uses Espressif's own
+// esptool-js library, loaded only when the button is clicked. It never writes to the board.
+---
+
+<section id="check-your-board" class="board-check scroll-mt-24 border border-gray-200 rounded-xl p-5 mb-6">
+  <h2 class="!mt-0 !mb-1 text-lg font-semibold text-gray-900">Check your board</h2>
+  <p class="text-sm text-gray-600 mb-4">
+    Find out which chip your board has, and which firmware to choose for it. Connect the board with a USB-C data cable
+    (on a P3, use the <strong>USB TO UART</strong> port), click the button and choose your board from the list. Nothing is
+    installed or changed. The board restarts when the check is done.
+  </p>
+  <button data-check type="button" class="px-5 py-2 rounded-full text-sm font-medium bg-gray-900 text-white hover:bg-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+    Check my board
+  </button>
+  <div data-out role="status" class="text-sm text-gray-700"></div>
+
+  <template data-result>
+    <div class="mt-4 bg-gray-50 rounded-xl p-4 space-y-2">
+      <p class="text-base font-semibold text-gray-900" data-chip></p>
+      <p data-board></p>
+      <p data-build></p>
+      <p class="text-gray-500">The board restarts now. If its screen stays blank, press <strong>Reset</strong>.</p>
+    </div>
+  </template>
+</section>
+
+<script>
+  import { boardAdvice } from '../../lib/boardCheck.mjs';
+
+  const INSTALLER = 'https://install.micropythonos.com/';
+  const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+  const link = (href: string, text: string) =>
+    Object.assign(document.createElement('a'), { href, textContent: text, className: 'text-pink hover:underline' });
+
+  const box = document.querySelector<HTMLElement>('.board-check');
+  const button = box?.querySelector<HTMLButtonElement>('[data-check]');
+  const out = box?.querySelector<HTMLElement>('[data-out]');
+  const template = box?.querySelector<HTMLTemplateElement>('[data-result]');
+
+  if (button && out && template) {
+    const say = (...parts: (string | Node)[]) => {
+      const p = document.createElement('p');
+      p.className = 'mt-4';
+      p.append(...parts);
+      out.replaceChildren(p);
+    };
+
+    const showResult = (description: string) => {
+      const advice = boardAdvice(description);
+      const result = template.content.cloneNode(true) as DocumentFragment;
+      const part = (name: string) => result.querySelector<HTMLElement>(`[data-${name}]`)!;
+      part('chip').textContent = advice.chip + (advice.revision ? `, revision ${advice.revision}` : '');
+      part('board').textContent = advice.board;
+      if (advice.build) {
+        const name = document.createElement('strong');
+        name.textContent = `unified build for ${advice.build}`;
+        part('build').append('In the ', link(INSTALLER, 'MicroPythonOS web installer'), ', choose the latest ', name, '.');
+      } else if (advice.chip === 'ESP32-P4') {
+        part('build').append(
+          "We don't know which firmware fits this revision. Please ",
+          link('https://t.me/LightningPiggy', 'ask us on Telegram'),
+          ' before you install anything.',
+        );
+      }
+      out.replaceChildren(result);
+    };
+
+    const check = async () => {
+      let port: SerialPort;
+      try {
+        port = await navigator.serial.requestPort();
+      } catch (error) {
+        // Closing the list without choosing a board isn't an error
+        if ((error as DOMException).name !== 'NotFoundError') say("Your browser didn't allow access to the serial ports.");
+        return;
+      }
+      if (port.readable) {
+        say('This board is in use by the Serial Monitor on this page. Click Disconnect there, then check again.');
+        return;
+      }
+
+      say('Checking your board. This can take about 10 seconds…');
+      const { ESPLoader, Transport } = await import('esptool-js');
+      const transport = new Transport(port, false);
+      const quiet = { clean() {}, write() {}, writeLine() {} };
+      const loader = new ESPLoader({ transport, baudrate: 115200, romBaudrate: 115200, terminal: quiet });
+      let opened = false;
+      try {
+        await loader.connect();
+        opened = true;
+        showResult(await loader.chip.getChipDescription(loader));
+      } catch (error) {
+        opened ||= Boolean(port.readable);
+        if (opened) {
+          say(
+            "The board didn't answer. Hold down its ",
+            Object.assign(document.createElement('strong'), { textContent: 'Boot' }),
+            ' button, press and let go of ',
+            Object.assign(document.createElement('strong'), { textContent: 'Reset' }),
+            ', then let go of Boot. Now check again, and choose the board from the list once more.',
+          );
+        } else {
+          say("Couldn't open the board's serial port. Close any other page or program that's using it, then check again.");
+        }
+        console.warn('Board check:', error);
+      } finally {
+        if (opened) {
+          try {
+            // Restart the board normally: the check leaves it waiting in its bootloader
+            await transport.setDTR(false);
+            await transport.setRTS(true);
+            await wait(100);
+            await transport.setRTS(false);
+          } catch {}
+          try {
+            await transport.disconnect();
+          } catch {}
+        }
+      }
+    };
+
+    if ('serial' in navigator) {
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        try {
+          await check();
+        } catch (error) {
+          say('Something went wrong with the check. Reload the page and try again.');
+          console.error('Board check:', error);
+        } finally {
+          button.disabled = false;
+        }
+      });
+    } else {
+      button.disabled = true;
+      say('This needs Chrome, Edge, Brave or Opera on a laptop or desktop computer.');
+    }
+  }
+</script>

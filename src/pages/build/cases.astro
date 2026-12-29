@@ -2,9 +2,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LightningPaused from '../../components/ui/LightningPaused.astro';
 import SafetyNote from '../../components/ui/SafetyNote.astro';
+import CaseVoucher from '../../components/cases/CaseVoucher.astro';
 import { cases, generationOf, boardsOf, tagLabelOf, titleOf, anchorOf, cardIdOf, editionTitleOf, editionImagesOf } from '../../data/cases';
 import type { HwLink } from '../../data/cases';
-import { downloadGroups, fmtOf, minSupportFor } from '../../lib/caseDownloads';
+import { downloadGroups, fmtOf, minSupportFor, voucherCovers } from '../../lib/caseDownloads';
 // Extra hardware links. Amazon links carry their store's region: the page
 // shows the visitor's store (guessed from the time zone, see the script below)
 // and keeps the others behind "other stores".
@@ -69,6 +70,7 @@ const soldAs = (c, edition) => {
           Browse community-designed cases or create your own. 3D printable STL files,
           laser-cut templates, and DIY inspiration included.
         </p>
+        <CaseVoucher />
         <SafetyNote also={['printing', 'edges', 'battery']} class="mt-6" />
       </header>
 
@@ -234,6 +236,7 @@ const soldAs = (c, edition) => {
                       data-dl-file={g.file}
                       data-dl-formats={[...new Set(g.formats.map(fmtOf))].join(',')}
                       data-dl-min={minSupportFor(g.formats)}
+                      data-dl-voucher={voucherCovers(g.file) ? '' : undefined}
                       data-dl-name={soldAs(c, g.edition)}
                       data-dl-creator={c.creator.name}
                       data-dl-licence={c.licence?.name || ''}
@@ -242,7 +245,7 @@ const soldAs = (c, edition) => {
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
                       </svg>
-                      Support &amp; download
+                      <span data-dl-text>Support &amp; download</span>
                       <span class="ml-0.5 px-1.5 py-0.5 rounded bg-white/20 text-xs font-semibold uppercase">{groups.filter((x) => x.kind === 'paid').length > 1 && !/\b(model)\b/i.test(g.label) ? `${g.label.replace(/^Download /, '').replace(/ File$/, '')} · ` : ''}{[...new Set(g.formats.map(fmtOf))].join(' + ')}</span>
                     </button>
                   ) : (
@@ -325,7 +328,8 @@ const soldAs = (c, edition) => {
     <p id="dl-formats-note" class="text-xs text-gray-500 mb-1 hidden"></p>
     <p id="dl-min-note" class="text-xs text-gray-500 mb-3"></p>
     <p id="dl-error" class="text-sm text-red-600 mb-3 hidden"></p>
-    <div class="flex gap-3 justify-end">
+    <div class="flex flex-wrap items-center gap-3 justify-end">
+      <button type="button" id="dl-voucher" class="mr-auto text-sm text-pink hover:underline">Have a voucher?</button>
       <button type="button" id="dl-cancel" class="px-4 py-2 rounded-full text-sm font-medium text-gray-600 hover:bg-gray-100">Cancel</button>
       <button type="button" id="dl-pay" class="px-5 py-2 rounded-full text-sm font-semibold bg-pink text-white hover:bg-gray-900">Pay with Bitcoin</button>
     </div>
@@ -375,6 +379,7 @@ const soldAs = (c, edition) => {
 
     document.querySelectorAll('.dl-support').forEach((btn) => btn.addEventListener('click', () => {
       const el = btn as HTMLElement;
+      if (el.hasAttribute('data-voucher-on')) return;   // paid with a voucher: CaseVoucher.astro
       file = el.dataset.dlFile || '';
       sub.textContent = `${el.dataset.dlName} - designed by ${el.dataset.dlCreator} - ${file}`;
       // Each card's own licence; a card without one gets no licence claim
@@ -397,6 +402,10 @@ const soldAs = (c, edition) => {
     }));
     const close = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
     document.getElementById('dl-cancel')?.addEventListener('click', close);
+    document.getElementById('dl-voucher')?.addEventListener('click', () => {
+      close();
+      document.dispatchEvent(new CustomEvent('voucher:enter', { detail: { file } }));
+    });
     modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
 
     const emailEl = document.getElementById('dl-email') as HTMLInputElement;

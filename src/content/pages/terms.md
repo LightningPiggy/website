@@ -3,10 +3,10 @@ title: "Terms & Conditions"
 slug: "terms"
 description: "The terms governing your use of the Lightning Piggy website, hardware, mobile app, Treasure Hunt, marketplace and related services."
 pubDate: 2026-06-26
-updatedDate: 2026-12-09
+updatedDate: 2026-12-29
 ---
 
-**Last updated: 9 December 2026**
+**Last updated: 29 December 2026**
 
 These Terms & Conditions ("Terms") govern your access to and use of the Lightning Piggy website at lightningpiggy.com and its subdomains, the open-source Lightning Piggy hardware, the Lightning Piggy mobile application, the Treasure Hunt, the vendor marketplace, and any related content, tools and services (together, the "Services").
 
@@ -98,6 +98,8 @@ The marketplace and vendor listings are a **directory for discovery only**. A li
 If you apply to be listed as a vendor, you confirm that the information you submit is accurate and that you have the right to submit it, and you grant us permission to publish the information you provide (which may include a store description and logo) on the Website. We may accept, reject, edit or remove any listing or application at our discretion.
 
 **Case designs.** The [Cases page](/build/cases/) and the market list case and enclosure designs by Lightning Piggy and by other designers. Paying for a design's download supports the project and, for some designs, their designer, and it gets you the files under that design's own licence. If you share a design with us to be listed, our [Terms for Case Designers](/terms/designers/) also apply.
+
+**Vouchers.** A voucher gets you the files of one case design without a payment, under that design's own licence. Anyone who has its number can use it, so keep it to yourself. It has no cash value, and we may cancel a voucher that hasn't been used. We may leave some designs out.
 
 ## 12. Donations
 

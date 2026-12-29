@@ -1,0 +1,257 @@
+---
+// Vouchers for a free case download, on the Cases page: a bar that says what the visitor's voucher
+// is good for, a line to enter a number, and the window where they use it. The rules are the
+// server's (netlify/functions/lib/vouchers.js); this only shows its answers.
+//
+// A voucher link is /build/cases/#voucher=PIGGY-XXXX-XXXX. The number stays in the address, so
+// reloading, or opening the page in another browser from a chat app, keeps it. Browsers don't send
+// that part to any server, and BaseLayout takes it out of the visitor statistics. Opening the link
+// never uses the voucher up: only the button in the window does.
+//
+// The page's "Support & download" buttons carry data-dl-voucher when vouchers cover their design.
+// Here they get data-voucher-on while a voucher can be used on them, and the payment window leaves
+// those alone. The payment window's "Have a voucher?" sends a `voucher:enter` event with its file.
+import SafetyNote from '../ui/SafetyNote.astro';
+---
+
+<div id="voucher-bar" role="status" class="hidden mt-4 rounded-xl border border-pink bg-pink-light/40 px-4 py-3 text-sm text-gray-800">
+  <p id="voucher-bar-text"></p>
+  <div id="voucher-bar-links" class="hidden mt-2 flex flex-wrap gap-x-4 gap-y-1"></div>
+  <button type="button" id="voucher-bar-button" class="hidden mt-3 px-4 py-2 rounded-full text-sm font-semibold bg-pink text-white hover:bg-gray-900"></button>
+</div>
+
+<p class="mt-4 text-sm text-gray-600" id="voucher-line">
+  <span id="voucher-have">Have a voucher?</span> <button type="button" id="voucher-enter" class="text-pink hover:underline font-medium">Enter its number</button>
+</p>
+
+<dialog id="voucher-window" aria-labelledby="voucher-title" class="w-[calc(100vw-2rem)] max-w-md max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl backdrop:bg-black/60">
+  <h3 id="voucher-title" class="text-xl font-bold text-gray-900 mb-3"></h3>
+
+  <form data-step="enter" class="hidden">
+    <label class="block mb-3">
+      <span class="text-sm text-gray-600">Voucher number</span>
+      <input id="voucher-number" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="200" placeholder="PIGGY-XXXX-XXXX" class="mt-1 w-full px-3 py-2 border border-gray-200 rounded-lg text-base uppercase placeholder:normal-case" />
+    </label>
+  </form>
+
+  <div data-step="confirm" class="hidden text-sm text-gray-600">
+    <div class="flex gap-4 mb-4">
+      <img id="voucher-picture" alt="" width="96" height="96" class="w-24 h-24 shrink-0 rounded-lg object-cover bg-gray-100" />
+      <div>
+        <p id="voucher-name" class="font-semibold text-gray-900"></p>
+        <p id="voucher-by" class="mb-2"></p>
+        <p>A voucher is good for <strong>one design</strong>. Once you use it here, it can't be used for another one.</p>
+      </div>
+    </div>
+    <SafetyNote short class="mb-4" />
+  </div>
+
+  <div data-step="ready" class="hidden text-sm text-gray-600">
+    <p class="mb-3">Your download has started. If it hasn't, use the link here:</p>
+    <div id="voucher-links" class="mb-3 flex flex-wrap gap-x-4 gap-y-1"></div>
+    <p class="mb-4">Keep your voucher number, <strong id="voucher-keep" class="whitespace-nowrap"></strong>. Enter it on this page again if you need these files later.</p>
+  </div>
+
+  <p id="voucher-error" role="alert" class="hidden text-sm text-red-600 mb-3"></p>
+  <div class="flex gap-3 justify-end">
+    <button type="button" id="voucher-close" class="px-4 py-2 rounded-full text-sm font-medium text-gray-600 hover:bg-gray-100"></button>
+    <button type="button" id="voucher-go" class="px-5 py-2 rounded-full text-sm font-semibold bg-pink text-white hover:bg-gray-900 disabled:opacity-60"></button>
+  </div>
+</dialog>
+
+<script>
+  type Design = { file: string; title: string };
+  type Answer = { state: string; any?: boolean; design?: Design; files?: string[]; claimedAt?: string };
+  type Step = 'enter' | 'confirm' | 'ready';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const show = (el: Element, on: boolean) => el.classList.toggle('hidden', !on);
+  const API = '/api/voucher';
+  const HELP = 'If you think that is a mistake, email oink@lightningpiggy.com.';
+  const dialog = $<HTMLDialogElement>('voucher-window');
+  const go = $<HTMLButtonElement>('voucher-go');
+  const input = $<HTMLInputElement>('voucher-number');
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.dl-support')];
+  const stem = (file = '') => file.replace(/\.(3mf|stl|step|stp|zip)$/i, '');
+  const buttonFor = (file?: string) => buttons.find((b) => stem(b.dataset.dlFile) === stem(file));
+
+  let number = '';                // the voucher in use on the page
+  let voucher: Answer | null = null;
+  let file = '';                  // the design the window is about
+  let step: Step = 'enter';
+
+  // What someone typed or pasted (the whole link too), as the server reads it.
+  const tidy = (typed: string) => {
+    const said = typed.replace(/^.*voucher=/i, '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/^PIGGY/, '');
+    return said ? `PIGGY-${said.slice(0, 4)}-${said.slice(4)}` : '';
+  };
+
+  // { state: 'busy' } after too many tries, 'unsure' when there was no clear answer.
+  async function ask(what: { number: string; use?: string }): Promise<Answer> {
+    try {
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(what) });
+      if (r.status === 429) return { state: 'busy' };
+      const a = await r.json();
+      return typeof a?.state === 'string' && a.state !== 'unavailable' ? a : { state: 'unsure' };
+    } catch { return { state: 'unsure' }; }
+  }
+
+  function problem(a: Answer): string {
+    if (a.state === 'cancelled') return `This voucher has been cancelled, so it can't be used. ${HELP}`;
+    if (a.state === 'withdrawn') return 'The design this voucher is for isn\'t offered any more. Email oink@lightningpiggy.com and we will help.';
+    if (a.state === 'unknown') return 'We can\'t find a voucher with that number. Please check it and try again.';
+    if (a.state === 'other') return `${a.any ? 'Vouchers can\'t be used for this design yet.' : `This voucher is for another design, ${a.design?.title}, so not for this one.`} Yours hasn't been used up.`;
+    if (a.state === 'busy') return 'That was a lot of tries at once. Please wait a minute and try again.';
+    return 'We couldn\'t reach our server. Please try again: that is safe, even if the first try got through.';
+  }
+
+  const day = (iso?: string) => {
+    const d = new Date(iso || '');
+    return Number.isNaN(d.getTime()) ? '' : ` on ${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+  };
+  const linkTo = (f: string) => `${API}?number=${encodeURIComponent(number)}&file=${encodeURIComponent(f)}`;
+  const links = (files: string[] = []) => files.map((f) => {
+    const a = document.createElement('a');
+    a.href = linkTo(f);
+    a.className = 'text-pink underline font-semibold';
+    const format = (f.split('.').pop() || '').toUpperCase().replace(/^STP$/, 'STEP');
+    a.textContent = `Download ${format}`;
+    return a;
+  });
+
+  // ─── The page: the bar at the top, and the buttons on the cards ───
+  function showPage() {
+    const open = voucher?.state === 'unclaimed';
+    for (const b of buttons) {
+      const on = open && b.dataset.dlVoucher !== undefined && (voucher!.any || stem(b.dataset.dlFile) === stem(voucher!.design?.file));
+      b.toggleAttribute('data-voucher-on', on);
+      const text = b.querySelector('[data-dl-text]');
+      if (text) text.textContent = on ? 'Get it with your voucher' : 'Support & download';
+    }
+    const bar = $('voucher-bar'), barLinks = $('voucher-bar-links'), barButton = $<HTMLButtonElement>('voucher-bar-button');
+    show(bar, !!voucher);
+    $('voucher-have').textContent = voucher ? 'Have another voucher?' : 'Have a voucher?';
+    if (!voucher) return;
+    const claimed = voucher.state === 'claimed';
+    const again = voucher.state === 'unsure' || voucher.state === 'busy';
+    $('voucher-bar-text').textContent = !open && !claimed ? problem(voucher)
+      : claimed ? `Your voucher for ${voucher.design?.title} was used${day(voucher.claimedAt)}. ${voucher.files?.length ? 'You can download its files again:' : `Its files aren't offered any more. ${HELP}`}`
+      : voucher.any ? 'Your voucher is good for one design. Pick any case below that says "Get it with your voucher". On the ZapStand, choose the animal first: each one is a design of its own.'
+      : `Your voucher is good for one design: ${voucher.design?.title}`;
+    barLinks.replaceChildren(...(claimed ? links(voucher.files) : []));
+    show(barLinks, claimed && !!voucher.files?.length);
+    barButton.textContent = again ? 'Try again' : 'Get your files';
+    show(barButton, again || (open && !voucher.any));
+  }
+
+  // ─── The window ───
+  function openWindow(next: Step, title: string, close: string, act: string) {
+    step = next;
+    $('voucher-title').textContent = title;
+    dialog.querySelectorAll<HTMLElement>('[data-step]').forEach((el) => show(el, el.dataset.step === next));
+    $('voucher-close').textContent = close;
+    go.textContent = act;
+    go.disabled = false;
+    show(go, !!act);
+    show($('voucher-error'), false);
+    if (!dialog.open) dialog.showModal();
+  }
+  function fail(text: string) {
+    const el = $('voucher-error');
+    el.textContent = text;
+    show(el, true);
+    go.disabled = false;
+  }
+  // for a design ('' for none yet)
+  function enter(forFile = '') {
+    file = forFile;
+    openWindow('enter', 'Use a voucher', 'Cancel', 'Continue');
+    input.focus();
+  }
+  function confirmFor(forFile: string) {
+    const b = buttonFor(forFile);
+    if (!b) return;
+    file = b.dataset.dlFile || '';
+    const card = b.closest('[data-board]');
+    const own = b.dataset.editionFiles && card?.querySelector<HTMLImageElement>(`[data-edition-gallery="${b.dataset.editionFiles}"] img`);
+    const picture = own || card?.querySelector<HTMLImageElement>('img');
+    const img = $<HTMLImageElement>('voucher-picture');
+    show(img, !!picture);
+    if (picture) img.src = picture.dataset.src || picture.src;
+    $('voucher-name').textContent = b.dataset.dlName || '';
+    $('voucher-by').textContent = `Designed by ${b.dataset.dlCreator}${b.dataset.dlLicence ? `, licence ${b.dataset.dlLicence}` : ''}.`;
+    openWindow('confirm', 'Use your voucher for this design?', 'Not now', 'Use it and download');
+    go.focus();
+  }
+
+  async function check() {
+    const typed = tidy(input.value);
+    if (!typed) return fail('Please enter the number on your voucher.');
+    go.disabled = true; go.textContent = 'Checking...';
+    const a = await ask({ number: typed });
+    go.textContent = 'Continue';
+    if (a.state !== 'unclaimed' && a.state !== 'claimed') return fail(problem(a));
+    number = typed; voucher = a;
+    showPage();
+    const asked = file && buttonFor(file);
+    if (a.state === 'unclaimed') {
+      // Straight on when it fits the design they came from, or is for one design.
+      if (!a.any && a.design) return confirmFor(a.design.file);
+      if (asked && asked.dataset.dlVoucher !== undefined) return confirmFor(file);
+    }
+    dialog.close();
+    $('voucher-bar').scrollIntoView({ block: 'center' });
+  }
+
+  async function use() {
+    go.disabled = true; go.textContent = 'One moment...';
+    const a = await ask({ number, use: file });
+    go.textContent = 'Use it and download';
+    if (a.state !== 'claimed') {
+      if (a.state === 'cancelled' || a.state === 'withdrawn' || a.state === 'unknown') { voucher = a; showPage(); }
+      return fail(problem(a));
+    }
+    voucher = a;
+    showPage();
+    // Used for another design first, on another device perhaps: the bar says which.
+    if (stem(a.design?.file) !== stem(file) || !a.files?.length) {
+      dialog.close();
+      $('voucher-bar').scrollIntoView({ block: 'center' });
+      return;
+    }
+    $('voucher-links').replaceChildren(...links(a.files));
+    $('voucher-keep').textContent = number;
+    openWindow('ready', 'Here are your files', 'Close', '');
+    window.location.assign(linkTo(a.files.includes(file) ? file : a.files[0]));   // the page stays
+  }
+
+  const act = () => { if (go.disabled) return; if (step === 'enter') check(); else if (step === 'confirm') use(); };
+  go.addEventListener('click', act);
+  dialog.querySelector('form')!.addEventListener('submit', (e) => { e.preventDefault(); act(); });
+  $('voucher-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => { if (e.target === dialog && !go.disabled) dialog.close(); });
+  $('voucher-enter').addEventListener('click', () => enter());
+  $('voucher-bar-button').addEventListener('click', () => {
+    if (voucher?.state === 'unclaimed' && voucher.design) confirmFor(voucher.design.file);
+    else fromAddress(number);
+  });
+  document.addEventListener('voucher:enter', (e) => enter((e as CustomEvent).detail?.file || ''));
+  for (const b of buttons) b.addEventListener('click', () => { if (b.hasAttribute('data-voucher-on')) confirmFor(b.dataset.dlFile || ''); });
+
+  // ─── A voucher link ───
+  async function fromAddress(typed: string) {
+    number = tidy(typed);
+    voucher = number ? await ask({ number }) : { state: 'unknown' };
+    showPage();
+    if (voucher.state === 'unclaimed' && voucher.design) confirmFor(voucher.design.file);
+  }
+  const inAddress = () => {
+    const m = /^#voucher=(.*)$/i.exec(location.hash);
+    if (!m) return;
+    let typed = m[1];
+    try { typed = decodeURIComponent(typed); } catch { /* as it is */ }
+    fromAddress(typed);
+  };
+  inAddress();
+  window.addEventListener('hashchange', inAddress);
+</script>

@@ -1,6 +1,7 @@
 // Paid case downloads at build time: which files are bundled for the download function, their
 // formats and minimum support. Read by the Cases page (/build/cases/) and the Market's cases shelf.
 import pricing from '../../netlify/functions/lib/download-pricing.json';
+import voucherDesigns from '../../netlify/functions/lib/voucher-designs.json';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Dl } from '../data/cases';
@@ -26,6 +27,9 @@ export const minSupportFor = (files: string[]) => {
   const overrides = [stemOf(files[0]), ...files].map((k) => Number(mins[k])).filter((n) => n > 0);
   return overrides.length ? Math.max(...overrides) : Number(pricing.default);
 };
+
+// Whether a voucher can be used for this file's design: the same list as the server's.
+export const voucherCovers = (file: string) => !voucherDesigns.notYet.includes(stemOf(file));
 
 export const PAID = '/downloads/cases/';
 // A card's downloads in display order: one entry per paid model, external

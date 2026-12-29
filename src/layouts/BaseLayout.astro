@@ -180,8 +180,8 @@ const graph = {
         Umami 3.5.1's, unchanged) and only sends counts to stats.lightningpiggy.com. Never load a
         script from a stats. host. data-domains: only visits to the live site count, not the
         local dev server or deploy previews. umamiScrub takes secret parameters (the invoice ID
-        is also the download key) out of the page address and the previous page's address
-        before anything is sent. */}
+        is also the download key) and a voucher's number out of the page address and the previous
+        page's address before anything is sent. */}
     {analytics && (
       <Fragment>
         <script is:inline>
@@ -189,6 +189,7 @@ const graph = {
             var secret = ['invoice', 'dl', 'token', 'key', 'email'];
             ['url', 'referrer'].forEach(function (f) {
               if (!p || !p[f]) return;
+              p[f] = String(p[f]).replace(/#voucher=.*$/i, '');
               try {
                 var u = new URL(p[f], location.origin);
                 var hit = secret.filter(function (k) { return u.searchParams.has(k); });

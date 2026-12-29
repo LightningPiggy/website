@@ -29,7 +29,7 @@ export const minSupportFor = (files: string[]) => {
 };
 
 // Whether a voucher can be used for this file's design: the same list as the server's.
-export const voucherCovers = (file: string) => !voucherDesigns.notYet.includes(stemOf(file));
+export const voucherCovers = (file: string) => !(voucherDesigns.notYet as string[]).includes(stemOf(file));
 
 export const PAID = '/downloads/cases/';
 // A card's downloads in display order: one entry per paid model, external

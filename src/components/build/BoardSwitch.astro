@@ -1,14 +1,17 @@
 ---
-// The small P1/P2/P3 buttons inside the guide's steps. BoardPicker has the
+// The small board buttons (P1, P2, P3) inside the guide's steps. BoardPicker has the
 // script that makes them work; without JavaScript they stay hidden, because
 // every board's steps show then.
-import { boards } from '../../data/boards';
+import { boardSeries, type SeriesName } from '../../data/boards';
+
+interface Props { series: SeriesName }
+const { boards } = boardSeries[Astro.props.series];
 ---
 <div class="board-switch not-prose" role="group" aria-label="Show the steps for">
   <span class="text-sm font-semibold text-gray-700">Your piggy:</span>
   {boards.map((b) => (
     <button type="button" class="board-switch-button" data-pick-board={b.id} aria-pressed="false">
-      {b.name}<span class="hidden sm:inline font-normal"> {b.size}</span>
+      {b.name}{b.detail && <span class="hidden sm:inline font-normal"> {b.detail}</span>}
     </button>
   ))}
 </div>

@@ -1,7 +1,6 @@
 ---
 import ContentLayout from '../../layouts/ContentLayout.astro';
-import BoardPicker from '../../components/build/BoardPicker.astro';
-import GuideContent from '../../components/build/GuideContent.astro';
+import BoardGuide from '../../components/build/BoardGuide.astro';
 ---
 
 <ContentLayout
@@ -20,17 +19,7 @@ import GuideContent from '../../components/build/GuideContent.astro';
     </p>
   </div>
 
-  <div class="board-guide">
-    <script is:inline>
-      // Before the guide shows, so it doesn't jump (BoardPicker does the rest)
-      (function () {
-        var asked = (new URLSearchParams(location.search).get('board') || '').toLowerCase();
-        document.currentScript.parentElement.dataset.board = /^p[123]$/.test(asked) ? asked : 'p1';
-      })();
-    </script>
-    <BoardPicker />
-    <GuideContent guide="build2" />
-  </div>
+  <BoardGuide series="p-series" guide="build2" />
 
   <div class="not-prose mt-12 p-6 bg-gray-50 border border-gray-200 rounded-2xl">
     <h2 class="text-lg font-bold text-gray-900 mb-2">Under the hood</h2>

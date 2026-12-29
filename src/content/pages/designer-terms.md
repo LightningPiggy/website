@@ -5,7 +5,7 @@ description: "How Lightning Piggy lists case and enclosure designs, and how a de
 pubDate: 2026-12-09
 ---
 
-**Last updated: 9 December 2026**
+**Last updated: 29 December 2026**
 
 These terms apply when you share a case or enclosure design ("your design") with Lightning Piggy, to be listed on the [Cases page](/build/cases/) and in the [market](/market/). They add to our [Terms & Conditions](/terms/) and [Privacy Policy](/privacy/), which also apply. Where they differ, these terms apply to your design.
 
@@ -29,6 +29,7 @@ These terms apply when you share a case or enclosure design ("your design") with
 - If a payment to your Lightning address fails, we try again. If it keeps failing, we contact you and pay it by hand once your address works.
 - We may hold a payout that looks wrong, for example an unusually large one, until we have checked the sale, and we may correct a payout made in error.
 - A share applies to sales from the day it is agreed, not to earlier ones.
+- Now and then we give someone a voucher for a free download. That isn't a sale, so no share is paid for it. Tell us if you would rather we left your design out.
 - Keep your Lightning address working and up to date. A payment sent to the address you gave us counts as paid, and we cannot recover sats sent to an address that is wrong or no longer yours.
 
 ## 4. Taxes

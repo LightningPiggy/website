@@ -15,6 +15,11 @@
 # design from download-info.json, which `npm run build` writes (scripts/download-info.mjs).
 [functions.btcpay-webhook]
   included_files = ["netlify/private/downloads/**", "netlify/functions/lib/download-info.json"]
+# A voucher opens the same files without a payment, and the admin's side lists the designs by them.
+[functions.voucher]
+  included_files = ["netlify/private/downloads/**", "netlify/functions/lib/download-info.json"]
+[functions.voucher-admin]
+  included_files = ["netlify/private/downloads/**", "netlify/functions/lib/download-info.json"]
 
 # Enable branch deploys for testing
 [context.branch-deploy]

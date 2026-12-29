@@ -448,23 +448,34 @@ export const cases = [
   {
     name: 'LegoBlock',
     tag: 'ESP32-T5 2.13 inch',
+    alsoFits: ['ESP32-T5 2.66 inch'],
+    tagLabel: 'ESP32-T5 2.13 and 2.66 inch',
     description: 'A compact Lego-inspired block case for the Lightning Piggy.',
     images: [
       '/images/cases/legoblock-01.jpeg',
       '/images/cases/legoblock-02.jpeg',
+      '/images/cases/legoblock-03.jpeg',
+      '/images/cases/legoblock-04.jpeg',
+    ],
+    imageAlts: [
+      undefined,
+      undefined,
+      'The 2.66 inch LegoBlock case in a wall of orange and white bricks, its e-paper screen showing a balance, payments and a QR code',
+      'The back of the 2.66 inch LegoBlock case in its brick wall, open to show the board inside',
     ],
     specs: {
       board: 'LILYGO ESP32-T5 V2.3.1 2.13inch or 2.66inch E-Paper Display',
       displaySize: '2.13 and 2.66 inch',
       os: 'Embedded',
       material: 'PLA or PETG',
-      printing: 'Add supports to the charging port and buttons slot.',
+      printing: 'Add supports to the charging port and buttons slot, and on the 2.66 inch case also to the tabs at the back.',
     },
     creator: { name: 'Richard', url: 'https://njump.me/npub1dwekunm9w9agazkwcq88ymxmj0j3qgxcu4mwfqnjqvyusa9cuxrs0wsqel' },
     licence: { name: 'CC0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' },
     downloads: [
-      { label: 'LegoBlock.3mf', url: '/files/cases/legoblock/LegoBlock.3mf' },
-      { label: 'LegoBlock.stl', url: '/files/cases/legoblock/LegoBlock.stl' },
+      { label: 'LegoBlock 2.13 inch (.3mf)', url: '/files/cases/legoblock/LegoBlock.3mf' },
+      { label: 'LegoBlock 2.13 inch (.stl)', url: '/files/cases/legoblock/LegoBlock.stl' },
+      { label: 'LegoBlock 2.66 inch (.3mf)', url: '/files/cases/legoblock/LegoBlock-2.66-inch.3mf' },
     ],
   },
   {
@@ -497,6 +508,11 @@ export const cases = [
 // P2 = S3 3.5 inch, P3 = P4 4.3 inch. It prefixes each title and is the top filter row.
 export const GENERATION = { 'ESP32-T5 2.13 inch': 'Classic', 'ESP32-S3 2 inch': 'P1', 'ESP32-S3 3.5 inch': 'P2', 'ESP32-P4 4.3 inch': 'P3' };
 export const generationOf = (c) => GENERATION[c.tag] || 'Other';
+// Every board a case fits, for the Cases page's Board filter: its `tag`, plus `alsoFits` for a case
+// that comes in versions for other boards too. `tag` alone decides its generation.
+export const boardsOf = (c): string[] => [c.tag, ...(c.alsoFits ?? [])];
+// The board shown on a card: `tag`, or `tagLabel` for a case that fits more than one.
+export const tagLabelOf = (c): string => c.tagLabel ?? c.tag;
 export const titleOf = (c) => `${generationOf(c)} ${c.name}`;
 // Headings used to get their anchor from the title text at runtime. Adding the
 // generation prefix would change those slugs, so cards without a pinned anchor

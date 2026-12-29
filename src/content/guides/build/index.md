@@ -5,7 +5,7 @@ pubDate: 2023-01-30
 heroImage: ./build-hero.jpeg
 ---
 
-Making your very own Lightning Piggy is squealy easy. Here are the steps you need to follow:
+Making your very own Lightning Piggy is squealy easy. Pick your piggy above, and the steps below change to match:
 
 <nav class="guide-toc" aria-label="On this page">
 <p>On this page</p>
@@ -35,6 +35,8 @@ If you already have the board, follow these steps:
 
 2. [Flash the firmware](#3-flash-the-firmware) using the installer below. You'll need a computer with Chrome, Edge, Brave or Opera.
 
+   <p data-for="2.66"><strong>With the 2.66 inch board,</strong> you'll also need a T-U2T adapter: see <a href="#1-source-the-parts">Source the parts</a>.</p>
+
 3. Connect to and configure your Piggy (see [Accessing Piggy's Configuration Settings](#accessing-piggys-configuration-settings) below).
 
 ---
@@ -43,39 +45,84 @@ If you already have the board, follow these steps:
 
 ### 1. Source the parts
 
-**Board:** LILYGO T5 V2.3.1 e-paper board with a 2.13 inch screen (DEPG0213BN) and a 9102 chip. Available direct from [LILYGO](https://www.lilygo.cc/lightningpiggy) or from resellers. The firmware also supports the 2.66 inch T5.
+<div data-slot="board-switch"></div>
 
-**Rechargeable battery:** Voltage: 3.7V Connector: JST 2pin 1.25mm. Available from...
+<div data-for="2.13">
+
+**Board:** LILYGO T5 e-paper board with a 2.13 inch screen. Choose the one with the **DEPG0213BN** screen. The same board also comes with a GDEM0213B74 screen, which stays blank with our firmware. Available direct from [LILYGO](https://www.lilygo.cc/lightningpiggy) or from resellers. LILYGO now sells version V2.4. We've built ours with V2.3.1, and V2.4 should work the same way.
+
+</div>
+
+<div data-for="2.66">
+
+**Board:** LILYGO T5 e-paper board with a 2.66 inch screen (DEPG0266BN). LILYGO no longer makes this board, so use one you already have, or look for remaining stock at resellers. If you're buying a new board, the 2.13 inch one is easier to find and to install.
+
+**T-U2T adapter:** LILYGO's [T-U2T](https://lilygo.cc/products/t-u2t) goes between the board and your USB cable while you install the firmware. This board can't be installed without one, because it has no USB chip of its own, and the adapter usually isn't included. You don't need it afterwards: the board's USB-C port also powers your piggy and charges its battery.
+
+</div>
+
+**Rechargeable battery (optional):** A 3.7V lithium (LiPo) battery with a 2-pin JST 1.25mm connector. Your piggy also runs from USB without one. Check the battery fits inside your case before you buy. Available from...
 
 - [Rokland](https://store.rokland.com/products/3-7v-1100mah-lithium-rechargeable-battery-1s-1c-lipo-battery-with-protection-board-with-micro-jst-1-25-plug?_pos=1&_sid=9c49fadc8&_ss=r) 1100mAh.
 
 - [AliExpress](https://www.aliexpress.com/item/32863844546.html) 1200mAh.
 
-- [MakerFocus](https://www.makerfocus.com/products/4pcs-952540-3-7v-1000mah-battery-with-jst1-25-connector-lithium-rechargeable-battery) 1000mAh. Note: The size of this battery 26 × 44 × 9 mm (1.02 × 1.73 × 0.35 inch) doesn't fit perfectly in the Genesis and Robotechy pig cases.
+- [MakerFocus](https://www.makerfocus.com/products/4pcs-952540-3-7v-1000mah-battery-with-jst1-25-connector-lithium-rechargeable-battery) 1000mAh. <span data-for="2.13">Note: The size of this battery 26 × 44 × 9 mm (1.02 × 1.73 × 0.35 inch) doesn't fit perfectly in the Genesis and Robotechy pig cases.</span>
 
-**Case:** One homemade case using materials of your choice. Check out our [cases and enclosures](/build/cases/) page if you wish to use one of ours. Please note depending on your selection there may be extra hardware to source.
+<div data-for="2.13">
+
+**Case:** One homemade case using materials of your choice. Check out our [Classic cases](/build/cases/?for=classic) if you wish to use one of ours. Please note depending on your selection there may be extra hardware to source.
 
 **Micro USB data cable:** Any micro USB cable that carries data, not just power. You probably have one lying around.
 
-💡 **IMPORTANT:** Improper assembly and/or the use of improper/faulty batteries can present a fire hazard. We recommend using only high quality LiPo rechargeable batteries. **Before** connecting the battery, check the connector is correctly wired. The red wire needs to align with the positive "+" terminal, and the black wire needs to align with the negative "-" terminal. If the battery you have sourced has the polarity switched, it's possible to swap the wires by carefully lifting the plastic JST connector retainers. Never use a battery that is swollen, bent or punctured.
+</div>
+
+<div data-for="2.66">
+
+**Case:** One homemade case using materials of your choice. If you wish to use one of ours, the [LegoBlock](/build/cases/#legoblock-card) comes in a 2.66 inch version. Our other Classic cases only fit the 2.13 inch board.
+
+**USB-C data cable:** Any USB-C cable that carries data, not just power. You probably have one lying around. If your piggy doesn't switch on with a cable that has USB-C at both ends, try one with the bigger USB-A plug at the other end.
+
+</div>
+
+<div data-slot="board-pictures"></div>
+
+💡 **IMPORTANT:** Improper assembly and/or the use of improper/faulty batteries can present a fire hazard. We recommend using only high quality LiPo rechargeable batteries. **Before** connecting the battery, check the connector is correctly wired. The red wire needs to align with the positive "+" terminal, and the black wire needs to align with the negative "-" terminal. Battery connectors are not all wired the same way. If the battery you have sourced has the polarity switched, it's possible to swap the wires by carefully lifting the plastic JST connector retainers. Never use a battery that is swollen, bent or punctured.
+
+<div data-for="2.13">
 
 ![Before connecting the battery check the connector is correctly wired](./IMG_3154-2.jpeg)
 *Before connecting the battery, check the connector is correctly wired.*
 
-> **Note:** The device can operate without a battery if powered via the micro USB port.
+</div>
 
-Here's an image showing your piggy's controls:
+<div data-for="2.66">
 
-![Lightning Piggy Classic controls on the LILYGO T5 board: Wake-up, Reboot and Power](./T5-2.13-Buttons-1.jpeg)
-*Lightning Piggy's Controls*
+⚠️ **Check the "+" on the 2.66 inch board.** It's on the other side of the battery socket from the 2.13 inch board. With the back of the board facing you and the USB port at the top, the red wire goes on the **left**. A battery that was wired for a 2.13 inch board is the wrong way round for this one.
 
-If you'd like to add a tilt switch, simply solder it between pins 32 and 3V3. Any standard tilt switches will work; for example, the SW-520D ball switch is a suitable option. Soldering irons burn, so an adult should do that part, in an aired room and with the battery and USB unplugged.
+</div>
+
+**Tilt switch (optional):** Add one and your piggy wakes up and refreshes when you tilt it. Simply solder it between pins 32 and 3V3. Any standard tilt switches will work; for example, the SW-520D ball switch is a suitable option. Soldering irons burn, so an adult should do that part, in an aired room and with the battery and USB unplugged.
 
 <div data-slot="wallet"></div>
 
 ### 3. Flash the firmware
 
+<div data-slot="board-switch"></div>
+
+If there's a microSD card in the board, take it out first.
+
+<div data-for="2.13">
+
 Connect your Lightning Piggy to your computer with a USB data cable (some USB cables only supply power - if nothing happens, try a different cable).
+
+</div>
+
+<div data-for="2.66">
+
+Plug the T-U2T adapter into the board's USB-C port, then connect the adapter to your computer with a USB data cable. The board's red power light should come on. If it doesn't, or if nothing happens, try a different cable (some USB cables only supply power).
+
+</div>
 
 <div id="flash-browser-check"></div>
 
@@ -116,9 +163,9 @@ Connect your Lightning Piggy to your computer with a USB data cable (some USB ca
 })();
 </script>
 
-When prompted, select the serial port - usually the one labelled "CP210" (that's the USB-to-Serial chip in the device). Click **Install** and wait for the process to complete. Don't unplug your device during installation.
+When prompted, select the serial port. It's named after a USB chip, so look for "CH9102" or "USB Single Serial" ("CP210" on some older boards). Click **Install** and wait for the process to complete. Don't unplug your device during installation.
 
-Once installed, the device will automatically reboot with its Wi-Fi access point enabled for approximately 20 seconds, allowing you to connect and configure the software.
+The same firmware is for both screen sizes: it finds out which one you have by itself. Once installed, the device will automatically reboot with its Wi-Fi access point enabled for approximately 20 seconds, allowing you to connect and configure the software.
 
 ### 4. Connect to and configure your piggy
 
@@ -136,7 +183,7 @@ Before you start, have these details ready to copy and paste. Piggy Config has n
 
 **1. Switch on Piggy Config**
 
-If **Piggy Config** isn't in your list of Wi-Fi networks, press and hold your piggy's **IO39 (Wake-up)** button for at least 3 seconds (see the controls photo in [step 1](#1-source-the-parts)). Piggy's screen shows "Starting wireless Access Point for configuration...".
+If **Piggy Config** isn't in your list of Wi-Fi networks, press and hold your piggy's **IO39 (Wake-up)** button for at least 3 seconds (see the labelled picture in [step 1](#1-source-the-parts)). Piggy's screen shows "Starting wireless Access Point for configuration...".
 
 **2. Join Piggy Config**
 
@@ -173,7 +220,17 @@ Time to get creative! Build your very own Lightning Piggy case out of any materi
 
 💡 **IMPORTANT:** When installed correctly, the battery and/or board components should not get hot when it is being charged (i.e. the USB is connected to power and the battery is installed).
 
-Check out our [case options](/build/cases/).
+<div data-for="2.13">
+
+Check out our [Classic cases](/build/cases/?for=classic).
+
+</div>
+
+<div data-for="2.66">
+
+Check out our [LegoBlock case](/build/cases/#legoblock-card), and choose its 2.66 inch download.
+
+</div>
 
 If you would like to share your design with others, please either email your creation to [oink@lightningpiggy.com](mailto:oink@lightningpiggy.com), or post a note on nostr with a photo of your piggy, including the hashtag **#zapmypiggy** for inclusion on this website.
 

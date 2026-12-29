@@ -3,10 +3,12 @@ title: "Privacy Policy"
 slug: "privacy"
 description: "What personal data Lightning Piggy collects, publishes and shares, why, and the choices and rights you have."
 pubDate: 2026-06-26
-updatedDate: 2026-12-28
+updatedDate: 2026-12-29
 ---
 
-**Last updated: 28 December 2026**
+**Last updated: 29 December 2026**
+
+**What changed on 29 December 2026:** we can now give out vouchers for a free case design download. Using one takes no payment, account or email address. We describe what we keep about vouchers (see 3d, 7 and 9).
 
 **What changed on 28 December 2026:** our team now manages the Website's content in an online tool on the server in Paris that also runs our statistics. Before, we did this on a maintainer's computer. We describe what the tool holds, who can open it and how long deleted entries are kept (see 1, 2f, 3f, 4, 6, 7, 9 and 10).
 
@@ -147,6 +149,8 @@ When you support a case design on the [Cases page](/build/cases/), we record the
 
 **Your download links work like a key:** anyone who has one can download those files, so please keep them to yourself.
 
+**Vouchers:** we sometimes give out vouchers for a free download. When you use one, we record its number, the design you chose and the date, with our hosting provider (**Netlify**) and in the tool our team manages the Website with (see 2f). We don't ask for your name or email address. When we issue a voucher, we may note in that tool what or whom it was for. That note is only for our team.
+
 If the design's designer gets a share of its downloads (see 3k), part of what you pay is passed on to them in sats. We never give a designer your email address or anything else about you.
 
 Our legal basis is performing our agreement with you (delivering your download and receipt) and our legitimate interest in keeping payment records.
@@ -234,7 +238,7 @@ The tool our team manages the Website with (see 2f) uses two cookies, which are 
 
 We share personal data with these service providers, which act on our behalf (what we publish is described in sections 3 and 4, and the profile-picture lookup in 3c):
 
-- **Netlify**: hosts the Website and its server functions and logs, and stores vendor applications.
+- **Netlify**: hosts the Website and its server functions and logs, and stores vendor applications and vouchers.
 - **Resend**: sends our emails and holds the newsletter list. It also sends our team the one-time codes and notices from the sign-in page (see 2e), which contain no IP address or location and are not tracked.
 - **Umami**: ran our analytics until 10 December 2026, and keeps those statistics until we close our account (see 2b).
 - **Hostinger**: provides the server, in Lithuania, that runs our BTCPay Server, LNbits and our team's sign-in page, and handles orders from Nostr marketplaces, and the server, in Paris, France, that runs our statistics (see 2b) and the tool we manage the Website with (see 2f). Hostinger also makes weekly backups of both whole servers.
@@ -255,6 +259,7 @@ We keep personal data only as long as needed for the purpose it was collected:
 
 - **Newsletter:** your email address stays on our list until you unsubscribe. After that we keep it, marked as unsubscribed, so that we do not email you again. Email us if you want it deleted completely, including from our sign-up notifications.
 - **Payments:** payment and payout records on our BTCPay Server and LNbits, including any email address, delivery address, npub, handle or comment given with them, are kept as our record of payments and so that download links keep working. We do not delete them automatically. Once your order is complete, you can ask us to remove your email or delivery address.
+- **Vouchers:** we keep a voucher's number, design and dates so that it can bring its files back later. We delete our note about whom it was for on request.
 - **Vendor applications:** if we decline an application, we delete it, including the copy emailed to us. We delete the IP address once we have reviewed an application. If we accept one, we keep it as a record of your listing, and delete it on request.
 - **Published content:** we keep it on the Website until it is removed, at your request or ours.
 - **Case designers:** your Lightning address and share are kept while your design has a share, and deleted from our settings when it ends. Payout records are kept as payment records (see above).

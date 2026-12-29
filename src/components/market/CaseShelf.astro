@@ -5,7 +5,7 @@
 // downloads.
 import fs from 'node:fs';
 import path from 'node:path';
-import { shelfCards } from '../../data/cases';
+import { shelfCards, tagLabelOf } from '../../data/cases';
 import { downloadGroups, minSupportFor } from '../../lib/caseDownloads';
 import { thumbOf } from '../../lib/caseThumbs';
 
@@ -60,7 +60,7 @@ const pictureOf = (first) => {
           </div>
           <p class="mt-1 text-sm text-gray-500">by {c.creator.name}</p>
           <p class="mt-auto pt-3 text-xs text-gray-500">
-            {c.tag}
+            {tagLabelOf(c)}
           </p>
         </div>
       </a>

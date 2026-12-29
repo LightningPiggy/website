@@ -8,9 +8,10 @@ export type Dl = { label: string; url: string; source?: string; edition?: string
 // An extra-hardware shop link: the page shows each visitor their own Amazon store first.
 export type HwLink = { url: string; source: string };
 
-// What a case needs care with, besides the small parts every case has and the hot printers, sharp edges and
-// batteries at the top of the Cases page: `safety` on a case shows these on its card (components/ui/SafetyNote.astro).
-export type Safety = 'printing' | 'edges' | 'solder' | 'battery' | 'laser' | 'scissors';
+// What a case needs care with, besides the small parts every case has and the batteries at the top of the
+// Cases page: `safety` on a case shows these on its card (components/ui/SafetyNote.astro). Printers and
+// printed edges aren't here: a printer's own maker warns about those.
+export type Safety = 'solder' | 'battery' | 'laser' | 'scissors';
 
 const robotechyRepo = 'https://github.com/BenGWeeks/lightning-piggy-model';
 const robotechyCreator = { name: 'Ben Weeks and Lightning Piggy contributors', url: robotechyRepo };

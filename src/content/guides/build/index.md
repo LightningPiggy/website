@@ -213,10 +213,6 @@ The device should now connect to your Wi-Fi network and display your satoshi bal
 Time to get creative! Build your very own Lightning Piggy case out of any material you wish to use, and assemble the parts.
 
 > ⚠️ **CHOKING HAZARD:** Cases are built with small parts, such as screws, buttons and little printed pieces. Keep them, and the USB cable, away from children under 4. Put loose and spare pieces away when you finish, and if a piece comes loose later, keep the piggy out of their reach until it's fixed.
->
-> **Hot printers:** The nozzle and bed can burn. Let them cool before you touch them, and keep the room aired.
->
-> **Sharp edges and blades:** Supports and printed edges can cut. Trim away from your hands, and leave knives to an adult.
 
 💡 **IMPORTANT:** When installed correctly, the battery and/or board components should not get hot when it is being charged (i.e. the USB is connected to power and the battery is installed).
 

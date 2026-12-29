@@ -448,6 +448,7 @@ export const cases = [
   {
     name: 'LegoBlock',
     tag: 'ESP32-T5 2.13 inch',
+    alsoFits: ['ESP32-T5 2.66 inch'],
     tagLabel: 'ESP32-T5 2.13 and 2.66 inch',
     description: 'A compact Lego-inspired block case for the Lightning Piggy.',
     images: [
@@ -507,8 +508,10 @@ export const cases = [
 // P2 = S3 3.5 inch, P3 = P4 4.3 inch. It prefixes each title and is the top filter row.
 export const GENERATION = { 'ESP32-T5 2.13 inch': 'Classic', 'ESP32-S3 2 inch': 'P1', 'ESP32-S3 3.5 inch': 'P2', 'ESP32-P4 4.3 inch': 'P3' };
 export const generationOf = (c) => GENERATION[c.tag] || 'Other';
-// The board shown on a card: `tag`, or `tagLabel` for a case that fits more than one board (`tag` is
-// still what groups and filters it).
+// Every board a case fits, for the Cases page's Board filter: its `tag`, plus `alsoFits` for a case
+// that comes in versions for other boards too. `tag` alone decides its generation.
+export const boardsOf = (c): string[] => [c.tag, ...(c.alsoFits ?? [])];
+// The board shown on a card: `tag`, or `tagLabel` for a case that fits more than one.
 export const tagLabelOf = (c): string => c.tagLabel ?? c.tag;
 export const titleOf = (c) => `${generationOf(c)} ${c.name}`;
 // Headings used to get their anchor from the title text at runtime. Adding the

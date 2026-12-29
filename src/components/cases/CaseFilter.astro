@@ -1,0 +1,108 @@
+---
+// The filter above a list of case cards: three independent groups (generation, board, model).
+// `facets` and the cards' data- attributes come from lib/caseFacets.ts; `list` is the id of the
+// element that holds the cards. ?for=p2 in the address opens the page on that piggy's cases (the
+// P Series build guide links to the Cases page with it).
+import type { Facet } from '../../lib/caseFacets';
+
+interface Props {
+  facets: Facet[];
+  total: number;
+  list: string;
+  noun?: string; // what the cards are: "Showing all 14 cases"
+}
+
+const { facets, total, list, noun = 'cases' } = Astro.props;
+---
+
+<div class="mb-8 space-y-3" data-case-filter={list} data-noun={noun}>
+  {facets.map((f) => (
+    <div class="flex flex-wrap items-center gap-2" role="group" aria-label={`Filter by ${f.label.toLowerCase()}`} data-group={f.key}>
+      <span class="w-20 shrink-0 text-xs font-semibold uppercase tracking-wide text-gray-400">{f.label}</span>
+      <button type="button" data-value="all" aria-pressed="true"
+        class="case-filter px-3 py-1.5 text-sm font-medium rounded-full bg-gray-900 text-white transition-colors">
+        All <span class="count text-xs opacity-70">({total})</span>
+      </button>
+      {f.options.map((o) => (
+        <button type="button" data-value={o.value} aria-pressed="false" data-active={o.accent ? 'bg-yellow text-gray-900' : undefined}
+          class="case-filter px-3 py-1.5 text-sm font-medium rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors">
+          {o.value} <span class="count text-xs opacity-70">({o.count})</span>
+        </button>
+      ))}
+    </div>
+  ))}
+  <p class="text-sm text-gray-500 pl-[5.5rem]">
+    <span data-filter-summary>Showing all {total} {noun}</span>
+    <button type="button" data-filter-clear class="ml-2 text-pink hover:underline hidden">Clear filters</button>
+  </p>
+</div>
+
+<script>
+  // The three groups combine with AND. Each option shows how many cards it would leave given the
+  // other two groups' selections, and greys out at zero instead of dead-ending.
+  const INACTIVE = ['bg-gray-100', 'text-gray-600', 'hover:bg-gray-200'];
+  const activeFor = (b: HTMLElement) => (b.dataset.active || 'bg-gray-900 text-white').split(' ');
+  type State = Record<string, string>;
+
+  const matches = (card: HTMLElement, sel: State) =>
+    Object.entries(sel).every(([k, v]) => v === 'all' || (card.dataset[k] || '').split('|').includes(v));
+
+  for (const filter of document.querySelectorAll<HTMLElement>('[data-case-filter]')) {
+    const groups = [...filter.querySelectorAll<HTMLElement>('[data-group]')];
+    const cards = [...(document.getElementById(filter.dataset.caseFilter || '')?.querySelectorAll<HTMLElement>('[data-board]') ?? [])];
+    const summary = filter.querySelector('[data-filter-summary]')!;
+    const clearBtn = filter.querySelector('[data-filter-clear]')!;
+    const noun = filter.dataset.noun;
+    const state: State = { generation: 'all', board: 'all', model: 'all' };
+
+    const render = () => {
+      let shown = 0;
+      cards.forEach((card) => {
+        const ok = matches(card, state);
+        card.classList.toggle('hidden', !ok);
+        if (ok) shown++;
+      });
+
+      groups.forEach((g) => {
+        const key = g.dataset.group!;
+        g.querySelectorAll<HTMLButtonElement>('.case-filter').forEach((b) => {
+          const v = b.dataset.value!;
+          // count under the OTHER groups' selections, with this group set to v
+          const n = cards.filter((c) => matches(c, { ...state, [key]: v })).length;
+          b.querySelector('.count')!.textContent = `(${n})`;
+          const on = state[key] === v;
+          b.setAttribute('aria-pressed', String(on));
+          b.classList.remove(...(on ? INACTIVE : activeFor(b)));
+          b.classList.add(...(on ? activeFor(b) : INACTIVE));
+          const dead = n === 0 && !on;
+          b.disabled = dead;
+          b.classList.toggle('opacity-40', dead);
+          b.classList.toggle('cursor-not-allowed', dead);
+        });
+      });
+
+      const filtered = Object.values(state).some((v) => v !== 'all');
+      summary.textContent = filtered ? `Showing ${shown} of ${cards.length} ${noun}` : `Showing all ${cards.length} ${noun}`;
+      clearBtn.classList.toggle('hidden', !filtered);
+    };
+
+    groups.forEach((g) => {
+      g.addEventListener('click', (e) => {
+        const b = (e.target as HTMLElement).closest<HTMLButtonElement>('.case-filter');
+        if (!b || b.disabled) return;
+        state[g.dataset.group!] = b.dataset.value!;
+        render();
+      });
+    });
+    clearBtn.addEventListener('click', () => {
+      Object.keys(state).forEach((k) => (state[k] = 'all'));
+      render();
+    });
+
+    const askedFor = (new URLSearchParams(location.search).get('for') || '').toLowerCase();
+    const generation = [...filter.querySelectorAll<HTMLElement>('[data-group="generation"] .case-filter')]
+      .find((b) => b.dataset.value!.toLowerCase() === askedFor);
+    if (generation && askedFor !== 'all') state.generation = generation.dataset.value!;
+    render();
+  }
+</script>

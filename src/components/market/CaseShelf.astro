@@ -2,12 +2,17 @@
 // The Market's cases shelf: a card per case design from src/data/cases.ts (one per edition of the
 // ZapStand), each linking to its full entry (pictures, print notes, hardware, downloads) on the
 // Cases page. Paid designs show their minimum support, as the Cases page does; the rest are free
-// downloads.
+// downloads. The filter above them is the Cases page's own; here every ZapStand design is a card,
+// so it counts designs.
 import fs from 'node:fs';
 import path from 'node:path';
 import { shelfCards, tagLabelOf } from '../../data/cases';
 import { downloadGroups, minSupportFor } from '../../lib/caseDownloads';
 import { thumbOf } from '../../lib/caseThumbs';
+import { caseFacets } from '../../lib/caseFacets';
+import CaseFilter from '../cases/CaseFilter.astro';
+
+const { facets, filterAttrs } = caseFacets(shelfCards.map(({ c }) => c));
 
 const priceOf = ({ c, edition }) => {
   const paid = downloadGroups(c.downloads).filter((g) => g.kind === 'paid' && (!edition || !g.edition || g.edition === edition));
@@ -26,7 +31,9 @@ const pictureOf = (first) => {
 };
 ---
 
-<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+<CaseFilter facets={facets} total={shelfCards.length} list="case-shelf" noun="designs" />
+
+<div id="case-shelf" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
   {shelfCards.map((card) => {
     const { c, title } = card;
     const picture = pictureOf(card.picture);
@@ -34,6 +41,7 @@ const pictureOf = (first) => {
     return (
       <a
         href={card.href}
+        {...filterAttrs(c)}
         class="group flex flex-col bg-white rounded-2xl border border-gray-200 overflow-hidden hover:border-pink hover:shadow-lg transition-all"
       >
         <div class="aspect-[4/3] bg-gray-100 overflow-hidden">

@@ -3,9 +3,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import LightningPaused from '../../components/ui/LightningPaused.astro';
 import SafetyNote from '../../components/ui/SafetyNote.astro';
 import CaseVoucher from '../../components/cases/CaseVoucher.astro';
-import { cases, generationOf, boardsOf, tagLabelOf, titleOf, anchorOf, cardIdOf, editionTitleOf, editionImagesOf } from '../../data/cases';
+import CaseFilter from '../../components/cases/CaseFilter.astro';
+import { cases, tagLabelOf, titleOf, anchorOf, cardIdOf, editionTitleOf, editionImagesOf } from '../../data/cases';
 import type { HwLink } from '../../data/cases';
 import { downloadGroups, fmtOf, minSupportFor, voucherCovers } from '../../lib/caseDownloads';
+import { caseFacets } from '../../lib/caseFacets';
 // Extra hardware links. Amazon links carry their store's region: the page
 // shows the visitor's store (guessed from the time zone, see the script below)
 // and keeps the others behind "other stores".
@@ -19,26 +21,7 @@ const hwLinkText = (links: HwLink[], i: number) => {
   return `(${links[i].source}${n})`;
 };
 
-// Filter facets. Software is derived from the OS spec; Board and Form come
-// straight off the cards. Option order is fixed here so the UI is stable.
-const orderBy = (order) => (a, b) => order.indexOf(a) - order.indexOf(b);
-// A model only gets its own filter when more than one case carries the name;
-// one-offs are grouped under "Other" so the row does not sprawl. Computed from
-// the cards, so a second ZapStand would promote it to its own button.
-const familyOf = (c) => c.family ?? c.name;
-const nameCounts = cases.reduce((m, c) => m.set(familyOf(c), (m.get(familyOf(c)) || 0) + 1), new Map());
-const modelGroup = (c) => (nameCounts.get(familyOf(c)) > 1 ? familyOf(c) : 'Other');
-const facets = [
-  { key: 'generation', label: 'Generation', options: [...new Set(cases.map(generationOf))].sort(orderBy(['P3', 'P2', 'P1', 'Classic'])), accent: ['P1', 'P2', 'P3'] },
-  { key: 'board', label: 'Board', options: [...new Set(cases.flatMap(boardsOf))].sort(orderBy(['ESP32-P4 4.3 inch', 'ESP32-S3 3.5 inch', 'ESP32-S3 2 inch', 'ESP32-T5 2.13 inch', 'ESP32-T5 2.66 inch'])), accent: ['ESP32-S3 2 inch', 'ESP32-S3 3.5 inch', 'ESP32-P4 4.3 inch'] },
-  { key: 'model', label: 'Model', options: [...new Set(cases.map(modelGroup))].sort((a, b) => (a === 'Other') - (b === 'Other')), accent: [] },
-];
-
-// Counts shown on the filter buttons, rendered into the HTML so the client
-// script's first render() changes no text: when it filled them in, the
-// buttons widened, the rows rewrapped and the case list jumped down.
-const facetValues = { generation: (c) => [generationOf(c)], board: boardsOf, model: (c) => [modelGroup(c)] };
-const countOf = (key, v) => cases.filter((c) => facetValues[key](c).includes(v)).length;
+const { facets, filterAttrs } = caseFacets(cases);
 
 // Global image counter for unique lightbox IDs
 let imgCounter = 0;
@@ -74,33 +57,13 @@ const soldAs = (c, edition) => {
         <SafetyNote also={['battery']} class="mt-6" />
       </header>
 
-      <div class="mb-8 space-y-3" id="case-facets">
-        {facets.map((f) => (
-          <div class="flex flex-wrap items-center gap-2" role="group" aria-label={`Filter by ${f.label.toLowerCase()}`} data-group={f.key}>
-            <span class="w-20 shrink-0 text-xs font-semibold uppercase tracking-wide text-gray-400">{f.label}</span>
-            <button type="button" data-value="all" aria-pressed="true"
-              class="case-filter px-3 py-1.5 text-sm font-medium rounded-full bg-gray-900 text-white transition-colors">
-              All <span class="count text-xs opacity-70">({cases.length})</span>
-            </button>
-            {f.options.map((opt) => (
-              <button type="button" data-value={opt} aria-pressed="false" data-active={f.accent.includes(opt) ? 'bg-yellow text-gray-900' : undefined}
-                class="case-filter px-3 py-1.5 text-sm font-medium rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors">
-                {opt} <span class="count text-xs opacity-70">({countOf(f.key, opt)})</span>
-              </button>
-            ))}
-          </div>
-        ))}
-        <p class="text-sm text-gray-500 pl-[5.5rem]">
-          <span id="case-facet-summary">Showing all {cases.length} cases</span>
-          <button type="button" id="case-facet-clear" class="ml-2 text-pink hover:underline hidden">Clear filters</button>
-        </p>
-      </div>
+      <CaseFilter facets={facets} total={cases.length} list="case-list" />
 
-      <div class="space-y-10">
+      <div id="case-list" class="space-y-10">
         {cases.map((c) => {
           const galleries = galleriesOf(c).map((g) => ({ ...g, start: (imgCounter += g.images.length) - g.images.length }));
           return (
-            <div id={cardIdOf(c)} class="bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow scroll-mt-20" data-generation={generationOf(c)} data-board={boardsOf(c).join('|')} data-model={modelGroup(c)} data-editions={c.editions ? '' : undefined}>
+            <div id={cardIdOf(c)} class="bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow scroll-mt-20" {...filterAttrs(c)} data-editions={c.editions ? '' : undefined}>
               {/* Image gallery (omitted until the card has images); with editions, also one per edition, hidden until picked */}
               {galleries.map((g, gi) => g.images.length > 0 && <div data-edition-gallery={g.id} class={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-1 bg-gray-100 p-1${gi > 0 ? ' hidden' : ''}`}>
                 {g.images.map((src, i) => {
@@ -482,75 +445,6 @@ const soldAs = (c, edition) => {
       history.replaceState(null, '', location.pathname + (location.hash || ''));
     }
   }
-</script>
-
-<script>
-  // Faceted filtering: three independent groups (generation, board, model) combine
-  // with AND. Each option shows how many cases it would leave given the other
-  // two groups' selections, and greys out at zero instead of dead-ending.
-  const groups = document.querySelectorAll('#case-facets [data-group]');
-  const cards = [...document.querySelectorAll('[data-board]')];
-  const summary = document.getElementById('case-facet-summary');
-  const clearBtn = document.getElementById('case-facet-clear');
-  const state = { generation: 'all', board: 'all', model: 'all' };
-  const INACTIVE = ['bg-gray-100', 'text-gray-600', 'hover:bg-gray-200'];
-  const activeFor = (b) => (b.dataset.active || 'bg-gray-900 text-white').split(' ');
-
-  // a case that fits two boards has both in data-board, split by "|"
-  const matches = (card, sel) =>
-    Object.entries(sel).every(([k, v]) => v === 'all' || (card.dataset[k] || '').split('|').includes(v));
-
-  function render() {
-    let shown = 0;
-    cards.forEach((card) => {
-      const ok = matches(card, state);
-      card.classList.toggle('hidden', !ok);
-      if (ok) shown++;
-    });
-
-    groups.forEach((g) => {
-      const key = g.dataset.group;
-      g.querySelectorAll('.case-filter').forEach((b) => {
-        const v = b.dataset.value;
-        // count under the OTHER groups' selections, with this group set to v
-        const n = cards.filter((c) => matches(c, { ...state, [key]: v })).length;
-        b.querySelector('.count').textContent = `(${n})`;
-        const on = state[key] === v;
-        b.setAttribute('aria-pressed', String(on));
-        b.classList.remove(...(on ? INACTIVE : activeFor(b)));
-        b.classList.add(...(on ? activeFor(b) : INACTIVE));
-        const dead = n === 0 && !on;
-        b.disabled = dead;
-        b.classList.toggle('opacity-40', dead);
-        b.classList.toggle('cursor-not-allowed', dead);
-      });
-    });
-
-    const filtered = Object.values(state).some((v) => v !== 'all');
-    summary.textContent = filtered
-      ? `Showing ${shown} of ${cards.length} cases`
-      : `Showing all ${cards.length} cases`;
-    clearBtn.classList.toggle('hidden', !filtered);
-  }
-
-  groups.forEach((g) => {
-    g.addEventListener('click', (e) => {
-      const b = e.target.closest('.case-filter');
-      if (!b || b.disabled) return;
-      state[g.dataset.group] = b.dataset.value;
-      render();
-    });
-  });
-  clearBtn?.addEventListener('click', () => {
-    Object.keys(state).forEach((k) => (state[k] = 'all'));
-    render();
-  });
-  // ?for=p2 opens the page on that piggy's cases (the P Series build guide links here with it)
-  const askedFor = (new URLSearchParams(location.search).get('for') || '').toLowerCase();
-  const generation = [...document.querySelectorAll('#case-facets [data-group="generation"] .case-filter')]
-    .find((b) => b.dataset.value.toLowerCase() === askedFor);
-  if (generation && askedFor !== 'all') state.generation = generation.dataset.value;
-  render();
 </script>
 
 <script>

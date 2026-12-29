@@ -1,4 +1,4 @@
 {
-  "_comment": "Paid designs that vouchers don't cover yet, by model name (the file name without its format). A new voucher can't be issued for them, and an 'any design' voucher leaves them out. Read by lib/vouchers.js (enforced) and the Cases page (which buttons offer the voucher).",
-  "notYet": ["lightningpiggy-v1-robotechy", "robotechy-p1-piglet", "robotechy-p3-daddy"]
+  "_comment": "Paid designs that vouchers don't cover, by model name (the file name without its format), for a designer who would rather be left out (see the designer terms, section 3). A new voucher can't be issued for them, and an 'any design' voucher leaves them out. Read by lib/vouchers.js (enforced) and the Cases page (which buttons offer the voucher).",
+  "notYet": []
 }

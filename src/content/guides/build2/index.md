@@ -156,6 +156,35 @@ Once saved, your piggy connects to your wallet and shows your balance, recent pa
 - **Hold still** - small wobbles can confuse the scanner.
 - **Black on white only** - the QR needs to be dark on a light background. Inverted QRs (for example, those shown on a device in dark mode) won't scan.
 
+#### The Boot button
+
+Your piggy's **Boot** button is handy while the Lightning Piggy app is open:
+
+- **Press it briefly** to switch between your Lightning wallet and your on-chain one. (To set up the second, choose **Add an on-chain wallet** in the app's settings.)
+- **Hold it for about a second, then let go** to open the settings.
+
+<div data-for="p1">
+
+**Which one is it?** The P1 has two buttons, one on each side of the USB-C port. With the screen facing you and the USB-C port on the right, **Boot** is the lower one. The upper one is **Reset** (marked RST on the board).
+
+</div>
+
+<div data-for="p2">
+
+**Which one is it?** The P2 has three buttons in a row: Power, Reset and Boot. **Boot** is the one furthest from the USB-C port.
+
+</div>
+
+<div data-for="p3">
+
+**Which one is it?** The P3 has three buttons in a row: Reset, Boot and Power. **Boot** is the one in the middle. On a P3 it needs version 0.8.3 of the Lightning Piggy app, or newer.
+
+</div>
+
+Pressed **Reset** by mistake? Your piggy just restarts, and keeps its settings.
+
+Don't hold **Boot** down while you plug your piggy in or press **Reset**. That's for installing (step 3): the board then waits for new firmware instead of starting. If that happens, press **Reset** on its own.
+
 ---
 
 ### 5. Make a Case and Assemble the Parts

@@ -226,6 +226,48 @@ export const cases = [
     ],
   },
   {
+    name: 'ZapaLoo',
+    landscape: true,
+    anchor: 'p1-zapaloo',
+    tag: 'ESP32-S3 2 inch',
+    description: "The 'ZapaLoo' is a little toilet that is a money box, with your Piggy's screen in its tank. Coins drop in through the slot in the lid. Push the lightning bolt on its side to flush, and the seat pops open. A smiling poo sits in the bowl and guards the savings.",
+    // Renders of the print files with the app's own screen (sample payments)
+    images: [
+      '/images/cases/zapaloo-01.jpg',
+      '/images/cases/zapaloo-02.jpg',
+      '/images/cases/zapaloo-03.jpg',
+      '/images/cases/zapaloo-04.jpg',
+    ],
+    imageAlts: [
+      'Render of the P1 ZapaLoo, a white toilet with a yellow lightning bolt and the Lightning Piggy screen in its tank, next to a smiling poo',
+      'Render of the P1 ZapaLoo with the seat up and the smiling poo looking out of the bowl',
+      'Render of the back of the P1 ZapaLoo, with the camera opening, the USB-C cable and the lightning bolt',
+      'Render of the P1 ZapaLoo taken apart: tank lid, screen module, flush handle, spring, button caps, hinge pins, seat, toilet and poo',
+    ],
+    specs: {
+      board: 'Waveshare ESP32-S3 2inch Touch Display',
+      displaySize: '2 inch',
+      os: 'MicroPythonOS',
+      material: 'PLA',
+      printing: 'The biggest piece is 77 x 101 x 101 mm. Use a 0.4 mm nozzle, 0.2 mm layers, 2 walls and 15% infill. Only the flush handle needs supports, and the springs, button caps and hinge pins need a 3-layer raft. All of that is already set in the Bambu Lab H2C file, where the whole set takes about 6.5 hours and 140 g of PLA, with the poo in three colours. The other files open in any slicer.',
+      notes: 'Put together, it measures 84 x 103 x 104 mm, and the slot takes coins up to 31 mm across. Use a USB-C cable with a 90 degree plug of the "up/down" kind: a "left/right" plug won\'t fit. The README in the download has the assembly steps.',
+      extraHardware: [
+        { label: 'M2 x8mm screws (Qty 4)', links: [
+          { url: 'https://www.amazon.co.uk/dp/B00XP4UCBA', source: 'amazon.co.uk' },
+          { url: 'https://www.amazon.de/-/en/dp/B0FKTFTB44', source: 'amazon.de' },
+          { url: 'https://www.amazon.com/dp/B00XP4UCBA', source: 'amazon.com' },
+        ]},
+      ],
+    },
+    creator: { name: 'Richard', url: 'https://njump.me/npub1dwekunm9w9agazkwcq88ymxmj0j3qgxcu4mwfqnjqvyusa9cuxrs0wsqel' },
+    licence: { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+    // A zip: the toilet and the poo as plain 3MFs, the Bambu Lab H2C project, every piece as an STL
+    // and a README with the settings, the USB-C plug and the assembly.
+    downloads: [
+      { label: 'Download ZapaLoo + poo', url: '/downloads/cases/P1 ZapaLoo.zip' },
+    ],
+  },
+  {
     name: 'ZapBox!',
     anchor: 'zapbox-35',
     tag: 'ESP32-S3 3.5 inch',

@@ -6,7 +6,7 @@
 //   Lightning Piggy > P1 · ESP32-S3 2 inch > ZapStand
 //   Goldfish > Case
 // A new project, board or model needs no change here: its row and counts come from the cards.
-import { boardsOf, generationOf, shelfCards, slugOf, tagLabelOf } from '../data/cases';
+import { boardsOf, generationOf, newestFirst, shelfCards, slugOf, tagLabelOf } from '../data/cases';
 import { designs } from '../data/file-factory';
 import type { Design } from '../data/file-factory';
 import { BOARD_ORDER, familyOf } from './caseFacets';
@@ -17,6 +17,7 @@ export const pageOf = (d: Design) => `/build/file-factory/${d.id}/`;
 export const fitLabelOf = (d: Design) => (d.fitsPiggy ? 'Fits a Lightning Piggy' : "Doesn't fit a Lightning Piggy");
 
 const piggyCards = shelfCards.map((card) => ({
+  published: card.c.published as string,
   href: card.href,
   title: card.title,
   picture: pictureOf(card.picture),
@@ -30,6 +31,7 @@ const piggyCards = shelfCards.map((card) => ({
 }));
 
 const designCards = designs.map((d) => ({
+  published: d.published,
   href: pageOf(d),
   title: d.name,
   picture: d.image as string | null,
@@ -41,7 +43,7 @@ const designCards = designs.map((d) => ({
   paths: [[d.project, d.tag]],
 }));
 
-export const factoryCards = [...piggyCards, ...designCards].map((card) => ({
+export const factoryCards = newestFirst([...piggyCards, ...designCards]).map((card) => ({
   ...card,
   // "lightning-piggy/p1-esp32-s3-2-inch/zapstand", split by "|"
   dataPaths: card.paths.map((path) => path.map(slugOf).join('/')).join('|'),
@@ -73,6 +75,8 @@ for (const card of factoryCards) {
   }
 }
 const boardRank = (label: string) => BOARD_ORDER.findIndex((b) => label.endsWith(b));
+// our own project first; the others, and the models, in the order of the cards
+rows.get('')!.options.sort((a, b) => Number(b.label === PIGGY) - Number(a.label === PIGGY));
 for (const row of rows.values()) if (row.label === 'Board') row.options.sort((a, b) => boardRank(a.label) - boardRank(b.label));
 
 export const filterRows = [...rows.values()].filter((r) => r.parent === '' || r.options.length > 1);

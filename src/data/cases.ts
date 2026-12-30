@@ -17,9 +17,16 @@ const robotechyRepo = 'https://github.com/BenGWeeks/lightning-piggy-model';
 const robotechyCreator = { name: 'Ben Weeks and Lightning Piggy contributors', url: robotechyRepo };
 const robotechyLicence = { name: 'MIT', url: `${robotechyRepo}/blob/main/LICENSE` };
 
-export const cases = [
+// published: the day the design's first files went online, here or in the LightningPiggy/cases repository
+// (for the Classic ROBOTECHY, the day this website began). It sets the order, so a new design goes to the
+// top by itself, wherever it's added below. A new version of the files doesn't change it.
+export const newestFirst = <T extends { published: string }>(list: T[]): T[] =>
+  [...list].sort((a, b) => b.published.localeCompare(a.published));
+
+const allCases = [
   {
     name: 'ROBOTECHY Piglet',
+    published: '2026-12-14',
     landscape: true,
     imageAlts: [
       'Piglet display side with the Waveshare screen and yellow forehead bolt',
@@ -55,6 +62,7 @@ export const cases = [
   },
   {
     name: 'ROBOTECHY Daddy',
+    published: '2026-12-14',
     landscape: true,
     imageAlts: [
       'Daddy display side with the Waveshare screen and yellow forehead bolt',
@@ -90,6 +98,7 @@ export const cases = [
   },
   {
     name: 'ZapStand',
+    published: '2026-08-31',
     anchor: 'p1-zapstand',
     tag: 'ESP32-S3 2 inch',
     description: "The 'ZapStand' desk edition sits at a comfortable viewing angle on your desk or counter, keeping the screen easy to see and easy to tap. Its party trick is the swappable badge: a printed insert presses into a slot on the front, where small tabs hold it, and pushes back out through a window underneath, so you can change it in seconds - print your name, your favourite project's logo, or whatever you fancy, and show it off alongside your Piggy.",
@@ -157,6 +166,7 @@ export const cases = [
   },
   {
     name: 'Genesis Piggy',
+    published: '2026-03-01',
     anchor: 'p1-genesis-piggy',
     tag: 'ESP32-S3 2 inch',
     description: "Genesis Piggy is back with a fresh redesign, purpose-built for the Waveshare 2-inch touch LCD board. Same classic proportions, but with some key upgrades: a fully rotating head that can be positioned at any angle, a cleaner look with the cable routed behind the scenes, and easy button access from the piggy's rear.",
@@ -192,6 +202,7 @@ export const cases = [
   },
   {
     name: 'ZapBox!',
+    published: '2025-12-05',
     anchor: 'p1-zapbox',
     tag: 'ESP32-S3 2 inch',
     description: "The 'ZapBox!' pocket-size edition is engineered to be ultra-compact. Made from a single part and held together with four screws, it's perfect for travel. In fact, the team carries these very piggies on the road - an entire sounder of them fits neatly into a single backpack for workshops.",
@@ -227,6 +238,7 @@ export const cases = [
   },
   {
     name: 'ZapaLoo',
+    published: '2026-12-30',
     landscape: true,
     anchor: 'p1-zapaloo',
     tag: 'ESP32-S3 2 inch',
@@ -269,6 +281,7 @@ export const cases = [
   },
   {
     name: 'ZapBox!',
+    published: '2026-09-27',
     anchor: 'zapbox-35',
     tag: 'ESP32-S3 3.5 inch',
     description: "The 'ZapBox!' for the Waveshare 3.5-inch touch display: the same single-part, four-screw pocket box scaled up for the larger screen, giving MicroPythonOS more room for the wallet display and QR codes while staying compact enough to travel.",
@@ -300,6 +313,7 @@ export const cases = [
   },
   {
     name: 'ZapBox!',
+    published: '2026-12-23',
     anchor: 'zapbox-43',
     tag: 'ESP32-P4 4.3 inch',
     description: "The 'ZapBox!' for the Waveshare 4.3-inch touch display, the biggest screen in the family, in the same four-screw box and only 15 mm deep. The camera looks out of the back, the speaker sits behind a grille in the middle, the microSD card slides in beside the buttons, and the board's power light glows through a lightning bolt.",
@@ -338,6 +352,7 @@ export const cases = [
   },
   {
     name: 'ROBOTECHY',
+    published: '2026-02-03',
     tag: 'ESP32-T5 2.13 inch',
     safety: ['solder', 'battery'] as Safety[],
     description: "Free range, grass fed, and wholesome, this little piggy is the most beautiful we've ever seen. Designed, printed, assembled and sold by enterprising young bitcoiners with a little help from the family.",
@@ -389,6 +404,7 @@ export const cases = [
   },
   {
     name: 'Genesis Piggy',
+    published: '2024-04-28',
     anchor: 'classic-genesis-piggy',
     tag: 'ESP32-T5 2.13 inch',
     description: "BlackCoffee's original cardboard pig has been reimagined in filament and can now be printed as easily, and cheaply, as fiat money. This is a draft design so expect some tweaks and please do share any ideas you may have to improve it.",
@@ -414,6 +430,7 @@ export const cases = [
   },
   {
     name: 'ZapBox!',
+    published: '2024-04-04',
     anchor: 'classic-zapbox',
     tag: 'ESP32-T5 2.13 inch',
     description: "The \"ZapBox!\" edition has been created to be as compact as possible, while maintaining easy access to the charging port and buttons. It's constructed from two parts, the main case and lid. No screws are necessary, everything fits together nice and snug, like a pig in a blanket.",
@@ -437,6 +454,7 @@ export const cases = [
   },
   {
     name: 'MineLightningPiggy',
+    published: '2024-04-04',
     tag: 'ESP32-T5 2.13 inch',
     description: 'This amazing piggy has been designed by super talented 11-year old "Mixter the Boyster" who loves Minecraft and 3D printing.',
     images: [
@@ -462,6 +480,7 @@ export const cases = [
   },
   {
     name: 'LightningPiggy Block Lamp',
+    published: '2024-04-04',
     tag: 'ESP32-T5 2.13 inch',
     safety: ['battery'] as Safety[],
     description: "Shining a light on sound money: This Minecraft-inspired savings lamp, a first of its kind, was ingeniously crafted by Silexperience and his son. The project was sparked by a curious question: \"Can bitcoin be in a piggy bank?\" This led to integrating a Lightning Piggy device inside a block shaped lamp.",
@@ -490,6 +509,7 @@ export const cases = [
   },
   {
     name: 'LegoBlock',
+    published: '2024-04-04',
     tag: 'ESP32-T5 2.13 inch',
     alsoFits: ['ESP32-T5 2.66 inch'],
     tagLabel: 'ESP32-T5 2.13 and 2.66 inch',
@@ -523,6 +543,7 @@ export const cases = [
   },
   {
     name: 'LaserEngraved Piggy',
+    published: '2024-04-04',
     tag: 'ESP32-T5 2.13 inch',
     safety: ['laser'] as Safety[],
     description: 'A laser-cut plywood piggy designed and built with the help of two 11-year-old makers.',
@@ -546,6 +567,8 @@ export const cases = [
     ],
   },
 ];
+
+export const cases = newestFirst<any>(allCases);
 
 // Generation is derived from the board: Classic = T5 e-paper, P1 = S3 2 inch,
 // P2 = S3 3.5 inch, P3 = P4 4.3 inch. It prefixes each title and is the top filter row.

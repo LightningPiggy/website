@@ -71,6 +71,7 @@ ${[
     link('Classic build guide', '/build/classic/', 'the same for the 2.13 and 2.66 inch e-paper boards'),
     link('Features', '/features/', 'everything a piggy can do, and how the Classic differs'),
     link('Cases', '/build/cases/', 'designs to 3D print, laser-cut or make from cardboard; some files are free, others unlock with a small bitcoin payment'),
+    link('File Factory', '/build/file-factory/', '3D print files to share, from Lightning Piggy and the community; these are not cases for a piggy'),
     link('ZapStand badge maker', '/build/badge-maker/', 'a free name or logo badge for the ZapStand case'),
     link('LNbits setup guide', '/build/lnbits/', 'hosting options and step-by-step setup'),
   ].join('\n')}

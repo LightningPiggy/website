@@ -170,6 +170,12 @@
     Content-Disposition = "attachment"
     X-Robots-Tag = "noindex"
 
+# The File Factory's print files. The licence texts next to them open in the browser.
+[[headers]]
+  for = "/files/file-factory/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
 # The provider returns a one-time authorisation code in the URL.
 [[headers]]
   for = "/spotify/callback/*"

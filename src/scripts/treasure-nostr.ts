@@ -1052,9 +1052,10 @@ function metersHtml(cache: ParsedCache, opts: { vertical?: boolean } = {}): stri
 
 // The map background, for the big map and the small one on each cache card.
 // OpenFreeMap needs no API key or account and has no request limit; its style
-// brings its own fonts, icons and attribution. (CARTO's tiles, used until
-// December 2026, now only work with a key.)
-export const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
+// brings its own fonts, icons and attribution. "Bright" rather than "Liberty":
+// Liberty adds shaded-relief pictures, four times the download on the opening
+// view. (CARTO's tiles, used until December 2026, now only work with a key.)
+export const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/bright';
 
 // MapLibre GL JS, from the CDN. Keep the version and the hashes the same as the
 // tags in src/pages/treasure-hunt.astro.

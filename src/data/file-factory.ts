@@ -20,7 +20,7 @@ export type Design = {
   specs: { label: string; value: string }[];
   steps?: string[]; // how to print it
   creators: { role: string; name: string; url?: string }[];
-  licence: { name: string; url: string; note?: string };
+  licences: { name: string; url: string; note?: string }[]; // one per part, when they differ
   downloads: Link[];
   links?: Link[]; // more to read, on other sites
 };
@@ -53,11 +53,10 @@ export const designs: Design[] = [
       { role: 'Case', name: 'Alby', url: 'https://goldfish.getalby.com/' },
       { role: 'Piggy design', name: 'Jake' },
     ],
-    licence: {
-      name: 'MIT',
-      url: '/files/file-factory/piggy-goldfish-case/LICENSE-goldfish.txt',
-      note: 'for the case, © 2026 Alby Inc.',
-    },
+    licences: [
+      { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/', note: 'for the Piggy design' },
+      { name: 'MIT', url: '/files/file-factory/piggy-goldfish-case/LICENSE-goldfish.txt', note: 'for the case, © 2026 Alby Inc.' },
+    ],
     downloads: [
       { label: 'Download 3MF file', url: '/files/file-factory/piggy-goldfish-case/piggy-goldfish-case.3mf' },
     ],

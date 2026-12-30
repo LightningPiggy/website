@@ -86,7 +86,12 @@ const { d } = Astro.props as { d: Design };
                   : c.name}
               </span>
             ))}
-            <span>Licence: <a href={d.licence.url} target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">{d.licence.name}</a>{d.licence.note && ` ${d.licence.note}`}</span>
+            <span>
+              {d.licences.length > 1 ? 'Licences' : 'Licence'}:{' '}
+              {d.licences.map((l, i) => (
+                <>{i > 0 && '; '}<a href={l.url} target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">{l.name}</a>{l.note && ` ${l.note}`}</>
+              ))}
+            </span>
           </div>
           <SafetyNote short />
         </div>

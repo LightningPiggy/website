@@ -47,7 +47,7 @@ export const designs: Design[] = [
     ],
     creators: [
       { role: 'Case', name: 'Alby', url: 'https://goldfish.getalby.com/' },
-      { role: 'Piggy design', name: 'ENOGTYVE', url: 'https://enogtyve.org/' },
+      { role: 'Piggy design', name: 'Lightning Piggy' },
     ],
     licence: {
       name: 'MIT',

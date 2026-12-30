@@ -1,5 +1,6 @@
 ---
 import SectionHeading from '../ui/SectionHeading.astro';
+import { factoryCards } from '../../lib/fileFactory';
 
 const svg = (d: string) => `<svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="${d}" /></svg>`;
 
@@ -25,6 +26,13 @@ const steps = [
     links: [{ label: 'Set up an LNbits wallet', href: '/build/lnbits/' }, { label: 'Get the Family App', href: '/app/' }],
     icon: svg('M13 10V3L4 14h7v7l9-11h-7z'),
   },
+];
+
+// the File Factory card's pictures: two piggy cases and one for another project
+const filePictures = [
+  '/images/cases/genesispiggy-lcd-photo-04-720.webp',
+  '/images/cases/zapstand-kitty-01-720.webp',
+  '/images/file-factory/piggy-goldfish-case.webp',
 ];
 ---
 
@@ -61,6 +69,24 @@ const steps = [
         </div>
       ))}
     </div>
+
+    <a
+      href="/build/file-factory/"
+      class="group mt-12 max-w-3xl mx-auto flex flex-col sm:flex-row items-center gap-4 sm:gap-6 p-5 bg-white rounded-2xl border border-gray-200 text-center sm:text-left hover:border-pink hover:shadow-lg transition-all"
+    >
+      <span class="flex shrink-0 -space-x-4">
+        {filePictures.map((src) => (
+          <img src={src} alt="" width="72" height="72" loading="lazy" decoding="async" class="w-[72px] h-[72px] rounded-full object-cover border-4 border-white bg-gray-100" />
+        ))}
+      </span>
+      <span class="flex-1">
+        <span class="block text-xl font-bold text-gray-900 group-hover:text-pink transition-colors">File Factory</span>
+        <span class="block mt-1 text-gray-600">{factoryCards.length} designs to print, laser-cut or make from cardboard: cases for your piggy, and files for other projects.</span>
+      </span>
+      <svg class="hidden sm:block w-6 h-6 text-gray-400 group-hover:text-pink transition-colors shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg>
+    </a>
 
     <div class="mt-12 text-center">
       <a

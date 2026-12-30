@@ -4,7 +4,9 @@
 import { generationOf, boardsOf } from '../data/cases';
 
 const orderBy = (order: string[]) => (a: string, b: string) => order.indexOf(a) - order.indexOf(b);
-const familyOf = (c) => c.family ?? c.name;
+export const familyOf = (c) => c.family ?? c.name;
+// The order the boards are listed in, here and in the File Factory's filter.
+export const BOARD_ORDER = ['ESP32-P4 4.3 inch', 'ESP32-S3 3.5 inch', 'ESP32-S3 2 inch', 'ESP32-T5 2.13 inch', 'ESP32-T5 2.66 inch'];
 
 export interface Facet {
   key: 'generation' | 'board' | 'model';
@@ -31,7 +33,7 @@ export function caseFacets(list: any[]) {
   });
   const facets = [
     facet('generation', 'Generation', (c) => [generationOf(c)], orderBy(['P3', 'P2', 'P1', 'Classic']), ['P1', 'P2', 'P3']),
-    facet('board', 'Board', boardsOf, orderBy(['ESP32-P4 4.3 inch', 'ESP32-S3 3.5 inch', 'ESP32-S3 2 inch', 'ESP32-T5 2.13 inch', 'ESP32-T5 2.66 inch']), ['ESP32-S3 2 inch', 'ESP32-S3 3.5 inch', 'ESP32-P4 4.3 inch']),
+    facet('board', 'Board', boardsOf, orderBy(BOARD_ORDER), ['ESP32-S3 2 inch', 'ESP32-S3 3.5 inch', 'ESP32-P4 4.3 inch']),
     facet('model', 'Model', (c) => [modelOf(c)], (a, b) => Number(a === 'Other') - Number(b === 'Other')),
   ];
 

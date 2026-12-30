@@ -1,0 +1,98 @@
+---
+// A filter that opens step by step above a grid of cards: picking an option shows its cards and the
+// row under it. The rows come from lib/fileFactory.ts; each card has its paths in data-paths, and
+// `list` is the id of the element that holds the cards. ?show=<path> in the address opens the page
+// on a choice, and picking one puts it there, so a choice can be shared.
+import type { FilterRow } from '../../lib/fileFactory';
+
+interface Props {
+  rows: FilterRow[];
+  total: number;
+  list: string;
+  noun?: string;
+}
+
+const { rows, total, list, noun = 'designs' } = Astro.props;
+const pill = 'step-option px-3 py-1.5 text-sm font-medium rounded-full transition-colors bg-gray-100 text-gray-600 hover:bg-gray-200 aria-pressed:bg-gray-900 aria-pressed:text-white';
+---
+
+<div class="mb-8 space-y-3" data-step-filter={list} data-noun={noun}>
+  {rows.map((row) => (
+    <div class="step-row sm:flex items-start gap-2" role="group" aria-label={`Filter by ${row.label.toLowerCase()}`} data-parent={row.parent} hidden={row.parent !== ''}>
+      <span class="block w-20 shrink-0 mb-1.5 sm:mb-0 sm:py-2 text-xs font-semibold uppercase tracking-wide text-gray-500">{row.label}</span>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-path={row.parent} data-all aria-pressed={row.parent === '' ? 'true' : 'false'} class={pill}>
+          All <span class="text-xs opacity-70">({row.total})</span>
+        </button>
+        {row.options.map((o) => (
+          <button type="button" data-path={o.path} aria-pressed="false" class={pill}>
+            {o.label} <span class="text-xs opacity-70">({o.count})</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  ))}
+  <p class="text-sm text-gray-500 sm:pl-[5.5rem]">
+    <span data-step-summary aria-live="polite">Showing all {total} {noun}</span>
+    <button type="button" data-step-clear class="ml-2 text-pink hover:underline" hidden>Clear filters</button>
+  </p>
+</div>
+
+<style>
+  .step-row[hidden] { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .step-row:not([hidden]) { animation: step-open 0.2s ease-out; }
+    @keyframes step-open { from { opacity: 0; transform: translateY(-4px); } }
+  }
+</style>
+
+<script>
+  // whether `path` is `at` or somewhere under it; everything is under ''
+  const under = (path: string, at: string) => at === '' || path === at || path.startsWith(`${at}/`);
+
+  for (const filter of document.querySelectorAll<HTMLElement>('[data-step-filter]')) {
+    const rows = [...filter.querySelectorAll<HTMLElement>('.step-row')];
+    const options = [...filter.querySelectorAll<HTMLButtonElement>('.step-option')];
+    const cards = [...(document.getElementById(filter.dataset.stepFilter!)?.querySelectorAll<HTMLElement>('[data-paths]') ?? [])];
+    const summary = filter.querySelector<HTMLElement>('[data-step-summary]')!;
+    const clear = filter.querySelector<HTMLButtonElement>('[data-step-clear]')!;
+    const noun = filter.dataset.noun;
+
+    const show = (choice: string) => {
+      let shown = 0;
+      for (const card of cards) {
+        const ok = card.dataset.paths!.split('|').some((p) => under(p, choice));
+        card.classList.toggle('hidden', !ok);
+        if (ok) shown++;
+      }
+      for (const row of rows) row.hidden = !under(choice, row.dataset.parent!);
+      for (const o of options) {
+        const on = o.dataset.all !== undefined ? choice === o.dataset.path : under(choice, o.dataset.path!);
+        o.setAttribute('aria-pressed', String(on));
+      }
+      summary.textContent = choice ? `Showing ${shown} of ${cards.length} ${noun}` : `Showing all ${cards.length} ${noun}`;
+      clear.hidden = !choice;
+    };
+
+    const pick = (choice: string) => {
+      show(choice);
+      const url = new URL(location.href);
+      url.searchParams.delete('show');
+      // written by hand to keep the slashes readable
+      const rest = url.searchParams.toString();
+      history.replaceState(history.state, '', url.pathname + (choice || rest ? '?' : '') + [rest, choice && `show=${choice}`].filter(Boolean).join('&') + url.hash);
+    };
+
+    filter.addEventListener('click', (e) => {
+      const o = (e.target as HTMLElement).closest<HTMLButtonElement>('.step-option');
+      if (o) pick(o.dataset.path!);
+    });
+    clear.addEventListener('click', () => {
+      pick('');
+      options[0].focus(); // the button that was pressed is gone
+    });
+
+    const asked = (new URLSearchParams(location.search).get('show') || '').toLowerCase();
+    if (asked && cards.some((c) => c.dataset.paths!.split('|').some((p) => under(p, asked)))) show(asked);
+  }
+</script>

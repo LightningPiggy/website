@@ -1,0 +1,96 @@
+---
+// One File Factory design in full: its picture, print settings, steps, licence and download. The
+// piggy cases don't have one: their cards go to the Cases page.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SafetyNote from '../../../components/ui/SafetyNote.astro';
+import { designs } from '../../../data/file-factory';
+import type { Design } from '../../../data/file-factory';
+import { fitLabelOf } from '../../../lib/fileFactory';
+
+export const getStaticPaths = () => designs.map((d) => ({ params: { id: d.id }, props: { d } }));
+
+const { d } = Astro.props as { d: Design };
+---
+
+<BaseLayout title={d.name} description={d.description} image={d.image} imageAlt={d.imageAlt}>
+  <section class="py-8 md:py-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="mb-6"><a href="/build/file-factory/" class="font-semibold text-pink hover:underline">← File Factory</a></p>
+
+      <article class="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+        <div class="grid md:grid-cols-2">
+          <img
+            src={d.image}
+            alt={d.imageAlt}
+            width="1200"
+            height="1200"
+            class="w-full h-full aspect-square object-cover"
+            loading="eager"
+          />
+          <div class="p-6">
+            <div class="flex flex-wrap items-center gap-3 mb-3">
+              <h1 class="text-2xl font-bold text-gray-900">{d.name}</h1>
+              <span class="px-2 py-0.5 text-xs font-medium rounded-full bg-gray-100 text-gray-600">{d.tag}</span>
+            </div>
+            <p class="text-gray-600 mb-4">{d.description}</p>
+            <div class:list={['mb-4 px-3 py-2 rounded-lg border text-sm text-gray-800', d.fitsPiggy ? 'border-green-200 bg-green-50' : 'border-yellow bg-yellow-light/60']}>
+              <p class="font-semibold text-gray-900">{fitLabelOf(d)}</p>
+              <p>{d.fits}</p>
+            </div>
+
+            <dl class="space-y-1 text-sm mb-4">
+              {d.specs.map((s) => (
+                <div>
+                  <dt class="inline font-medium text-gray-900">{s.label}:</dt>{' '}
+                  <dd class="inline text-gray-600">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div class="flex flex-wrap gap-2">
+              {d.downloads.map((f) => (
+                <a
+                  href={f.url}
+                  download
+                  class="inline-flex items-center gap-1.5 px-4 py-2 bg-pink text-white hover:bg-gray-900 text-sm font-medium rounded-lg transition-colors"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v11m0 0l-4-4m4 4l4-4" />
+                  </svg>
+                  {f.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 border-t border-gray-200">
+          {d.steps && (
+            <div class="mb-5">
+              <h2 class="font-bold text-gray-900 mb-2">How to print it</h2>
+              <ol class="list-decimal pl-5 space-y-1 text-gray-600">
+                {d.steps.map((s) => <li>{s}</li>)}
+              </ol>
+            </div>
+          )}
+          {d.links && (
+            <p class="flex flex-wrap gap-x-4 gap-y-1 text-sm mb-4">
+              {d.links.map((l) => <a href={l.url} target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">{l.label}</a>)}
+            </p>
+          )}
+          <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-500 mb-4">
+            {d.creators.map((c) => (
+              <span>
+                {c.role}: {c.url
+                  ? <a href={c.url} target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">{c.name}</a>
+                  : c.name}
+              </span>
+            ))}
+            <span>Licence: <a href={d.licence.url} target="_blank" rel="noopener noreferrer" class="text-pink hover:underline">{d.licence.name}</a>{d.licence.note && ` ${d.licence.note}`}</span>
+          </div>
+          <SafetyNote short />
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

@@ -3,10 +3,12 @@ title: "Privacy Policy"
 slug: "privacy"
 description: "What personal data Lightning Piggy collects, publishes and shares, why, and the choices and rights you have."
 pubDate: 2026-06-26
-updatedDate: 2026-12-29
+updatedDate: 2026-12-30
 ---
 
-**Last updated: 29 December 2026**
+**Last updated: 30 December 2026**
+
+**What changed on 30 December 2026:** the maps on our treasure-hunt pages now come from OpenFreeMap instead of CARTO (see 2d).
 
 **What changed on 29 December 2026:** we can now give out vouchers for a free case design download. Using one takes no payment, account or email address. We describe what we keep about vouchers (see 3d, 7 and 9).
 
@@ -81,13 +83,13 @@ Our setup does not act on "Do Not Track" signals, but you can block the script a
 
 ### c) Fonts and code libraries
 
-Our web fonts are served from the Website itself, so loading them sends nothing to Google or any other font service. A few pages load code libraries from public content delivery networks (CDNs), which receive your IP address and browser details when you open those pages: **jsDelivr** (the treasure-hunt map), **cdnjs** (the QR code tools and the Oink page) and **unpkg** (the firmware installer).
+Our web fonts are served from the Website itself, so loading them sends nothing to Google or any other font service. A few pages load code libraries from public content delivery networks (CDNs), which receive your IP address and browser details when you open those pages: **jsDelivr** (the treasure-hunt maps), **cdnjs** (the QR code tools and the Oink page) and **unpkg** (the firmware installer).
 
 ### d) Content from Nostr and other sites
 
 Some pages show live content from the **Nostr** network, an open social network run on public servers called relays: the treasure hunt, leaderboard, market, In the Wild and #ZapMyPiggy pages. On those pages your browser connects directly to the relays and loads pictures from wherever they are hosted (for example Primal, unavatar.io or robohash.org). Those relays and image hosts receive your IP address and browser details. The homepage, the market and the supporters wall also load some profile pictures directly from Primal and unavatar.io.
 
-The treasure-hunt pages load map tiles from **CARTO** and, only if you switch on the Bitcoin merchants layer, data from **BTC Map** and map-label fonts from MapLibre (demotiles.maplibre.org). If you use a Nostr browser extension, the treasure-hunt and leaderboard pages ask it for your list of relays when they load, and also connect to up to five of them. The firmware installer downloads firmware from our pages on **GitHub Pages**.
+The treasure-hunt pages load their maps from **OpenFreeMap** and, only if you switch on the Bitcoin merchants layer, data from **BTC Map**. Both receive your IP address and browser details. If you use a Nostr browser extension, the treasure-hunt and leaderboard pages ask it for your list of relays when they load, and also connect to up to five of them. The firmware installer downloads firmware from our pages on **GitHub Pages**.
 
 These pages also show other people's public Nostr profiles and posts as they appear on Nostr. For example, the treasure-hunt pages show caches and find logs, the leaderboard shows the people who have published the most treasure-hunt caches or finds, and the #ZapMyPiggy page shows recent public posts with that hashtag. Apart from the market (see 3f), this content is loaded live from Nostr, and we do not store it. To stop appearing, you can ask Nostr relays to delete your posts (not all relays do) or stop using the hashtag.
 

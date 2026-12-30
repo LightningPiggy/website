@@ -36,6 +36,8 @@ const navItems = [
     label: 'Community',
     href: '/community/',
     children: [
+      { label: 'Treasure Hunt', href: '/treasure-hunt/' },
+      { label: 'Leaderboard', href: '/leaderboard/' },
       { label: 'In the Wild', href: '/community/wild/' },
       { label: 'Educators', href: '/community/educators/' },
       { label: 'Smart Savers', href: '/community/bitcoinkids/' },
@@ -44,7 +46,6 @@ const navItems = [
     ]
   },
   { label: 'Family App', href: '/app/' },
-  { label: 'Treasure Hunt', href: '/treasure-hunt/' },
   {
     label: 'News',
     href: '/news/',
@@ -62,6 +63,10 @@ const isActive = (href: string) => {
   const base = href.replace(/\/$/, '');
   return href !== '/' && (currentPath === href || currentPath === base || currentPath.startsWith(base + '/'));
 };
+// A menu also lights up for the pages it lists that live elsewhere, such as the
+// Treasure Hunt under Community.
+const isSectionActive = (item: (typeof navItems)[number]) =>
+  isActive(item.href) || (item.children ?? []).some((child) => isActive(child.href));
 ---
 
 <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
@@ -79,7 +84,7 @@ const isActive = (href: string) => {
             <a
               href={item.href}
               class={`px-2 min-[1152px]:px-3 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap ${
-                isActive(item.href)
+                isSectionActive(item)
                   ? 'text-pink bg-pink-light/30'
                   : item.label === 'Donate'
                     ? 'text-pink hover:text-pink hover:bg-pink-light/30'
@@ -150,7 +155,7 @@ const isActive = (href: string) => {
             <a
               href={item.href}
               class={`flex-1 px-3 py-2 text-base font-medium rounded-lg ${
-                isActive(item.href)
+                isSectionActive(item)
                   ? 'text-pink bg-pink-light/30'
                   : item.label === 'Donate'
                     ? 'text-pink hover:text-pink hover:bg-pink-light/30'

@@ -1,6 +1,6 @@
 // The File Factory's own designs: files for other projects, or for no project at all. The page
-// (/build/file-factory/) lists the piggy cases first, then these, in this order, and each one here
-// gets a page of its own (/build/file-factory/<id>/).
+// (/build/file-factory/) lists them among the piggy cases, newest first, and each one here gets a
+// page of its own (/build/file-factory/<id>/).
 // To add a design, put its print files in public/files/file-factory/<id>/ and its picture in
 // public/images/file-factory/, then add an entry below.
 // Cases for a Lightning Piggy belong in src/data/cases.ts instead: the File Factory shows those too.
@@ -10,6 +10,7 @@ type Link = { label: string; url: string };
 export type Design = {
   id: string; // its page's address, and its folder name
   name: string;
+  published: string; // the day its first files went online: it sets the order
   project: string; // what it's for: the filter's first step
   tag: string; // what kind of thing it is: Case, Keychain, Bookmark...
   description: string;
@@ -29,6 +30,7 @@ export const designs: Design[] = [
   {
     id: 'piggy-goldfish-case',
     name: 'Piggy Goldfish case',
+    published: '2026-12-30',
     project: 'Goldfish',
     tag: 'Case',
     description:

@@ -29,7 +29,7 @@ import { designs } from '../../../data/file-factory';
       <StepFilter rows={filterRows} total={factoryCards.length} list="file-list" />
 
       <div id="file-list" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {factoryCards.map(({ paths, dataPaths, ...card }, i) => (
+        {factoryCards.map(({ paths, dataPaths, published, ...card }, i) => (
           <DesignCard {...card} data-paths={dataPaths} loading={i < 3 ? 'eager' : 'lazy'} />
         ))}
       </div>

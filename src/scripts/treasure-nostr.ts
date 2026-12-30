@@ -1050,84 +1050,103 @@ function metersHtml(cache: ParsedCache, opts: { vertical?: boolean } = {}): stri
   )}</div>`;
 }
 
-// Web-mercator world-pixel position of a lng/lat at a given zoom.
-function lngLatToWorldPx(lng: number, lat: number, z: number): { x: number; y: number } {
-  const scale = 256 * Math.pow(2, z);
-  const x = ((lng + 180) / 360) * scale;
-  const sin = Math.sin((lat * Math.PI) / 180);
-  const y = (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * scale;
-  return { x, y };
-}
+// The map background, for the big map and the small one on each cache card.
+// OpenFreeMap needs no API key or account and has no request limit; its style
+// brings its own fonts, icons and attribution. "Bright" rather than "Liberty":
+// Liberty adds shaded-relief pictures, four times the download on the opening
+// view. (CARTO's tiles, used until December 2026, now only work with a key.)
+export const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/bright';
 
-// The tiles + centre pin of a static map thumbnail centred on the cache: a
-// mosaic of CARTO raster tiles (the same basemap the live map uses) sized to
-// fill a hero of `w`×`h` pixels, with a pin at its centre. No interactivity,
-// no extra library - just <img> tiles. The tile range is derived from the hero
-// size (not a fixed 3x3) so the mosaic always covers the whole hero - a wider
-// hero, or a pin near a tile edge, no longer leaves an uncovered grey strip.
-// The pixel size isn't known until the hero is laid out, so this is injected by
-// `fillHeroMap` after render rather than baked into the markup.
-//
-// `HERO_MAP_ZOOM` is the default level; the +/- controls (detail page) step the
-// zoom within [MIN, MAX] and re-render the mosaic at the new level.
-const HERO_MAP_ZOOM = 14;
-const HERO_MAP_ZOOM_MIN = 10;
-const HERO_MAP_ZOOM_MAX = 18;
+// MapLibre GL JS, from the CDN. Keep the version and the hashes the same as the
+// tags in src/pages/treasure-hunt.astro.
+const MAPLIBRE_BASE = 'https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.min';
+const MAPLIBRE_JS_SRI = 'sha384-2h8mp2ca/CxhPdLvv76KPLBoqmxlTL4u1ptEZdfvv1qxkZyRZx2u/WUnyUC3Ky6U';
+const MAPLIBRE_CSS_SRI = 'sha384-XPt8o1QuQUrfvyG8MY6VYuFZCJ147mPoGUtgjzC6/j9fw9/scoqo1v96sDhlvnFo';
 
-function heroMapTiles(lat: number, lng: number, w: number, h: number, z = HERO_MAP_ZOOM): string {
-  const n = Math.pow(2, z);
-  const { x: px, y: py } = lngLatToWorldPx(lng, lat, z);
-  const cx = w / 2;
-  const cy = h / 2;
+let maplibrePromise: Promise<any> | null = null;
 
-  // World-pixel bounds of the hero, converted to the tile indices that cover
-  // it (one extra tile of slack on each edge for safety).
-  const xtMin = Math.floor((px - cx) / 256) - 1;
-  const xtMax = Math.floor((px + (w - cx)) / 256) + 1;
-  const ytMin = Math.floor((py - cy) / 256) - 1;
-  const ytMax = Math.floor((py + (h - cy)) / 256) + 1;
-
-  let tiles = '';
-  for (let tx = xtMin; tx <= xtMax; tx++) {
-    for (let ty = ytMin; ty <= ytMax; ty++) {
-      if (ty < 0 || ty >= n) continue;
-      const wx = ((tx % n) + n) % n; // wrap longitude
-      const left = cx + (tx * 256 - px);
-      const top = cy + (ty * 256 - py);
-      tiles += `<img src="https://a.basemaps.cartocdn.com/rastertiles/voyager/${z}/${wx}/${ty}.png" referrerpolicy="no-referrer" alt="" style="position:absolute;left:${left}px;top:${top}px;width:256px;height:256px;">`;
-    }
+// MapLibre is already on the big map's page. The single-treasure page fetches it
+// here, and only when its map is really shown (most caches open on their photo).
+function loadMaplibre(): Promise<any> {
+  const w = window as any;
+  if (w.maplibregl) return Promise.resolve(w.maplibregl);
+  if (!maplibrePromise) {
+    maplibrePromise = new Promise((resolve, reject) => {
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = `${MAPLIBRE_BASE}.css`;
+      css.integrity = MAPLIBRE_CSS_SRI;
+      css.crossOrigin = 'anonymous';
+      const js = document.createElement('script');
+      js.src = `${MAPLIBRE_BASE}.js`;
+      js.integrity = MAPLIBRE_JS_SRI;
+      js.crossOrigin = 'anonymous';
+      js.onload = () => resolve(w.maplibregl);
+      js.onerror = () => {
+        maplibrePromise = null; // let the next try start again
+        reject(new Error('MapLibre GL failed to load from CDN.'));
+      };
+      document.head.append(css, js);
+    });
   }
-
-  const pin = `<svg width="30" height="30" viewBox="0 0 24 24" fill="${BRAND_PINK}" stroke="#fff" stroke-width="1.5" style="position:absolute;left:${cx}px;top:${cy}px;transform:translate(-50%,-100%);filter:drop-shadow(0 1px 2px rgba(0,0,0,0.4));"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3" fill="#fff"/></svg>`;
-
-  return tiles + pin;
+  return maplibrePromise;
 }
 
-// Fill (or refill) a card's hero map with a tile mosaic sized to the hero's
-// actual rendered pixels. Called after the card is in the DOM (and on resize),
-// so the mosaic fits whatever width the layout gave the hero - fixing both the
-// grey strip and the two-column detail hero, which have no fixed pixel width.
-export function fillHeroMap(root: HTMLElement, cache: ParsedCache): void {
+// `HERO_MAP_ZOOM` is the default level; the +/- controls (detail page) step the
+// zoom within [MIN, MAX].
+const HERO_MAP_ZOOM = 13;
+const HERO_MAP_ZOOM_MIN = 9;
+const HERO_MAP_ZOOM_MAX = 17;
+
+// The one small map on the page. Each map holds a WebGL context and browsers
+// only allow a few, so a new card always clears the previous card's map.
+let heroMap: any = null;
+
+function clearHeroMap(): void {
+  heroMap?.remove();
+  heroMap = null;
+}
+
+// Draw the still map under a card's pin. If the map can't start (no WebGL, or
+// the CDN is blocked) the card keeps its pin on a plain grey background.
+async function showHeroMap(root: HTMLElement, cache: ParsedCache): Promise<void> {
   const mapEl = root.querySelector('.pg-hero-map') as HTMLElement | null;
-  if (!mapEl) return;
-  const w = mapEl.clientWidth;
-  const h = mapEl.clientHeight;
-  if (!w || !h) return;
-  const z = Number(mapEl.dataset.zoom) || HERO_MAP_ZOOM;
-  mapEl.innerHTML = heroMapTiles(cache.lat, cache.lng, w, h, z);
+  const canvasEl = root.querySelector('.pg-hero-map-canvas') as HTMLElement | null;
+  if (!mapEl || !canvasEl || mapEl.dataset.started) return;
+  mapEl.dataset.started = 'true';
+  try {
+    const maplibregl = await loadMaplibre();
+    // The card may have been closed while MapLibre was loading.
+    if (!root.isConnected) return;
+    clearHeroMap();
+    heroMap = new maplibregl.Map({
+      container: canvasEl,
+      style: MAP_STYLE_URL,
+      center: [cache.lng, cache.lat],
+      zoom: Number(mapEl.dataset.zoom) || HERO_MAP_ZOOM,
+      interactive: false,
+      attributionControl: { compact: false },
+    });
+  } catch (e) {
+    delete mapEl.dataset.started;
+    console.warn('Cache map could not start:', e);
+  }
 }
 
 // The hero: the cache photo on top of its map thumbnail, with a photo/map
 // toggle (top-right) when a photo exists. The map always renders underneath,
 // so toggling to "map" just hides the photo - and a broken photo URL reveals
 // the map for free. `h` sets the hero height in pixels; the width is fluid
-// (100%), and the tile mosaic is injected by `fillHeroMap` once laid out.
+// (100%), and `showHeroMap` draws the map under the pin once it is needed.
 export function heroBlock(
   cache: ParsedCache,
   h: number,
   opts: { zoomControls?: boolean } = {},
 ): string {
-  const map = `<div class="pg-hero-map" data-zoom="${HERO_MAP_ZOOM}" style="position:absolute;inset:0;overflow:hidden;background:#e5e7eb;"></div>`;
+  const pin = `<svg width="30" height="30" viewBox="0 0 24 24" fill="${BRAND_PINK}" stroke="#fff" stroke-width="1.5" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);filter:drop-shadow(0 1px 2px rgba(0,0,0,0.4));pointer-events:none;"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3" fill="#fff"/></svg>`;
+  // z-index:0 keeps MapLibre's own controls below the photo. The inline font
+  // (which beats MapLibre's class) keeps the map credit on one short line.
+  const map = `<div class="pg-hero-map" data-zoom="${HERO_MAP_ZOOM}" style="position:absolute;inset:0;z-index:0;overflow:hidden;background:#e5e7eb;"><div class="pg-hero-map-canvas" style="position:absolute;inset:0;font:9.5px/14px Inter,system-ui,sans-serif;"></div>${pin}</div>`;
   const safeImg = cache.imageUrl ? sanitizeUrl(cache.imageUrl) : '';
 
   const photo = safeImg
@@ -1277,13 +1296,14 @@ export function wireCacheCard(root: HTMLElement, cache: ParsedCache): void {
       photoBtn.style.background = view === 'photo' ? BRAND_PINK : 'transparent';
       mapBtn.style.background = view === 'map' ? BRAND_PINK : 'transparent';
       if (zoomCtl) zoomCtl.style.display = view === 'map' ? 'flex' : 'none';
+      if (view === 'map') showHeroMap(root, cache);
     };
     photoBtn.addEventListener('click', () => setHeroView('photo'));
     mapBtn.addEventListener('click', () => setHeroView('map'));
   }
 
-  // +/- zoom controls on the hero map (detail page): step the static-map zoom
-  // within its range and re-render the tile mosaic. Buttons dim at the limits.
+  // +/- zoom controls on the hero map (detail page): step the still map's zoom
+  // within its range. Buttons dim at the limits.
   const mapEl = root.querySelector('.pg-hero-map') as HTMLElement | null;
   const zoomInBtn = root.querySelector('.pg-hero-zoom-in') as HTMLButtonElement | null;
   const zoomOutBtn = root.querySelector('.pg-hero-zoom-out') as HTMLButtonElement | null;
@@ -1307,7 +1327,7 @@ export function wireCacheCard(root: HTMLElement, cache: ParsedCache): void {
       const next = Math.min(HERO_MAP_ZOOM_MAX, Math.max(HERO_MAP_ZOOM_MIN, cur + delta));
       if (next === cur) return;
       mapEl.dataset.zoom = String(next);
-      fillHeroMap(root, cache);
+      heroMap?.jumpTo({ zoom: next });
       syncLimits(next);
     };
     zoomInBtn.addEventListener('click', () => stepZoom(1));
@@ -1320,25 +1340,17 @@ export function wireCacheCard(root: HTMLElement, cache: ParsedCache): void {
   const hiderAvatar = root.querySelector('.pg-hider-avatar') as HTMLElement | null;
   if (hiderName) loadHider(cache.hiderPubkey, hiderName, hiderAvatar).catch(() => {});
 
-  // Fill the hero map mosaic now that the hero has a measurable size, and keep
-  // it covering the hero as the viewport (and thus the hero width) changes.
-  fillHeroMap(root, cache);
-  const onResize = () => {
-    if (!root.isConnected) {
-      window.removeEventListener('resize', onResize);
-      return;
-    }
-    fillHeroMap(root, cache);
-  };
-  window.addEventListener('resize', onResize);
+  // Start the map now if it is what the visitor sees: no photo, or one that
+  // failed to load. Otherwise it waits for the "Show map" button.
+  clearHeroMap();
+  if (!photoEl || photoEl.style.display === 'none') showHeroMap(root, cache);
+  else photoEl.addEventListener('error', () => showHeroMap(root, cache));
 }
 
 // -----------------------------------------------------------------------
 // Map popup (mirrors CacheDetailSheet)
 // -----------------------------------------------------------------------
-// The popup card's fixed inner width. The hero/map-thumbnail tile maths
-// need a known pixel width to centre the pin, so the card is a fixed size
-// rather than fluid.
+// The popup card's fixed inner width, so every popup has the same shape.
 const CARD_W = 320;
 const HERO_H = 160;
 

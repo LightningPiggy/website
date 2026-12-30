@@ -7,7 +7,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   metaTitle="Bitcoin Treasure Hunt Map: Find Piglets"
   description="Find Piglets, hidden caches that can hold real sats, on a live map from Nostr. Use the Lightning Piggy app to find the tag, scan it and claim the treasure."
 >
-  <!-- MapLibre GL JS (CDN, no npm dependency). Version pinned + SRI-checked. -->
+  <!-- MapLibre GL JS (CDN, no npm dependency). Version pinned + SRI-checked.
+       src/scripts/treasure-nostr.ts loads the same files: keep them the same. -->
   <link
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.min.css"
@@ -22,6 +23,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
        behind the pins. */
     .maplibregl-popup { z-index: 5; }
     .maplibregl-popup-close-button { z-index: 1; font-size: 18px; padding: 0 6px; }
+    /* Small enough that the map credit stays on one line on a phone, under the
+       legend (which sits higher there), so it can always be read. */
+    #piglets-map > .maplibregl-control-container .maplibregl-ctrl-attrib { font-size: 11px; line-height: 18px; }
     .maplibregl-popup-content {
       border-radius: 14px;
       padding: 14px;
@@ -195,7 +199,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <!-- Legend + count -->
     <div
       id="piglets-legend"
-      class="absolute bottom-4 left-4 z-10 hidden rounded-xl bg-white/95 shadow-lg border border-gray-200 px-3 py-2 text-xs text-gray-700 space-y-1.5"
+      class="absolute bottom-14 sm:bottom-4 left-4 z-10 hidden rounded-xl bg-white/95 shadow-lg border border-gray-200 px-3 py-2 text-xs text-gray-700 space-y-1.5"
     >
       <div class="flex items-center gap-2">
         <span class="inline-flex h-4 w-4 items-center justify-center rounded-full text-white border border-white" style="background:#EC008C;">
@@ -237,6 +241,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       fetchCaches,
       buildPopupHtml,
       wireCacheCard,
+      MAP_STYLE_URL,
       iconBadgeHtml,
       hasPrize,
       zapBadgeHtml,
@@ -420,7 +425,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       );
     }
 
-    interface BtcState { map: any; fetched: boolean; loading: boolean; visible: boolean; count: number; }
+    interface BtcState { map: any; ready: Promise<void>; fetched: boolean; loading: boolean; visible: boolean; count: number; }
 
     // Fetch the dataset, register glyphs, and add the clustered source + layers.
     // Runs once (guarded by state.fetched); subsequent toggles just flip layer
@@ -429,10 +434,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       const map = state.map;
       const maplibregl = (window as any).maplibregl;
       // The style must be loaded before addSource/addImage; on a normal load
-      // this is long done by the time anyone clicks, but guard just in case.
-      if (!map.isStyleLoaded()) {
-        await new Promise<void>((res) => map.once('load', () => res()));
-      }
+      // this is long done by the time anyone clicks. If the map background never
+      // arrives, give up so the toggle can be tried again.
+      await Promise.race([
+        state.ready,
+        new Promise<void>((_, rej) => setTimeout(() => rej(new Error('Map background did not load')), 15000)),
+      ]);
 
       // Time-box the request so a hanging btcmap.org can't leave the toggle
       // stuck on "Loading spots…" with no way to retry.
@@ -572,7 +579,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       const label = document.getElementById('btcmap-toggle-label');
       const legendRow = document.getElementById('btcmap-legend-row');
       if (!btn) return;
-      const state: BtcState = { map, fetched: false, loading: false, visible: false, count: 0 };
+      // Resolves once, on the map's first full load. (`isStyleLoaded()` also turns
+      // false while tiles load after a pan, when 'load' will not fire again.)
+      const ready = new Promise<void>((res) => map.once('load', () => res()));
+      const state: BtcState = { map, ready, fetched: false, loading: false, visible: false, count: 0 };
 
       const paint = () => {
         const on = state.visible;
@@ -794,29 +804,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         return;
       }
 
-      const style = {
-        version: 8 as const,
-        // Glyph endpoint for symbol-layer text - only the BTC Map cluster
-        // counts use it, and only once that opt-in layer is enabled, so a
-        // normal map load fetches nothing from here. MapLibre's own font
-        // server (valid PBFs, open CORS, no key).
-        glyphs: 'https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf',
-        sources: {
-          carto: {
-            type: 'raster' as const,
-            tiles: [
-              'https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',
-              'https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',
-              'https://c.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',
-              'https://d.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',
-            ],
-            tileSize: 256,
-            attribution: '© OpenStreetMap contributors © CARTO',
-          },
-        },
-        layers: [{ id: 'carto', type: 'raster' as const, source: 'carto' }],
-      };
-
       // Belt-and-suspenders: even after the feature check above, the GL context
       // can still fail to create (driver quirks, blocklisted GPU). MapLibre
       // throws synchronously from its constructor in that case, so guard it and
@@ -825,10 +812,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       try {
         map = new maplibregl.Map({
           container: mapEl,
-          style,
+          style: MAP_STYLE_URL,
           center: [0, 20],
           zoom: 1.5,
-          attributionControl: true,
+          attributionControl: { compact: true },
           // Don't hijack page scroll: require Ctrl+wheel (desktop) or two fingers
           // (mobile touch-pan) to interact with the map, so the page scrolls freely.
           cooperativeGestures: true,

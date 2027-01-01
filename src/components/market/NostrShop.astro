@@ -11,53 +11,34 @@
 // SEO: products are fetched from relays AT BUILD TIME and rendered as a static,
 // crawlable grid. The client script then refreshes the grid live on load, so
 // humans get up-to-date listings and bots/no-JS get the
-// build-time snapshot. Build-time fetch is fail-safe: if relays are unreachable
+// build-time snapshot. Each product has its own page (/market/p/<slug>/, built
+// from the same fetch) with a checkout. Build-time fetch is fail-safe: if relays are unreachable
 // the grid falls back to client-only rendering and the build still succeeds.
 
 import {
-  npubToHex,
+  shopsFromVendors,
+  selectShopEvents,
+  productPages,
   buildShopProducts,
   shopCardHtml,
-  type Shop,
 } from '../../lib/market';
-import { fetchMarketEvents } from '../../lib/marketServer';
+import { fetchShopEvents } from '../../lib/marketServer';
 
-interface ShopInput {
-  name: string;
-  url?: string;
-  logo?: string;
-  nostrUrl?: string;
-  products?: { mode?: string; include?: string[]; keywords?: string[] };
-}
 interface Props {
-  vendors: ShopInput[];
+  vendors: Parameters<typeof shopsFromVendors>[0];
 }
-const { vendors } = Astro.props;
-
-// Shape just what the client script needs, and pull the npub out of nostrUrl.
-const shops: Shop[] = vendors
-  .filter((v) => v.products && v.nostrUrl)
-  .map((v) => ({
-    name: v.name,
-    storeUrl: v.url || '',
-    logo: v.logo || '',
-    npub: (v.nostrUrl!.match(/npub1[0-9a-z]+/) || [])[0] || '',
-    mode: v.products!.mode || 'curated',
-    include: v.products!.include || [],
-    keywords: v.products!.keywords || [],
-  }))
-  .filter((s) => s.npub);
+const shops = shopsFromVendors(Astro.props.vendors);
 
 // ---- Build-time prerender ----
-const authors = [...new Set(shops.map((s) => npubToHex(s.npub)).filter(Boolean))];
-const events = await fetchMarketEvents(authors, [30402, 30018]);
-const products = buildShopProducts(events, shops);
+const events = await fetchShopEvents(shops);
+const pages = productPages(selectShopEvents(events, shops));
+const products = buildShopProducts(events, shops, pages);
 const prerenderHtml = products.map(shopCardHtml).join('');
 const hasPrerender = products.length > 0;
 ---
 
 {shops.length > 0 && (
-  <div id="nostr-shop" class="not-prose" data-shops={JSON.stringify(shops)}>
+  <div id="nostr-shop" class="not-prose" data-shops={JSON.stringify(shops)} data-pages={JSON.stringify(pages)}>
     <!-- Loading (only shown when there's no prerendered snapshot) -->
     <div id="shop-loading" class={`text-center py-10 ${hasPrerender ? 'hidden' : ''}`}>
       <div class="inline-block animate-spin rounded-full h-8 w-8 border-4 border-pink border-t-transparent"></div>
@@ -90,6 +71,7 @@ const hasPrerender = products.length > 0;
     type NostrEvent,
     type Shop,
   } from '../../lib/market';
+  import { isWellFormedEvent } from '../../lib/nostrEvent';
 
   function fetchFromRelay(url: string, authors: string[]): Promise<NostrEvent[]> {
     return new Promise((resolve) => {
@@ -113,11 +95,11 @@ const hasPrerender = products.length > 0;
         return;
       }
       const sub = Math.random().toString(36).slice(2, 10);
-      ws.onopen = () => ws!.send(JSON.stringify(['REQ', sub, { kinds: [30402, 30018], authors }]));
+      ws.onopen = () => ws!.send(JSON.stringify(['REQ', sub, { kinds: [30402, 30018, 5], authors }]));
       ws.onmessage = (e) => {
         try {
           const msg = JSON.parse(e.data);
-          if (msg[0] === 'EVENT' && msg[1] === sub) events.push(msg[2]);
+          if (msg[0] === 'EVENT' && msg[1] === sub && isWellFormedEvent(msg[2])) events.push(msg[2]);
           if (msg[0] === 'EOSE' && msg[1] === sub) finish();
         } catch {}
       };
@@ -136,6 +118,11 @@ const hasPrerender = products.length > 0;
     try {
       shops = JSON.parse(root.dataset.shops || '[]');
     } catch {}
+    // The product pages that exist. Anything newer links to the vendor's store.
+    let pages: Record<string, string> = {};
+    try {
+      pages = JSON.parse(root.dataset.pages || '{}');
+    } catch {}
     const authors = [...new Set(shops.map((s) => npubToHex(s.npub)).filter(Boolean))];
     if (authors.length === 0) {
       loadingEl?.classList.add('hidden');
@@ -145,7 +132,7 @@ const hasPrerender = products.length > 0;
     }
 
     const results = await Promise.all(RELAYS.map((r) => fetchFromRelay(r, authors)));
-    const products = buildShopProducts(results.flat(), shops);
+    const products = buildShopProducts(results.flat(), shops, pages);
 
     loadingEl?.classList.add('hidden');
     if (products.length === 0) {

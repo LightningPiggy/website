@@ -261,7 +261,7 @@ const allCases = [
       displaySize: '2 inch',
       os: 'MicroPythonOS',
       material: 'PLA',
-      printing: 'The biggest piece is 77 x 101 x 101 mm. Use a 0.4 mm nozzle, 0.2 mm layers, 2 walls and 15% infill. Only the flush handle needs supports, and the springs, button caps and hinge pins need a 3-layer raft. All of that is already set in the Bambu Lab H2C file, where the whole set takes about 6.5 hours and 140 g of PLA, with the poo in three colours. The other files open in any slicer.',
+      printing: 'The biggest piece is 77 x 101 x 101 mm. Use a 0.4 mm nozzle, 0.2 mm layers, 2 walls and 15% infill. The flush handle and the four screw holes in the back of the screen module need supports, and the springs, button caps and hinge pins need a 3-layer raft. All of that is already set in the Bambu Lab H2C file, where the whole set takes about 6.5 hours and 140 g of PLA, with the poo in three colours. The other files open in any slicer.',
       notes: 'Put together, it measures 84 x 103 x 104 mm, and the slot takes coins up to 31 mm across. Use a USB-C cable with a 90 degree plug of the "up/down" kind: a "left/right" plug won\'t fit. The README in the download has the assembly steps.',
       extraHardware: [
         { label: 'M2 x8mm screws (Qty 4)', links: [
